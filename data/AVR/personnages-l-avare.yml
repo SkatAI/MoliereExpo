@@ -1,0 +1,129 @@
+---
+- name: Anselme
+  avatar: /assets/images/l-avare/characters/anselme-circle.png
+  bio: "Père de Valère et de Mariane, Harpagon veut qu'il épouse Élise"
+  long_bio: "Anselme est le riche homme qu'Harpagon veut marier à Élise. On
+apprend qu'il est en fait Dom Thomas d'Albury, le père de Valère
+et de Mariane. Il accepte de financer les mariages de ses
+enfants."
+  featured: "True"
+
+- name: Cléante
+  avatar: /assets/images/l-avare/characters/cléante-circle.png
+  bio: "Fils d'Harpagon, frère d'Elise et amoureux de Mariane."
+  long_bio: "Fils d'Harpagon et frère d'Elise, Cléante aime Mariane. Avec
+l'aide d'Élise et de Frosine, il tente d'empêcher son père de se
+marier avec elle. Le personnage de Cléante évolue tout au long de
+la pièce au fur et à mesure qu'il se rend compte des intentions
+d'Harpagon et qu'il subit son avarice.  « Je suis sous l'autorité
+de notre père et je dois respecter ses décisions » se transforme
+en «C'est à cause de l'avarice maudite des pères que les jeunes
+gens sont réduits à cela ; et on s'étonne ensuite que les fils
+souhaitent leur mort !»"
+  featured: "True"
+
+- name: Frosine
+  avatar: /assets/images/l-avare/characters/frosine-circle.png
+  bio: "Femme d'intrigue."
+  long_bio: "Frosine, est une femme rusée et indépendante: « Je sais comment
+manipuler les hommes ». Elle pousse Harpagon à croire que Mariane
+veut l'épouser car elle raffole des hommes plus âgés « Plus ils
+sont vieux, plus elle les trouve charmants ». Mais quand celui-ci
+refuse de l'aider dans un affaire de procès, elle rejoint le camp
+de Cléante et Elise pour empêcher ce mariage."
+  featured: "True"
+
+- name: Harpagon
+  avatar: /assets/images/l-avare/characters/harpagon-circle.png
+  bio: "Père d'Elise et de Cléante."
+  long_bio: "Harpagon, père d'Elise et de Cléante, incarne l'avarice. Il veut
+marier ses enfants Cléante et Élise et souhaite lui-même se
+marier avec Marianne, l'amoureuse de son fils. Obsédé par sa
+cassette enterrée dans le jardin qui contient 10.000 écu , il
+fait tout pour éviter de dépenser le moindre sou. Notamment lors
+de la préparation du grand dîner de l'acte 3. Paranoïaque, il
+soupçonne tout le monde de le voler: « Pour vivre ainsi, tu dois
+me voler »."
+  featured: "True"
+
+- name: La Flèche
+  avatar: /assets/images/l-avare/characters/la-fleche-circle.png
+  bio: "Valet de Cléante"
+  long_bio: "La Flèche, valet de Cléante, dérobe la cassette de dix mille écus
+d'or d'Harpagon puis la lui rend à la fin de la pièce. La Flèche
+critique fortement  Harpagon « Le seigneur Harpagon est le moins
+humain de tous les humains, le plus dur et le plus avare de tous
+les mortels » et  prévient Cléante contre les méfaits de l'usure
+(crédit): « ceux qui empruntent sont vraiment malheureux »"
+  featured: "True"
+
+- name: Mariane
+  avatar: /assets/images/l-avare/characters/mariane-circle.png
+  bio: "Amoureuse de Cléante, soeur de Valère et fille d'Anselme"
+  long_bio: "Mariane, fille unique, vit avec sa mère malade et a des problèmes
+d'argent. Cléante, son amoureux, veut l'épouser et l'aider. Mais,
+Harpagon veut aussi l'épouser. On apprend à l'acte 5 qu'elle est
+en fait la sœur de Valère et la fille d'Anselme. Sa passion pour
+Cléante est modérée: « Ses visites respectueuses ont laissé une
+impression sur moi »."
+  featured: "True"
+
+- name: Maître Jacques
+  avatar: /assets/images/l-avare/characters/maitre-jacques-circle.png
+  bio: "Cuisinier et cocher d'Harpagon"
+  long_bio: "Maître Jacques est le cuisinier et le cocher de Harpagon qui le
+charge d'organiser un buffet de mariage le plus économique
+possible."
+  featured: "True"
+
+- name: Valère
+  avatar: /assets/images/l-avare/characters/valère-circle.png
+  bio: "Gentilhomme napolitain et amant d'Élise"
+  long_bio: "Amoureux d'Élise, Valère est un Gentilhomme napolitain et le fils
+d'Anselme. Tout au long de la pièce, Valère va flatter Harpagon
+dans le but de lui faire accepter son mariage avec Élise: «Pour
+gagner les hommes, il faut les flatter »."
+  featured: "True"
+
+- name: Élise
+  avatar: /assets/images/l-avare/characters/élise-circle.png
+  bio: "Fille d'Harpagon, sœur de Cléante et amoureuse de Valère."
+  long_bio: "Élise, fille d'Harpagon et sœur de Cléante, aime Valère, mais son
+père souhaite la marier à Anselme qui offre un meilleur parti.
+Elle se rallie à son frère pour défendre leur amour respectifs et
+s'opposer aux desseins de leur père avare. « Je me tuerai plutôt
+que d'épouser un tel mari »."
+  featured: "True"
+
+- name: Brindavoine
+  avatar: /assets/images/l-avare/characters/brindavoine-circle.png
+  bio: "Serviteur d'Harpagon"
+  long_bio: "Brindavoine est le serviteur d'Harpagon"
+  featured: "False"
+
+- name: Dame Claude
+  avatar: /assets/images/l-avare/characters/dame-claude-circle.png
+  bio: "Servante d’Harpagon."
+  long_bio: "Dame Claude est la servante d’Harpagon."
+  featured: "False"
+
+- name: La Merluche
+  avatar: /assets/images/l-avare/characters/la-merluche-circle.png
+  bio: "Serviteur d'Harpagon"
+  long_bio: "Serviteur d'Harpagon"
+  featured: "False"
+
+- name: Le commissaire
+  avatar: /assets/images/l-avare/characters/le-commissaire-circle.png
+  bio: "Un commissaire de police"
+  long_bio: "Un commissaire de police"
+  featured: "False"
+
+- name: Maître Simon
+  avatar: /assets/images/l-avare/characters/maitre-simon-circle.png
+  bio: "Courtier d'Harpagon"
+  long_bio: "Maître Simon, est responsable des finances d'Harpagon, il est son
+courtier."
+  featured: "False"
+
+---
