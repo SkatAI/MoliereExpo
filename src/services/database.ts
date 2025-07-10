@@ -12,7 +12,3 @@ export const getDatabase = async (): Promise<SQLite.SQLiteDatabase> => {
   return db;
 };
 
-export const initDatabase = async (): Promise<SQLite.SQLiteDatabase> => {
-  return await getDatabase();
-};
-

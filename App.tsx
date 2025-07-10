@@ -2,7 +2,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Text, View } from 'react-native';
 import { useEffect, useState } from 'react';
 import './global.css';
-import { initDatabase } from './src/services/database';
+import { getDatabase } from './src/services/database';
 import { getAllPlays } from './src/services/playService';
 import { Play } from './src/types';
 
@@ -21,7 +21,7 @@ export default function App() {
       setError(null);
 
       // Initialize database
-      await initDatabase();
+      await getDatabase();
       console.log('Database initialized');
 
       // Load plays
