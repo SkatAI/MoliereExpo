@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import routes from './routes';
-import { initServerDatabase } from './database';
+import { getServerDatabase } from './database';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -35,7 +35,7 @@ app.get('/', (req, res) => {
 const startServer = () => {
   try {
     // Initialize SQLite database
-    initServerDatabase();
+    getServerDatabase();
 
     // Start Express server
     app.listen(PORT, () => {
