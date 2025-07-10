@@ -1,40 +1,56 @@
 export interface Play {
-  id: string;
+  play_id: string;
   title: string;
   coverImage: string;
   quote: string;
-  summary: string;
-  analysis: string;
-  characters: Character[];
-  acts: Act[];
+}
+
+export interface PlayContent {
+  content_id: string;
+  play_id: string;
+  content_type: 'summary' | 'analysis';
+  title: string;
+  content: string;        // Markdown/HTML with markup
+  content_plain: string;  // Plain text for search
+  created_at: string;
+  updated_at: string;
 }
 
 export interface Character {
+  char_id: string;
+  play_id: string;
   name: string;
-  avatar: string;
   bio: string;
   long_bio: string;
+  avatar: string;
   featured: boolean;
 }
 
-export interface Act {
-  actNumber: number;
-  scenes: Scene[];
+export interface SceneInfo {
+  play_id: string;
+  act_number: number;
+  scene_number: number;
+  verse_count: number;
+  summary: string;
+  characters: string[]; // char_ids appearing in this scene
 }
 
-export interface Scene {
-  actNumber: number;
-  sceneNumber: number;
-  summary?: string;
-  characters: string[];
-  verses: Verse[];
-}
 
 export interface Verse {
-  verse_id: number;
-  char: string;
-  text: string;
-  modern: string;
+  verse_id: string;
+  play_id: string;
+  act_number: number;
+  scene_number: number;
+  char_id: string;
+  original_text: string;
+  modern_text: string;
+  verse_order: number;
+}
+
+// Computed structure interfaces (derived from verses)
+export interface ActStructure {
+  act_number: number;
+  scenes: number[];
 }
 
 export type ReadingMode = 'default' | 'modern' | 'original';
