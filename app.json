@@ -13,7 +13,8 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.moliere-mobile"
     },
     "android": {
       "adaptiveIcon": {
@@ -27,6 +28,9 @@
     },
     "plugins": [
       "expo-sqlite"
+    ],
+    "assetBundlePatterns": [
+      "moliere.db"
     ]
   }
 }
