@@ -90,3 +90,5 @@ yarn-error.log*
 
 # But keep your seed database
 !assets/database/moliere_plays.db
+
+/wip
