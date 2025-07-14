@@ -92,3 +92,4 @@ yarn-error.log*
 !assets/database/moliere_plays.db
 
 /wip
+NEXT.md
