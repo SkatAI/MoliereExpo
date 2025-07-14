@@ -15,7 +15,7 @@ type HomePageProps = StackScreenProps<RootStackParamList, 'Home'>;
 
 export default function HomePage({ navigation, route }: HomePageProps) {
   const { plays } = route.params;
-  const { handlePlayPress } = usePlayNavigation();
+  const { handlePlayPress } = usePlayNavigation(plays);
 
   return (
     <Surface  style={{ flex: 1 }}>

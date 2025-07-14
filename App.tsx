@@ -12,8 +12,8 @@ import { getAllPlays } from './src/services/playService';
 
 type RootStackParamList = {
   Home: { plays: Play[] };
-  Play: { play: Play };
-  Resume: { play: Play };
+  Play: { play: Play; plays: Play[] };
+  Resume: { play: Play; plays: Play[] };
 };
 
 const Stack = createStackNavigator<RootStackParamList>();

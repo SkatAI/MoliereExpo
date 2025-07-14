@@ -10,15 +10,15 @@ import { usePlayNavigation } from '../hooks/usePlayNavigation';
 
 type RootStackParamList = {
   Home: { plays: Play[] };
-  Play: { play: Play };
-  Resume: { play: Play };
+  Play: { play: Play; plays: Play[] };
+  Resume: { play: Play; plays: Play[] };
 };
 
 type PlayPageProps = StackScreenProps<RootStackParamList, 'Play'>;
 
 export default function PlayPage({ navigation, route }: PlayPageProps) {
-  const { play } = route.params;
-  const { handleTabChange, handleHomePress, handleSwipeNavigate } = usePlayNavigation(play);
+  const { play, plays } = route.params;
+  const { handleTabChange, handleHomePress, handleSwipeNavigate } = usePlayNavigation(plays, play);
 
   return (
     <Surface style={{ flex: 1 }}>
