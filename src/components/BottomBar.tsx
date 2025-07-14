@@ -49,7 +49,7 @@ export default function BottomBar({ value, onValueChange, onHomePress }: BottomB
               <TouchableOpacity
                 style={{
                   paddingVertical: 12,
-                  paddingHorizontal: 16,
+                  paddingHorizontal: 0,
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
@@ -57,16 +57,10 @@ export default function BottomBar({ value, onValueChange, onHomePress }: BottomB
               >
                 <IconButton
                   icon="home"
-                  size={20}
+                  size={16}
                   iconColor={theme.colors.primary}
                 />
               </TouchableOpacity>
-              <View style={{
-                width: 1,
-                backgroundColor: theme.colors.outline,
-                opacity: 0.3,
-                height: '60%',
-              }} />
             </>
           )}
 
@@ -95,13 +89,6 @@ export default function BottomBar({ value, onValueChange, onHomePress }: BottomB
                   {button.label}
                 </Text>
               </TouchableOpacity>
-              {index < buttons.length - 1 && (
-                <View style={{
-                  width: 1,
-                  backgroundColor: theme.colors.outline,
-                  opacity: 0.3,
-                }} />
-              )}
             </React.Fragment>
           ))}
         </View>
