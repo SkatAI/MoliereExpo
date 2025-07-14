@@ -1,18 +1,33 @@
 import { getDatabase } from './database';
 import { Play, Character, Verse, ActStructure, SceneInfo } from '../types';
+import { stripHtml } from '../utils/textUtils';
 
 // ===== PLAY OPERATIONS =====
 
 export const getAllPlays = async (): Promise<Play[]> => {
   const db = await getDatabase();
   const result = await db.getAllAsync<Play>('SELECT * FROM plays ORDER BY play_key');
-  return result;
+  
+  return result.map(play => ({
+    ...play,
+    quote: stripHtml(play.quote),
+    presentation: play.presentation ? stripHtml(play.presentation) : play.presentation,
+    summary: stripHtml(play.summary),
+  }));
 };
 
 export const getPlay = async (playKey: string): Promise<Play | null> => {
   const db = await getDatabase();
   const result = await db.getFirstAsync<Play>('SELECT * FROM plays WHERE play_key = ?', [playKey]);
-  return result || null;
+  
+  if (!result) return null;
+  
+  return {
+    ...result,
+    quote: stripHtml(result.quote),
+    presentation: result.presentation ? stripHtml(result.presentation) : result.presentation,
+    summary: stripHtml(result.summary),
+  };
 };
 
 // ===== CHARACTER OPERATIONS =====
