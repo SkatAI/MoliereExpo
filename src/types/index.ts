@@ -6,6 +6,7 @@ export interface Play {
   quote: string;
   presentation?: string;
   summary: string;
+  detailed_summary?: string;
 }
 
 export interface Character {
