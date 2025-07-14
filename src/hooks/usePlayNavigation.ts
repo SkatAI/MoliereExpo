@@ -42,9 +42,14 @@ export function usePlayNavigation(play?: Play) {
     navigation.navigate('Play', { play: selectedPlay });
   };
 
+  const handleSwipeNavigate = (page: 'presentation' | 'summary') => {
+    handleTabChange(page);
+  };
+
   return {
     handleTabChange,
     handleHomePress,
     handlePlayPress,
+    handleSwipeNavigate,
   };
 }

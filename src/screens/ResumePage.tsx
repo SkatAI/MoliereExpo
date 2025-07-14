@@ -4,6 +4,7 @@ import { Surface, Text, Appbar } from 'react-native-paper';
 import { StackScreenProps } from '@react-navigation/stack';
 import { Play } from '../types';
 import BottomBar from '../components/BottomBar';
+import SwipeNavigator from '../components/SwipeNavigator';
 import { usePlayNavigation } from '../hooks/usePlayNavigation';
 
 type RootStackParamList = {
@@ -16,7 +17,7 @@ type ResumePageProps = StackScreenProps<RootStackParamList, 'Resume'>;
 
 export default function ResumePage({ navigation, route }: ResumePageProps) {
   const { play } = route.params;
-  const { handleTabChange, handleHomePress } = usePlayNavigation(play);
+  const { handleTabChange, handleHomePress, handleSwipeNavigate } = usePlayNavigation(play);
 
   return (
     <Surface style={{ flex: 1 }}>
@@ -25,25 +26,31 @@ export default function ResumePage({ navigation, route }: ResumePageProps) {
         <Appbar.Content title={play.title} />
       </Appbar.Header>
 
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
-        contentInsetAdjustmentBehavior="automatic"
+      <SwipeNavigator
+        play={play}
+        currentPage="summary"
+        onNavigate={handleSwipeNavigate}
       >
-        <Text variant="headlineMedium" style={{ marginBottom: 16 }}>
-        {play.title}: Résumé
-        </Text>
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
+          contentInsetAdjustmentBehavior="automatic"
+        >
+          <Text variant="headlineMedium" style={{ marginBottom: 16 }}>
+          {play.title}: Résumé
+          </Text>
 
-        {play.detailed_summary ? (
-          <Text variant="bodyLarge">
-            {play.detailed_summary}
-          </Text>
-        ) : (
-          <Text variant="bodyMedium" style={{ opacity: 0.6 }}>
-            Résumé non disponible
-          </Text>
-        )}
-      </ScrollView>
+          {play.detailed_summary ? (
+            <Text variant="bodyLarge">
+              {play.detailed_summary}
+            </Text>
+          ) : (
+            <Text variant="bodyMedium" style={{ opacity: 0.6 }}>
+              Résumé non disponible
+            </Text>
+          )}
+        </ScrollView>
+      </SwipeNavigator>
 
       <BottomBar
         value="summary"
