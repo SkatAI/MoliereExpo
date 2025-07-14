@@ -1,27 +1,23 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ScrollView } from 'react-native';
 import { Surface, Text, Appbar } from 'react-native-paper';
 import { StackScreenProps } from '@react-navigation/stack';
 import { Play } from '../types';
 import InfoCard from '../components/InfoCard';
 import BottomBar from '../components/BottomBar';
+import { usePlayNavigation } from '../hooks/usePlayNavigation';
 
 type RootStackParamList = {
   Home: { plays: Play[] };
   Play: { play: Play };
+  Resume: { play: Play };
 };
 
 type PlayPageProps = StackScreenProps<RootStackParamList, 'Play'>;
 
 export default function PlayPage({ navigation, route }: PlayPageProps) {
   const { play } = route.params;
-  const [selectedTab, setSelectedTab] = useState('presentation');
-
-  const handleTabChange = (value: string) => {
-    setSelectedTab(value);
-    // TODO: Navigate to different sections when other screens are built
-    console.log(`Selected tab: ${value}`);
-  };
+  const { handleTabChange, handleHomePress } = usePlayNavigation(play);
 
   return (
     <Surface style={{ flex: 1 }}>
@@ -54,7 +50,11 @@ export default function PlayPage({ navigation, route }: PlayPageProps) {
         )}
       </ScrollView>
 
-      <BottomBar value={selectedTab} onValueChange={handleTabChange} />
+      <BottomBar 
+        value="presentation" 
+        onValueChange={handleTabChange}
+        onHomePress={handleHomePress}
+      />
     </Surface>
   );
 }

@@ -5,6 +5,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import HomePage from './src/screens/HomePage';
 import PlayPage from './src/screens/PlayPage';
+import ResumePage from './src/screens/ResumePage';
 import { Play } from './src/types';
 import { getDatabase } from './src/services/database';
 import { getAllPlays } from './src/services/playService';
@@ -12,6 +13,7 @@ import { getAllPlays } from './src/services/playService';
 type RootStackParamList = {
   Home: { plays: Play[] };
   Play: { play: Play };
+  Resume: { play: Play };
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -103,6 +105,7 @@ export default function App() {
             initialParams={{ plays }}
           />
           <Stack.Screen name="Play" component={PlayPage} />
+          <Stack.Screen name="Resume" component={ResumePage} />
         </Stack.Navigator>
         <StatusBar style="auto" />
       </NavigationContainer>

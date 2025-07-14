@@ -1,6 +1,6 @@
 import { getDatabase } from './database';
 import { Play, Character, Verse, ActStructure, SceneInfo } from '../types';
-import { stripHtml } from '../utils/textUtils';
+import { processPlayText } from '../utils/textUtils';
 
 // ===== PLAY OPERATIONS =====
 
@@ -10,9 +10,10 @@ export const getAllPlays = async (): Promise<Play[]> => {
   
   return result.map(play => ({
     ...play,
-    quote: stripHtml(play.quote),
-    presentation: play.presentation ? stripHtml(play.presentation) : play.presentation,
-    summary: stripHtml(play.summary),
+    quote: processPlayText(play.quote),
+    presentation: play.presentation ? processPlayText(play.presentation) : play.presentation,
+    summary: processPlayText(play.summary),
+    detailed_summary: play.detailed_summary ? processPlayText(play.detailed_summary) : play.detailed_summary,
   }));
 };
 
@@ -24,9 +25,10 @@ export const getPlay = async (playKey: string): Promise<Play | null> => {
   
   return {
     ...result,
-    quote: stripHtml(result.quote),
-    presentation: result.presentation ? stripHtml(result.presentation) : result.presentation,
-    summary: stripHtml(result.summary),
+    quote: processPlayText(result.quote),
+    presentation: result.presentation ? processPlayText(result.presentation) : result.presentation,
+    summary: processPlayText(result.summary),
+    detailed_summary: result.detailed_summary ? processPlayText(result.detailed_summary) : result.detailed_summary,
   };
 };
 

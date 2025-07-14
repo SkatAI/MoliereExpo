@@ -3,20 +3,19 @@ import { ScrollView } from 'react-native';
 import { Surface, Text, Card } from 'react-native-paper';
 import { StackScreenProps } from '@react-navigation/stack';
 import { Play } from '../types';
+import { usePlayNavigation } from '../hooks/usePlayNavigation';
 
 type RootStackParamList = {
   Home: { plays: Play[] };
   Play: { play: Play };
+  Resume: { play: Play };
 };
 
 type HomePageProps = StackScreenProps<RootStackParamList, 'Home'>;
 
 export default function HomePage({ navigation, route }: HomePageProps) {
   const { plays } = route.params;
-
-  const handlePlayPress = (play: Play) => {
-    navigation.navigate('Play', { play });
-  };
+  const { handlePlayPress } = usePlayNavigation();
 
   return (
     <Surface  style={{ flex: 1 }}>
