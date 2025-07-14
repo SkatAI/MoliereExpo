@@ -7,8 +7,9 @@ import { usePlayNavigation } from '../hooks/usePlayNavigation';
 
 type RootStackParamList = {
   Home: { plays: Play[] };
-  Play: { play: Play };
-  Resume: { play: Play };
+  Play: { play: Play; plays: Play[] };
+  Resume: { play: Play; plays: Play[] };
+  Characters: { play: Play; plays: Play[] };
 };
 
 type HomePageProps = StackScreenProps<RootStackParamList, 'Home'>;

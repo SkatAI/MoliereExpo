@@ -12,6 +12,7 @@ type RootStackParamList = {
   Home: { plays: Play[] };
   Play: { play: Play; plays: Play[] };
   Resume: { play: Play; plays: Play[] };
+  Characters: { play: Play; plays: Play[] };
 };
 
 type PlayPageProps = StackScreenProps<RootStackParamList, 'Play'>;

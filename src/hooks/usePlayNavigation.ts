@@ -6,6 +6,7 @@ type RootStackParamList = {
   Home: { plays: Play[] };
   Play: { play: Play; plays: Play[] };
   Resume: { play: Play; plays: Play[] };
+  Characters: { play: Play; plays: Play[] };
 };
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
@@ -24,8 +25,7 @@ export function usePlayNavigation(plays: Play[], play?: Play) {
         navigation.navigate('Resume', { play, plays });
         break;
       case 'characters':
-        // TODO: Navigate to characters page when built
-        console.log('Navigate to characters');
+        navigation.navigate('Characters', { play, plays });
         break;
       case 'read':
         // TODO: Navigate to read page when built
