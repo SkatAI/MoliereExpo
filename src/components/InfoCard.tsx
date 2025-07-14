@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Card, Text, IconButton } from 'react-native-paper';
+import { TouchableOpacity } from 'react-native';
+import { Card, Text } from 'react-native-paper';
 
 interface InfoCardProps {
   title: string;
@@ -13,21 +14,13 @@ export default function InfoCard({ title, content }: InfoCardProps) {
     <Card style={{ marginBottom: 16 }}>
       <Card.Content>
         <Text variant="labelLarge" style={{ marginBottom: 4 }}>{title}</Text>
-        <Text
-          variant="bodyMedium"
-          numberOfLines={isExpanded ? undefined : 4}
-        >
-          {content}
-        </Text>
+        <TouchableOpacity onPress={() => setIsExpanded(e => !e)}>
+          <Text variant="bodyMedium" numberOfLines={isExpanded ? undefined : 4}>
+            {content}
+            {/* {!isExpanded && ' ⌄'} */}
+          </Text>
+        </TouchableOpacity>
       </Card.Content>
-      <Card.Actions style={{ justifyContent: 'flex-end' }}>
-        <IconButton
-          icon={isExpanded ? 'chevron-up' : 'chevron-down'}
-          size={16}
-          onPress={() => setIsExpanded(e => !e)}
-          accessibilityLabel={isExpanded ? 'Voir moins' : 'Voir plus'}
-        />
-      </Card.Actions>
     </Card>
   );
 }
