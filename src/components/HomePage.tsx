@@ -19,7 +19,7 @@ export default function HomePage({ navigation, route }: HomePageProps) {
   };
 
   return (
-    <Surface>
+    <Surface  style={{ flex: 1 }}>
       <ScrollView contentInsetAdjustmentBehavior="automatic">
         <Text variant="headlineMedium">Molière.love</Text>
         <Text variant="bodySmall">
