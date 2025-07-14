@@ -1,5 +1,5 @@
-import React from 'react';
-import { Card, Text } from 'react-native-paper';
+import React, { useState } from 'react';
+import { Card, Text, IconButton } from 'react-native-paper';
 
 interface InfoCardProps {
   title: string;
@@ -7,12 +7,27 @@ interface InfoCardProps {
 }
 
 export default function InfoCard({ title, content }: InfoCardProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   return (
-    <Card style={{  marginBottom: 32 }}>
+    <Card style={{ marginBottom: 16 }}>
       <Card.Content>
-        <Text variant="labelLarge">{title}</Text>
-        <Text variant="bodyMedium">{content}</Text>
+        <Text variant="labelLarge" style={{ marginBottom: 4 }}>{title}</Text>
+        <Text
+          variant="bodyMedium"
+          numberOfLines={isExpanded ? undefined : 4}
+        >
+          {content}
+        </Text>
       </Card.Content>
+      <Card.Actions style={{ justifyContent: 'flex-end' }}>
+        <IconButton
+          icon={isExpanded ? 'chevron-up' : 'chevron-down'}
+          size={16}
+          onPress={() => setIsExpanded(e => !e)}
+          accessibilityLabel={isExpanded ? 'Voir moins' : 'Voir plus'}
+        />
+      </Card.Actions>
     </Card>
   );
 }
