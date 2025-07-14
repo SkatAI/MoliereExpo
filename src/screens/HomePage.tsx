@@ -21,19 +21,20 @@ export default function HomePage({ navigation, route }: HomePageProps) {
   return (
     <Surface  style={{ flex: 1 }}>
       <ScrollView contentInsetAdjustmentBehavior="automatic">
-        <Text variant="headlineMedium">Molière.love</Text>
-        <Text variant="bodySmall">
-          Le français 🇫🇷 est la langue de Molière,
-          mais depuis 400 ans ⚜️ le français a bien évolué. Voici les pièces de Molière en français MODERNE
+        <Text variant="headlineMedium"  style ={{marginHorizontal: 8, textAlign: 'center' }}>❤️❤️ Molière ❤️❤️</Text>
+        <Text variant="bodyMedium" style ={{marginHorizontal: 8, marginBottom: 16 , textAlign: 'center'}}>
+          Depuis 400 ans, la langue de Molière a bien évolué.
+          Voici la version moderne des pièces de Molière.
         </Text>
 
         {plays.map((play) => (
           <Card
             key={play.play_key}
             onPress={() => handlePlayPress(play)}
+            style ={{marginBottom: 16 , marginHorizontal: 8}}
           >
             <Card.Content>
-              <Text variant="titleLarge">{play.title}</Text>
+              <Text variant="titleMedium">{play.title}</Text>
               <Text variant="bodySmall">{play.subtitle}</Text>
             </Card.Content>
           </Card>
