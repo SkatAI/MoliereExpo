@@ -1,28 +1,107 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { PaperProvider } from 'react-native-paper';
+import { PaperProvider, Surface, Text, ActivityIndicator, useTheme } from 'react-native-paper';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import HomePage from './src/components/HomePage';
 import PlayPage from './src/components/PlayPage';
 import { Play } from './src/types';
+import { getDatabase } from './src/services/database';
+import { getAllPlays } from './src/services/playService';
 
 type RootStackParamList = {
-  Home: undefined;
+  Home: { plays: Play[] };
   Play: { play: Play };
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
 
+function LoadingScreen() {
+  const theme = useTheme();
+  return (
+    <Surface>
+      <ActivityIndicator size="large" />
+      <Text variant="bodyLarge" >
+        Initializing Molière.love...
+      </Text>
+    </Surface>
+  );
+}
+
+function ErrorScreen({ error }: { error: string }) {
+  const theme = useTheme();
+  return (
+    <Surface >
+      <Text variant="headlineSmall" >
+        Error
+      </Text>
+      <Text variant="bodyMedium" >
+        {error}
+      </Text>
+    </Surface>
+  );
+}
+
 export default function App() {
+  const [plays, setPlays] = useState<Play[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    initializeApp();
+  }, []);
+
+  const initializeApp = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+
+      // Initialize database
+      await getDatabase();
+      console.log('Database initialized');
+
+      // Load plays
+      const existingPlays = await getAllPlays();
+      setPlays(existingPlays);
+
+      setIsLoading(false);
+    } catch (err) {
+      console.error('App initialization error:', err);
+      setError(err instanceof Error ? err.message : 'Unknown error');
+      setIsLoading(false);
+    }
+  };
+
+  if (error) {
+    return (
+      <PaperProvider>
+        <ErrorScreen error={error} />
+        <StatusBar style="auto" />
+      </PaperProvider>
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <PaperProvider>
+        <LoadingScreen />
+        <StatusBar style="auto" />
+      </PaperProvider>
+    );
+  }
+
   return (
     <PaperProvider>
       <NavigationContainer>
-        <Stack.Navigator 
+        <Stack.Navigator
           initialRouteName="Home"
           screenOptions={{ headerShown: false }}
         >
-          <Stack.Screen name="Home" component={HomePage} />
+          <Stack.Screen
+            name="Home"
+            component={HomePage}
+            initialParams={{ plays }}
+          />
           <Stack.Screen name="Play" component={PlayPage} />
         </Stack.Navigator>
         <StatusBar style="auto" />
