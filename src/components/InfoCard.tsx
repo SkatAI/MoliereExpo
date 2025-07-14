@@ -5,9 +5,10 @@ import { Card, Text } from 'react-native-paper';
 interface InfoCardProps {
   title: string;
   content: string;
+  num_lines?: number;
 }
 
-export default function InfoCard({ title, content }: InfoCardProps) {
+export default function InfoCard({ title, content, num_lines = 2 }: InfoCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -15,7 +16,7 @@ export default function InfoCard({ title, content }: InfoCardProps) {
       <Card.Content>
         <Text variant="labelLarge" style={{ marginBottom: 4 }}>{title}</Text>
         <TouchableOpacity onPress={() => setIsExpanded(e => !e)}>
-          <Text variant="bodyMedium" numberOfLines={isExpanded ? undefined : 4}>
+          <Text variant="bodyMedium" numberOfLines={isExpanded ? undefined : num_lines}>
             {content}
             {/* {!isExpanded && ' ⌄'} */}
           </Text>

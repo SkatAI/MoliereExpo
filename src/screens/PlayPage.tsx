@@ -26,22 +26,19 @@ export default function PlayPage({ navigation, route }: PlayPageProps) {
         contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
         contentInsetAdjustmentBehavior="automatic"
       >
-        <Text variant="headlineLarge" style={{ marginBottom: 8 }}>
-          {play.title}
-        </Text>
 
         {play.subtitle && (
-          <Text variant="titleMedium" style={{ marginBottom: 16 }}>
+          <Text variant="titleSmall" style={{ marginBottom: 16 }}>
             {play.subtitle}
           </Text>
         )}
 
         {play.summary && (
-          <InfoCard title="Résumé" content={play.summary} />
+          <InfoCard title="En quelques mots" content={play.summary} />
         )}
 
         {play.presentation && (
-          <InfoCard title="La pièce" content={play.presentation} />
+          <InfoCard title="Le contexte" content={play.presentation} />
         )}
 
         {play.quote && (
