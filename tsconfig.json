@@ -11,8 +11,6 @@
   },
   "include": [
     "**/*.ts",
-    "**/*.tsx",
-    "global.css",
-    "nativewind-env.d.ts"
+    "**/*.tsx"
   ]
 }

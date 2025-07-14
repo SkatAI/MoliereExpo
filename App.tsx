@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
-import { Text, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useEffect, useState } from 'react';
-import './global.css';
+import { PaperProvider, Surface, Text, Card, ActivityIndicator } from 'react-native-paper';
 import { getDatabase } from './src/services/database';
 import { getAllPlays } from './src/services/playService';
 import { Play } from './src/types';
@@ -39,33 +39,74 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <View className="flex-1 bg-white items-center justify-center">
-        <Text className="text-lg text-gray-600">Loading...</Text>
-        <StatusBar style="auto" />
-      </View>
+      <PaperProvider>
+        <Surface style={styles.container}>
+          <ActivityIndicator size="large" />
+          <Text variant="bodyLarge" style={styles.loadingText}>Loading...</Text>
+          <StatusBar style="auto" />
+        </Surface>
+      </PaperProvider>
     );
   }
 
   return (
-    <View className="flex-1 bg-white items-center justify-center p-4">
-      <Text className="text-2xl font-bold text-blue-600 mb-2">Molière Mobile App</Text>
+    <PaperProvider>
+      <Surface style={styles.container}>
+        <Text variant="headlineMedium" style={styles.title}>Molière.love</Text>
+        <Text variant="bodySmall"  style={styles.playKey}>Le français 🇫🇷 est la langue de Molière,
+        mais depuis 400 ans ⚜️ le français a bien évolué. Voici les pièces de Molière en français MODERNE</Text>
 
-      {error && (
-        <Text className="text-red-500 mb-4 text-center">{error}</Text>
-      )}
+        {error && (
+          <Text variant="bodyMedium" style={styles.errorText}>{error}</Text>
+        )}
 
-      <Text className="text-base text-gray-600 mb-4">
-        Database initialized! Found {plays.length} plays
-      </Text>
+        {/* <Text variant="bodyMedium" style={styles.subtitle}>
+          Database initialized! Found {plays.length} plays
+        </Text> */}
 
-      {plays.map((play) => (
-        <View key={play.play_key} className="bg-gray-100 p-3 mb-2 rounded-lg w-full">
-          <Text className="font-bold text-lg">{play.title}</Text>
-          <Text className="text-gray-600 text-sm">{play.play_key}</Text>
-        </View>
-      ))}
+        {plays.map((play) => (
+          <Card key={play.play_key} style={styles.playCard}>
+            <Card.Content>
+              <Text variant="titleLarge">{play.title}</Text>
+              <Text variant="bodySmall" style={styles.playKey}>{play.subtitle}</Text>
+            </Card.Content>
+          </Card>
+        ))}
 
-      <StatusBar style="auto" />
-    </View>
+        <StatusBar style="auto" />
+      </Surface>
+    </PaperProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+  },
+  loadingText: {
+    marginTop: 16,
+  },
+  title: {
+    marginBottom: 8,
+    color: '#1976d2',
+    fontWeight: 'bold',
+  },
+  errorText: {
+    color: '#d32f2f',
+    marginBottom: 16,
+    textAlign: 'center',
+  },
+  subtitle: {
+    marginBottom: 16,
+  },
+  playCard: {
+    width: '100%',
+    marginBottom: 8,
+  },
+  playKey: {
+    opacity: 0.6,
+  },
+});
