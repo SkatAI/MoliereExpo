@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ScrollView } from 'react-native';
 import { Surface, Text, Appbar } from 'react-native-paper';
 import { StackScreenProps } from '@react-navigation/stack';
 import { Play } from '../types';
 import InfoCard from '../components/InfoCard';
+import BottomBar from '../components/BottomBar';
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -14,6 +15,13 @@ type PlayPageProps = StackScreenProps<RootStackParamList, 'Play'>;
 
 export default function PlayPage({ navigation, route }: PlayPageProps) {
   const { play } = route.params;
+  const [selectedTab, setSelectedTab] = useState('presentation');
+
+  const handleTabChange = (value: string) => {
+    setSelectedTab(value);
+    // TODO: Navigate to different sections when other screens are built
+    console.log(`Selected tab: ${value}`);
+  };
 
   return (
     <Surface style={{ flex: 1 }}>
@@ -23,10 +31,10 @@ export default function PlayPage({ navigation, route }: PlayPageProps) {
       </Appbar.Header>
 
       <ScrollView
+        style={{ flex: 1 }}
         contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
         contentInsetAdjustmentBehavior="automatic"
       >
-
         {play.subtitle && (
           <Text variant="titleSmall" style={{ marginBottom: 16 }}>
             {play.subtitle}
@@ -44,9 +52,9 @@ export default function PlayPage({ navigation, route }: PlayPageProps) {
         {play.quote && (
           <InfoCard title="Citation" content={play.quote} />
         )}
-
-
       </ScrollView>
+
+      <BottomBar value={selectedTab} onValueChange={handleTabChange} />
     </Surface>
   );
 }
