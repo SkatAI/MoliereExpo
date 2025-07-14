@@ -1,8 +1,9 @@
 import React from 'react';
 import { ScrollView } from 'react-native';
-import { Surface, Text, Card, Appbar } from 'react-native-paper';
+import { Surface, Text, Appbar } from 'react-native-paper';
 import { StackScreenProps } from '@react-navigation/stack';
 import { Play } from '../types';
+import InfoCard from '../components/InfoCard';
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -35,28 +36,19 @@ export default function PlayPage({ navigation, route }: PlayPageProps) {
           </Text>
         )}
 
-        <Card style={{ marginBottom: 16 }}>
-          <Card.Content>
-            <Text variant="labelLarge" style={{ marginBottom: 4 }}>Citation</Text>
-            <Text variant="bodyLarge">"{play.quote}"</Text>
-          </Card.Content>
-        </Card>
-
-        {play.presentation && (
-          <Card style={{ marginBottom: 16 }}>
-            <Card.Content>
-              <Text variant="labelLarge" style={{ marginBottom: 4 }}>Présentation</Text>
-              <Text variant="bodyMedium">{play.presentation}</Text>
-            </Card.Content>
-          </Card>
+        {play.summary && (
+          <InfoCard title="Résumé" content={play.summary} />
         )}
 
-        <Card>
-          <Card.Content>
-            <Text variant="labelLarge" style={{ marginBottom: 4 }}>Résumé</Text>
-            <Text variant="bodyMedium">{play.summary}</Text>
-          </Card.Content>
-        </Card>
+        {play.presentation && (
+          <InfoCard title="La pièce" content={play.presentation} />
+        )}
+
+        {play.quote && (
+          <InfoCard title="Citation" content={play.quote} />
+        )}
+
+
       </ScrollView>
     </Surface>
   );
