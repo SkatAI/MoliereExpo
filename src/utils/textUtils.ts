@@ -1,30 +1,16 @@
 /**
- * Remove HTML tags and decode HTML entities from text
+ * Process text to preserve line breaks and clean content
  */
-export function stripHtml(html: string): string {
-  if (!html) return '';
+export function processPlayText(text: string): string {
+  if (!text) return '';
   
-  return html
-    // Remove HTML tags
-    .replace(/<[^>]*>/g, '')
-    // Decode common HTML entities
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&nbsp;/g, ' ')
-    // Clean up extra whitespace
-    .replace(/\s+/g, ' ')
+  return text
+    // Normalize different line break formats
+    .replace(/\r\n/g, '\n')  // Windows line breaks
+    .replace(/\r/g, '\n')    // Mac line breaks
+    // Clean up extra whitespace but preserve single line breaks
+    .replace(/[ \t]+/g, ' ')  // Multiple spaces/tabs to single space
+    .replace(/ *\n */g, '\n') // Remove spaces around line breaks
+    .replace(/\n{3,}/g, '\n\n') // Multiple line breaks to double
     .trim();
-}
-
-/**
- * Convert HTML line breaks to actual line breaks
- */
-export function convertLineBreaks(html: string): string {
-  return html
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/p>/gi, '\n\n')
-    .replace(/<p[^>]*>/gi, '');
 }
