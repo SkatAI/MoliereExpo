@@ -7,6 +7,7 @@ import HomePage from './src/screens/HomePage';
 import PlayPage from './src/screens/PlayPage';
 import ResumePage from './src/screens/ResumePage';
 import CharactersPage from './src/screens/CharactersPage';
+import ScenesPage from './src/screens/ScenesPage';
 import { Play } from './src/types';
 import { getDatabase } from './src/services/database';
 import { getAllPlays } from './src/services/playService';
@@ -16,6 +17,7 @@ type RootStackParamList = {
   Play: { play: Play; plays: Play[] };
   Resume: { play: Play; plays: Play[] };
   Characters: { play: Play; plays: Play[] };
+  Scenes: { play: Play; plays: Play[] };
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -109,6 +111,7 @@ export default function App() {
           <Stack.Screen name="Play" component={PlayPage} />
           <Stack.Screen name="Resume" component={ResumePage} />
           <Stack.Screen name="Characters" component={CharactersPage} />
+          <Stack.Screen name="Scenes" component={ScenesPage} />
         </Stack.Navigator>
         <StatusBar style="auto" />
       </NavigationContainer>

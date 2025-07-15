@@ -10,11 +10,11 @@ interface SwipeNavigatorProps {
   onNavigate: (page: 'presentation' | 'summary') => void;
 }
 
-export default function SwipeNavigator({ 
-  children, 
-  play, 
-  currentPage, 
-  onNavigate 
+export default function SwipeNavigator({
+  children,
+  play,
+  currentPage,
+  onNavigate
 }: SwipeNavigatorProps) {
   const swipeGesture = Gesture.Pan()
     .onEnd((event) => {
