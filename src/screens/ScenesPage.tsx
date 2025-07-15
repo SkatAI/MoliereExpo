@@ -94,24 +94,28 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       </Appbar.Header>
 
       {/* Acts Header */}
-      <View style={{ 
-        borderBottomWidth: 1, 
-        borderBottomColor: theme.colors.outline,
+      <View style={{
+        borderBottomWidth: 0,
+        // borderBottomColor: theme.colors.outline,
         backgroundColor: theme.colors.surface
       }}>
-        <ScrollView 
-          horizontal 
+        <ScrollView
+          horizontal
           showsHorizontalScrollIndicator={false}
           style={{ padding: 8 }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text variant="headlineSmall" style={{ marginBottom: 4, marginRight: 8 }}>
+              Acte :
+            </Text>
+
             {getActNumbers().map(actNumber => (
               <Button
-                key={actNumber}
-                mode={selectedAct === actNumber ? 'contained' : 'outlined'}
-                onPress={() => handleActChange(actNumber)}
-                style={{ marginHorizontal: 4 }}
-                compact
+              key={actNumber}
+              mode={selectedAct === actNumber ? 'contained' : 'outlined'}
+              onPress={() => handleActChange(actNumber)}
+              style={{ marginHorizontal: 4 }}
+              compact
               >
                 {toRoman(actNumber)}
               </Button>
@@ -122,17 +126,21 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
       {/* Scenes Header */}
       {selectedAct && currentActScenes.length > 0 && (
-        <View style={{ 
-          borderBottomWidth: 1, 
-          borderBottomColor: theme.colors.outline,
+        <View style={{
+          borderBottomWidth: 0,
+          // borderBottomColor: theme.colors.outline,
           backgroundColor: theme.colors.surface
         }}>
-          <ScrollView 
-            horizontal 
-            showsHorizontalScrollIndicator={false}
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={true}
             style={{ padding: 8 }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text variant="bodyMedium" style={{ marginBottom: 2, marginRight: 8 }}>
+              Scène :
+            </Text>
+
               {currentActScenes.map((scene, index) => (
                 <Button
                   key={`${scene.act}-${scene.scene}`}
@@ -151,39 +159,32 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
       {/* Scene Content */}
       {selectedAct && currentActScenes.length > 0 ? (
-        <ScrollView 
+        <ScrollView
           style={{ flex: 1 }}
           contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
           showsVerticalScrollIndicator={false}
         >
           {currentActScenes[selectedScene] && (
-            <Card style={{ marginBottom: 16 }}>
-              <Card.Content>
-                <Text variant="headlineSmall" style={{ marginBottom: 8 }}>
-                  Acte {toRoman(currentActScenes[selectedScene].act)}, Scène {currentActScenes[selectedScene].scene}
+            <>
+              <Text variant="headlineSmall" style={{ marginBottom: 8 }}>
+                Acte {toRoman(currentActScenes[selectedScene].act)}, Scène {currentActScenes[selectedScene].scene}
+              </Text>
+              {currentActScenes[selectedScene].personnages && (
+                <Text variant="bodyMedium" style={{ opacity: 0.7, marginBottom: 8 }}>
+                  {currentActScenes[selectedScene].personnages}
                 </Text>
-                {currentActScenes[selectedScene].title && (
-                  <Text variant="titleMedium" style={{ marginBottom: 8 }}>
-                    {currentActScenes[selectedScene].title}
-                  </Text>
-                )}
-                {currentActScenes[selectedScene].personnages && (
-                  <Text variant="bodyMedium" style={{ opacity: 0.7, marginBottom: 8 }}>
-                    {currentActScenes[selectedScene].personnages}
-                  </Text>
-                )}
-                {currentActScenes[selectedScene].subtitle && (
-                  <Text variant="bodySmall" style={{ opacity: 0.6, marginBottom: 8 }}>
-                    {currentActScenes[selectedScene].subtitle}
-                  </Text>
-                )}
-                {currentActScenes[selectedScene].summary && (
-                  <Text variant="bodyMedium">
-                    {currentActScenes[selectedScene].summary}
-                  </Text>
-                )}
-              </Card.Content>
-            </Card>
+              )}
+              {currentActScenes[selectedScene].subtitle && (
+                <Text variant="bodySmall" style={{ opacity: 0.6, marginBottom: 8 }}>
+                  {currentActScenes[selectedScene].subtitle}
+                </Text>
+              )}
+              {currentActScenes[selectedScene].summary && (
+                <Text variant="bodyMedium">
+                  {currentActScenes[selectedScene].summary}
+                </Text>
+              )}
+            </>
           )}
         </ScrollView>
       ) : (
