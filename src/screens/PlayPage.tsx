@@ -5,7 +5,6 @@ import { StackScreenProps } from '@react-navigation/stack';
 import { Play } from '../types';
 import InfoCard from '../components/InfoCard';
 import BottomBar from '../components/BottomBar';
-import SwipeNavigator from '../components/SwipeNavigator';
 import { usePlayNavigation } from '../hooks/usePlayNavigation';
 
 type RootStackParamList = {
@@ -19,7 +18,7 @@ type PlayPageProps = StackScreenProps<RootStackParamList, 'Play'>;
 
 export default function PlayPage({ navigation, route }: PlayPageProps) {
   const { play, plays } = route.params;
-  const { handleTabChange, handleHomePress, handleSwipeNavigate } = usePlayNavigation(plays, play);
+  const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
 
   return (
     <Surface style={{ flex: 1 }}>
@@ -27,12 +26,6 @@ export default function PlayPage({ navigation, route }: PlayPageProps) {
         <Appbar.BackAction onPress={() => navigation.goBack()} />
         <Appbar.Content title={play.title} />
       </Appbar.Header>
-
-      <SwipeNavigator
-        play={play}
-        currentPage="presentation"
-        onNavigate={handleSwipeNavigate}
-      >
         <ScrollView
           style={{ flex: 1 }}
           contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
@@ -56,10 +49,9 @@ export default function PlayPage({ navigation, route }: PlayPageProps) {
             <InfoCard title="Citation" content={play.quote} />
           )}
         </ScrollView>
-      </SwipeNavigator>
 
-      <BottomBar 
-        value="presentation" 
+      <BottomBar
+        value="presentation"
         onValueChange={handleTabChange}
         onHomePress={handleHomePress}
       />

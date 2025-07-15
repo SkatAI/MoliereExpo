@@ -4,7 +4,6 @@ import { Surface, Text, Appbar } from 'react-native-paper';
 import { StackScreenProps } from '@react-navigation/stack';
 import { Play } from '../types';
 import BottomBar from '../components/BottomBar';
-import SwipeNavigator from '../components/SwipeNavigator';
 import { usePlayNavigation } from '../hooks/usePlayNavigation';
 
 type RootStackParamList = {
@@ -18,7 +17,7 @@ type ResumePageProps = StackScreenProps<RootStackParamList, 'Resume'>;
 
 export default function ResumePage({ navigation, route }: ResumePageProps) {
   const { play, plays } = route.params;
-  const { handleTabChange, handleHomePress, handleSwipeNavigate } = usePlayNavigation(plays, play);
+  const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
 
   return (
     <Surface style={{ flex: 1 }}>
@@ -27,11 +26,6 @@ export default function ResumePage({ navigation, route }: ResumePageProps) {
         <Appbar.Content title={play.title} />
       </Appbar.Header>
 
-      <SwipeNavigator
-        play={play}
-        currentPage="summary"
-        onNavigate={handleSwipeNavigate}
-      >
         <ScrollView
           style={{ flex: 1 }}
           contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
@@ -51,7 +45,6 @@ export default function ResumePage({ navigation, route }: ResumePageProps) {
             </Text>
           )}
         </ScrollView>
-      </SwipeNavigator>
 
       <BottomBar
         value="summary"

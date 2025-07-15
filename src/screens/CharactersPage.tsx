@@ -4,7 +4,6 @@ import { Surface, Text, Appbar, Card, ActivityIndicator, useTheme } from 'react-
 import { StackScreenProps } from '@react-navigation/stack';
 import { Play, Character } from '../types';
 import BottomBar from '../components/BottomBar';
-import SwipeNavigator from '../components/SwipeNavigator';
 import { usePlayNavigation } from '../hooks/usePlayNavigation';
 import { getPlayCharacters } from '../services/playService';
 
@@ -19,7 +18,7 @@ type CharactersPageProps = StackScreenProps<RootStackParamList, 'Characters'>;
 
 export default function CharactersPage({ navigation, route }: CharactersPageProps) {
   const { play, plays } = route.params;
-  const { handleTabChange, handleHomePress, handleSwipeNavigate } = usePlayNavigation(plays, play);
+  const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
   const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
   const theme = useTheme();
@@ -50,12 +49,7 @@ export default function CharactersPage({ navigation, route }: CharactersPageProp
         <Appbar.Content title={play.title} />
       </Appbar.Header>
 
-      <SwipeNavigator
-        play={play}
-        currentPage="presentation"
-        onNavigate={handleSwipeNavigate}
-      >
-        <ScrollView
+      <ScrollView
           style={{ flex: 1 }}
           contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
           contentInsetAdjustmentBehavior="automatic"
@@ -116,7 +110,6 @@ export default function CharactersPage({ navigation, route }: CharactersPageProp
             </>
           )}
         </ScrollView>
-      </SwipeNavigator>
 
       <BottomBar
         value="characters"

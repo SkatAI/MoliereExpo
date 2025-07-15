@@ -20,7 +20,7 @@ export interface Character {
   slug: string;
 }
 
-export interface SceneInfo {
+export interface Scene {
   id?: number;
   play_key: string;
   act: number;
