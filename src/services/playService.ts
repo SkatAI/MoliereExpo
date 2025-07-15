@@ -1,5 +1,5 @@
 import { getDatabase } from './database';
-import { Play, Character, Verse, ActStructure, SceneInfo } from '../types';
+import { Play, Character, Verse, ActStructure, Scene } from '../types';
 import { processPlayText } from '../utils/textUtils';
 
 // ===== PLAY OPERATIONS =====
@@ -7,7 +7,7 @@ import { processPlayText } from '../utils/textUtils';
 export const getAllPlays = async (): Promise<Play[]> => {
   const db = await getDatabase();
   const result = await db.getAllAsync<Play>('SELECT * FROM plays ORDER BY play_key');
-  
+
   return result.map(play => ({
     ...play,
     quote: processPlayText(play.quote),
@@ -20,9 +20,9 @@ export const getAllPlays = async (): Promise<Play[]> => {
 export const getPlay = async (playKey: string): Promise<Play | null> => {
   const db = await getDatabase();
   const result = await db.getFirstAsync<Play>('SELECT * FROM plays WHERE play_key = ?', [playKey]);
-  
+
   if (!result) return null;
-  
+
   return {
     ...result,
     quote: processPlayText(result.quote),
@@ -60,18 +60,18 @@ export const getCharacter = async (slug: string): Promise<Character | null> => {
 
 // ===== SCENE OPERATIONS =====
 
-export const getPlayScenes = async (playKey: string): Promise<SceneInfo[]> => {
+export const getPlayScenes = async (playKey: string): Promise<Scene[]> => {
   const db = await getDatabase();
-  const result = await db.getAllAsync<SceneInfo>(
+  const result = await db.getAllAsync<Scene>(
     'SELECT * FROM scenes WHERE play_key = ? ORDER BY act, scene',
     [playKey]
   );
   return result;
 };
 
-export const getSceneInfo = async (playKey: string, act: number, scene: number): Promise<SceneInfo | null> => {
+export const getScene = async (playKey: string, act: number, scene: number): Promise<Scene | null> => {
   const db = await getDatabase();
-  const result = await db.getFirstAsync<SceneInfo>(
+  const result = await db.getFirstAsync<Scene>(
     'SELECT * FROM scenes WHERE play_key = ? AND act = ? AND scene = ?',
     [playKey, act, scene]
   );
