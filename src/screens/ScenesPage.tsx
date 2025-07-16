@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { ScrollView, View, TouchableOpacity } from "react-native";
+import { ScrollView, View, TouchableOpacity, Image } from "react-native";
 import {
   Surface,
   Text,
@@ -101,6 +101,13 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   }, [play.play_key, selectedAct, currentActScenes]);
 
   const currentActScenes = selectedAct ? getScenesByAct(selectedAct) : [];
+
+  const getUniqueCharacterSlugs = () => {
+    const uniqueSlugs = Array.from(
+      new Set(verses.map((verse) => verse.char_slug).filter(Boolean))
+    );
+    return uniqueSlugs;
+  };
 
   if (loading) {
     return (
@@ -240,6 +247,33 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             <>
               {currentActScenes[selectedScene].subtitle && currentActScenes[selectedScene].summary && (
                   <InfoCard title={currentActScenes[selectedScene].subtitle} content={currentActScenes[selectedScene].summary} />
+              )}
+
+              {!versesLoading && verses.length > 0 && (
+                <View style={{ marginBottom: 16 }}>
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={{ paddingHorizontal: 4 }}
+                  >
+                    {getUniqueCharacterSlugs().map((charSlug) => (
+                      <View key={charSlug} style={{ marginHorizontal: 4 }}>
+                        <Image
+                          source={{
+                            uri: `../assets/characters/${play.play_key}/${charSlug}_small.webp`
+                          }}
+                          style={{
+                            width: 48,
+                            height: 48,
+                            borderRadius: 24,
+                            backgroundColor: theme.colors.surfaceVariant
+                          }}
+                          resizeMode="cover"
+                        />
+                      </View>
+                    ))}
+                  </ScrollView>
+                </View>
               )}
 
               {currentActScenes[selectedScene].personnages && (
