@@ -13,6 +13,7 @@ import BottomBar from "../components/BottomBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayScenes } from "../services/playService";
 import { toRoman } from "../utils/romanNumerals";
+import InfoCard from "../components/InfoCard";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -118,8 +119,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         >
           <View style={{ flexDirection: "row", alignItems: "center" }}>
             <Text
-              variant="headlineSmall"
-              style={{ marginBottom: 4, marginRight: 16 }}
+              variant="titleMedium"
+              style={{ marginBottom: 4, marginRight: 0 }}
             >
               Acte :
             </Text>
@@ -128,7 +129,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               <TouchableOpacity
                 key={actNumber}
                 onPress={() => handleActChange(actNumber)}
-                style={{ marginHorizontal: 12 }}
+                style={{ marginHorizontal: 4 }}
               >
                 <Text
                   style={{
@@ -168,8 +169,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           >
             <View style={{ flexDirection: "row", alignItems: "center" }}>
               <Text
-                variant="bodyMedium"
-                style={{ marginBottom: 2, marginRight: 16 }}
+                variant="titleMedium"
+                style={{ marginBottom: 2, marginRight: 4 }}
               >
                 Scène :
               </Text>
@@ -178,7 +179,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                 <TouchableOpacity
                   key={`${scene.act}-${scene.scene}`}
                   onPress={() => handleSceneChange(index)}
-                  style={{ marginHorizontal: 10 }}
+                  style={{ marginHorizontal: 4 }}
                 >
                   <Text
                     style={{
@@ -211,29 +212,16 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         >
           {currentActScenes[selectedScene] && (
             <>
-              <Text variant="headlineSmall" style={{ marginBottom: 8 }}>
-                Acte {toRoman(currentActScenes[selectedScene].act)}, Scène{" "}
-                {currentActScenes[selectedScene].scene}
-              </Text>
+              {currentActScenes[selectedScene].subtitle && currentActScenes[selectedScene].summary && (
+                  <InfoCard title={currentActScenes[selectedScene].subtitle} content={currentActScenes[selectedScene].summary} />
+              )}
+
               {currentActScenes[selectedScene].personnages && (
                 <Text
-                  variant="bodyMedium"
+                  variant="titleSmall"
                   style={{ opacity: 0.7, marginBottom: 8 }}
                 >
                   {currentActScenes[selectedScene].personnages}
-                </Text>
-              )}
-              {currentActScenes[selectedScene].subtitle && (
-                <Text
-                  variant="bodySmall"
-                  style={{ opacity: 0.6, marginBottom: 8 }}
-                >
-                  {currentActScenes[selectedScene].subtitle}
-                </Text>
-              )}
-              {currentActScenes[selectedScene].summary && (
-                <Text variant="bodyMedium">
-                  {currentActScenes[selectedScene].summary}
                 </Text>
               )}
             </>
