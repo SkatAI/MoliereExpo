@@ -1,12 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { ScrollView, View } from 'react-native';
-import { Surface, Text, Appbar, useTheme, Button, ActivityIndicator, Card } from 'react-native-paper';
-import { StackScreenProps } from '@react-navigation/stack';
-import { Play, Scene } from '../types';
-import BottomBar from '../components/BottomBar';
-import { usePlayNavigation } from '../hooks/usePlayNavigation';
-import { getPlayScenes } from '../services/playService';
-import { toRoman } from '../utils/romanNumerals';
+import React, { useCallback, useEffect, useState } from "react";
+import { ScrollView, View, TouchableOpacity } from "react-native";
+import {
+  Surface,
+  Text,
+  Appbar,
+  useTheme,
+  ActivityIndicator,
+} from "react-native-paper";
+import { StackScreenProps } from "@react-navigation/stack";
+import { Play, Scene } from "../types";
+import BottomBar from "../components/BottomBar";
+import { usePlayNavigation } from "../hooks/usePlayNavigation";
+import { getPlayScenes } from "../services/playService";
+import { toRoman } from "../utils/romanNumerals";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -16,7 +22,7 @@ type RootStackParamList = {
   Scenes: { play: Play; plays: Play[] };
 };
 
-type ScenesPageProps = StackScreenProps<RootStackParamList, 'Scenes'>;
+type ScenesPageProps = StackScreenProps<RootStackParamList, "Scenes">;
 
 export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const { play, plays } = route.params;
@@ -27,11 +33,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const [selectedAct, setSelectedAct] = useState<number | null>(null);
   const [selectedScene, setSelectedScene] = useState<number>(0);
 
-  useEffect(() => {
-    loadScenes();
-  }, [play.play_key]);
-
-  const loadScenes = async () => {
+  const loadScenes = useCallback(async () => {
     try {
       setLoading(true);
       const playScenes = await getPlayScenes(play.play_key);
@@ -41,19 +43,25 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         setSelectedScene(0);
       }
     } catch (error) {
-      console.error('Error loading scenes:', error);
+      console.error("Error loading scenes:", error);
     } finally {
       setLoading(false);
     }
-  };
+  }, [play.play_key]);
+
+  useEffect(() => {
+    loadScenes();
+  }, [loadScenes]);
 
   const getActNumbers = () => {
-    const actNumbers = Array.from(new Set(scenes.map(scene => scene.act))).sort((a, b) => a - b);
+    const actNumbers = Array.from(
+      new Set(scenes.map((scene) => scene.act)),
+    ).sort((a, b) => a - b);
     return actNumbers;
   };
 
   const getScenesByAct = (act: number) => {
-    return scenes.filter(scene => scene.act === act);
+    return scenes.filter((scene) => scene.act === act);
   };
 
   const handleActChange = (actNumber: number) => {
@@ -74,7 +82,9 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           <Appbar.BackAction onPress={() => navigation.goBack()} />
           <Appbar.Content title={play.title} />
         </Appbar.Header>
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <View
+          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+        >
           <ActivityIndicator size="large" />
         </View>
         <BottomBar
@@ -94,31 +104,48 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       </Appbar.Header>
 
       {/* Acts Header */}
-      <View style={{
-        borderBottomWidth: 0,
-        // borderBottomColor: theme.colors.outline,
-        backgroundColor: theme.colors.surface
-      }}>
+      <View
+        style={{
+          borderBottomWidth: 0,
+          // borderBottomColor: theme.colors.outline,
+          backgroundColor: theme.colors.surface,
+        }}
+      >
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           style={{ padding: 8 }}
         >
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text variant="headlineSmall" style={{ marginBottom: 4, marginRight: 8 }}>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <Text
+              variant="headlineSmall"
+              style={{ marginBottom: 4, marginRight: 16 }}
+            >
               Acte :
             </Text>
 
-            {getActNumbers().map(actNumber => (
-              <Button
-              key={actNumber}
-              mode={selectedAct === actNumber ? 'contained' : 'outlined'}
-              onPress={() => handleActChange(actNumber)}
-              style={{ marginHorizontal: 4 }}
-              compact
+            {getActNumbers().map((actNumber) => (
+              <TouchableOpacity
+                key={actNumber}
+                onPress={() => handleActChange(actNumber)}
+                style={{ marginHorizontal: 12 }}
               >
-                {toRoman(actNumber)}
-              </Button>
+                <Text
+                  style={{
+                    fontSize: 18,
+                    fontWeight: selectedAct === actNumber ? "bold" : "normal",
+                    color:
+                      selectedAct === actNumber
+                        ? theme.colors.primary
+                        : theme.colors.onSurfaceVariant,
+                    borderBottomWidth: selectedAct === actNumber ? 2 : 0,
+                    borderBottomColor: theme.colors.primary,
+                    paddingBottom: 2,
+                  }}
+                >
+                  {toRoman(actNumber)}
+                </Text>
+              </TouchableOpacity>
             ))}
           </View>
         </ScrollView>
@@ -126,31 +153,49 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
       {/* Scenes Header */}
       {selectedAct && currentActScenes.length > 0 && (
-        <View style={{
-          borderBottomWidth: 0,
-          // borderBottomColor: theme.colors.outline,
-          backgroundColor: theme.colors.surface
-        }}>
+        <View
+          style={{
+            borderBottomWidth: 0,
+            // borderBottomColor: theme.colors.outline,
+            backgroundColor: theme.colors.surface,
+          }}
+        >
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={true}
+            contentContainerStyle={{ alignItems: "center" }}
             style={{ padding: 8 }}
           >
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Text variant="bodyMedium" style={{ marginBottom: 2, marginRight: 8 }}>
-              Scène :
-            </Text>
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <Text
+                variant="bodyMedium"
+                style={{ marginBottom: 2, marginRight: 16 }}
+              >
+                Scène :
+              </Text>
 
               {currentActScenes.map((scene, index) => (
-                <Button
+                <TouchableOpacity
                   key={`${scene.act}-${scene.scene}`}
-                  mode={selectedScene === index ? 'contained' : 'outlined'}
                   onPress={() => handleSceneChange(index)}
-                  style={{ marginHorizontal: 4 }}
-                  compact
+                  style={{ marginHorizontal: 10 }}
                 >
-                  {scene.scene}
-                </Button>
+                  <Text
+                    style={{
+                      fontSize: 16,
+                      fontWeight: selectedScene === index ? "bold" : "normal",
+                      color:
+                        selectedScene === index
+                          ? theme.colors.primary
+                          : theme.colors.onSurfaceVariant,
+                      borderBottomWidth: selectedScene === index ? 2 : 0,
+                      borderBottomColor: theme.colors.primary,
+                      paddingBottom: 2,
+                    }}
+                  >
+                    {scene.scene}
+                  </Text>
+                </TouchableOpacity>
               ))}
             </View>
           </ScrollView>
@@ -167,15 +212,22 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           {currentActScenes[selectedScene] && (
             <>
               <Text variant="headlineSmall" style={{ marginBottom: 8 }}>
-                Acte {toRoman(currentActScenes[selectedScene].act)}, Scène {currentActScenes[selectedScene].scene}
+                Acte {toRoman(currentActScenes[selectedScene].act)}, Scène{" "}
+                {currentActScenes[selectedScene].scene}
               </Text>
               {currentActScenes[selectedScene].personnages && (
-                <Text variant="bodyMedium" style={{ opacity: 0.7, marginBottom: 8 }}>
+                <Text
+                  variant="bodyMedium"
+                  style={{ opacity: 0.7, marginBottom: 8 }}
+                >
                   {currentActScenes[selectedScene].personnages}
                 </Text>
               )}
               {currentActScenes[selectedScene].subtitle && (
-                <Text variant="bodySmall" style={{ opacity: 0.6, marginBottom: 8 }}>
+                <Text
+                  variant="bodySmall"
+                  style={{ opacity: 0.6, marginBottom: 8 }}
+                >
                   {currentActScenes[selectedScene].subtitle}
                 </Text>
               )}
@@ -188,7 +240,9 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           )}
         </ScrollView>
       ) : (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <View
+          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+        >
           <Text variant="bodyMedium" style={{ opacity: 0.6 }}>
             Aucune scène disponible
           </Text>

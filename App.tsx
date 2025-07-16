@@ -1,16 +1,22 @@
-import React, { useEffect, useState } from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { PaperProvider, Surface, Text, ActivityIndicator, useTheme } from 'react-native-paper';
-import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import HomePage from './src/screens/HomePage';
-import PlayPage from './src/screens/PlayPage';
-import ResumePage from './src/screens/ResumePage';
-import CharactersPage from './src/screens/CharactersPage';
-import ScenesPage from './src/screens/ScenesPage';
-import { Play } from './src/types';
-import { getDatabase } from './src/services/database';
-import { getAllPlays } from './src/services/playService';
+import React, { useEffect, useState } from "react";
+import { StatusBar } from "expo-status-bar";
+import {
+  PaperProvider,
+  Surface,
+  Text,
+  ActivityIndicator,
+  useTheme,
+} from "react-native-paper";
+import { NavigationContainer } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import HomePage from "./src/screens/HomePage";
+import PlayPage from "./src/screens/PlayPage";
+import ResumePage from "./src/screens/ResumePage";
+import CharactersPage from "./src/screens/CharactersPage";
+import ScenesPage from "./src/screens/ScenesPage";
+import { Play } from "./src/types";
+import { getDatabase } from "./src/services/database";
+import { getAllPlays } from "./src/services/playService";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -27,9 +33,7 @@ function LoadingScreen() {
   return (
     <Surface>
       <ActivityIndicator size="large" />
-      <Text variant="bodyLarge" >
-        Initializing Molière.love...
-      </Text>
+      <Text variant="bodyLarge">Initializing Molière.love...</Text>
     </Surface>
   );
 }
@@ -37,13 +41,9 @@ function LoadingScreen() {
 function ErrorScreen({ error }: { error: string }) {
   const theme = useTheme();
   return (
-    <Surface >
-      <Text variant="headlineSmall" >
-        Error
-      </Text>
-      <Text variant="bodyMedium" >
-        {error}
-      </Text>
+    <Surface>
+      <Text variant="headlineSmall">Error</Text>
+      <Text variant="bodyMedium">{error}</Text>
     </Surface>
   );
 }
@@ -64,7 +64,7 @@ export default function App() {
 
       // Initialize database
       await getDatabase();
-      console.log('Database initialized');
+      console.log("Database initialized");
 
       // Load plays
       const existingPlays = await getAllPlays();
@@ -72,8 +72,8 @@ export default function App() {
 
       setIsLoading(false);
     } catch (err) {
-      console.error('App initialization error:', err);
-      setError(err instanceof Error ? err.message : 'Unknown error');
+      console.error("App initialization error:", err);
+      setError(err instanceof Error ? err.message : "Unknown error");
       setIsLoading(false);
     }
   };
@@ -118,4 +118,3 @@ export default function App() {
     </PaperProvider>
   );
 }
-

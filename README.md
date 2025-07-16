@@ -25,6 +25,7 @@ This will start the Expo development server. Use the Expo app on your device or 
 ## Database
 
 The app reads directly from a local SQLite database (`moliere.db`) containing:
+
 - Plays metadata
 - Characters information
 - Scenes data

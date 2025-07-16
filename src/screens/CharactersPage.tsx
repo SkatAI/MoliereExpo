@@ -1,11 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { ScrollView } from 'react-native';
-import { Surface, Text, Appbar, Card, ActivityIndicator, useTheme } from 'react-native-paper';
-import { StackScreenProps } from '@react-navigation/stack';
-import { Play, Character } from '../types';
-import BottomBar from '../components/BottomBar';
-import { usePlayNavigation } from '../hooks/usePlayNavigation';
-import { getPlayCharacters } from '../services/playService';
+import React, { useCallback, useEffect, useState } from "react";
+import { ScrollView } from "react-native";
+import {
+  Surface,
+  Text,
+  Appbar,
+  Card,
+  ActivityIndicator,
+} from "react-native-paper";
+import { StackScreenProps } from "@react-navigation/stack";
+import { Play, Character } from "../types";
+import BottomBar from "../components/BottomBar";
+import { usePlayNavigation } from "../hooks/usePlayNavigation";
+import { getPlayCharacters } from "../services/playService";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -14,33 +20,35 @@ type RootStackParamList = {
   Characters: { play: Play; plays: Play[] };
 };
 
-type CharactersPageProps = StackScreenProps<RootStackParamList, 'Characters'>;
+type CharactersPageProps = StackScreenProps<RootStackParamList, "Characters">;
 
-export default function CharactersPage({ navigation, route }: CharactersPageProps) {
+export default function CharactersPage({
+  navigation,
+  route,
+}: CharactersPageProps) {
   const { play, plays } = route.params;
   const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
   const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
-  const theme = useTheme();
 
-  useEffect(() => {
-    loadCharacters();
-  }, [play.play_key]);
-
-  const loadCharacters = async () => {
+  const loadCharacters = useCallback(async () => {
     try {
       setLoading(true);
       const playCharacters = await getPlayCharacters(play.play_key);
       setCharacters(playCharacters);
     } catch (error) {
-      console.error('Error loading characters:', error);
+      console.error("Error loading characters:", error);
     } finally {
       setLoading(false);
     }
-  };
+  }, [play.play_key]);
 
-  const featuredCharacters = characters.filter(char => char.featured);
-  const otherCharacters = characters.filter(char => !char.featured);
+  useEffect(() => {
+    loadCharacters();
+  }, [loadCharacters]);
+
+  const featuredCharacters = characters.filter((char) => char.featured);
+  const otherCharacters = characters.filter((char) => !char.featured);
 
   return (
     <Surface style={{ flex: 1 }}>
@@ -50,66 +58,68 @@ export default function CharactersPage({ navigation, route }: CharactersPageProp
       </Appbar.Header>
 
       <ScrollView
-          style={{ flex: 1 }}
-          contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
-          contentInsetAdjustmentBehavior="automatic"
-        >
-          <Text variant="headlineMedium" style={{ marginBottom: 16 }}>
-            Personnages
-          </Text>
+        style={{ flex: 1 }}
+        contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
+        contentInsetAdjustmentBehavior="automatic"
+      >
+        <Text variant="headlineMedium" style={{ marginBottom: 16 }}>
+          Personnages
+        </Text>
 
-          {loading ? (
-            <ActivityIndicator size="large" style={{ marginTop: 32 }} />
-          ) : (
-            <>
-              {featuredCharacters.length > 0 && (
-                <>
-                  <Text variant="titleMedium" style={{ marginBottom: 12 }}>
-                    Personnages principaux
-                  </Text>
-                  {featuredCharacters.map((character) => (
-                    <Card key={character.id} style={{ marginBottom: 16 }}>
-                      <Card.Content>
-                        <Text variant="titleMedium" style={{ marginBottom: 8 }}>
-                          {character.name}
-                        </Text>
-                        <Text variant="bodyMedium">
-                          {character.long_bio}
-                        </Text>
-                      </Card.Content>
-                    </Card>
-                  ))}
-                </>
-              )}
-
-              {otherCharacters.length > 0 && (
-                <>
-                  <Text variant="titleMedium" style={{ marginBottom: 12, marginTop: 16 }}>
-                    Autres personnages
-                  </Text>
-                  {otherCharacters.map((character) => (
-                    <Card key={character.id} style={{ marginBottom: 16 }}>
-                      <Card.Content>
-                        <Text variant="titleMedium" style={{ marginBottom: 8 }}>
-                          {character.name}
-                        </Text>
-                        <Text variant="bodyMedium">
-                          {character.long_bio}
-                        </Text>
-                      </Card.Content>
-                    </Card>
-                  ))}
-                </>
-              )}
-
-              {characters.length === 0 && !loading && (
-                <Text variant="bodyMedium" style={{ opacity: 0.6, textAlign: 'center', marginTop: 32 }}>
-                  Aucun personnage disponible
+        {loading ? (
+          <ActivityIndicator size="large" style={{ marginTop: 32 }} />
+        ) : (
+          <>
+            {featuredCharacters.length > 0 && (
+              <>
+                <Text variant="titleMedium" style={{ marginBottom: 12 }}>
+                  Personnages principaux
                 </Text>
-              )}
-            </>
-          )}
-        </ScrollView>
+                {featuredCharacters.map((character) => (
+                  <Card key={character.id} style={{ marginBottom: 16 }}>
+                    <Card.Content>
+                      <Text variant="titleMedium" style={{ marginBottom: 8 }}>
+                        {character.name}
+                      </Text>
+                      <Text variant="bodyMedium">{character.long_bio}</Text>
+                    </Card.Content>
+                  </Card>
+                ))}
+              </>
+            )}
+
+            {otherCharacters.length > 0 && (
+              <>
+                <Text
+                  variant="titleMedium"
+                  style={{ marginBottom: 12, marginTop: 16 }}
+                >
+                  Autres personnages
+                </Text>
+                {otherCharacters.map((character) => (
+                  <Card key={character.id} style={{ marginBottom: 16 }}>
+                    <Card.Content>
+                      <Text variant="titleMedium" style={{ marginBottom: 8 }}>
+                        {character.name}
+                      </Text>
+                      <Text variant="bodyMedium">{character.long_bio}</Text>
+                    </Card.Content>
+                  </Card>
+                ))}
+              </>
+            )}
+
+            {characters.length === 0 && !loading && (
+              <Text
+                variant="bodyMedium"
+                style={{ opacity: 0.6, textAlign: "center", marginTop: 32 }}
+              >
+                Aucun personnage disponible
+              </Text>
+            )}
+          </>
+        )}
+      </ScrollView>
 
       <BottomBar
         value="characters"

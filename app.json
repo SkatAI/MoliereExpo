@@ -26,11 +26,7 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": [
-      "expo-sqlite"
-    ],
-    "assetBundlePatterns": [
-      "moliere.db"
-    ]
+    "plugins": ["expo-sqlite"],
+    "assetBundlePatterns": ["moliere.db"]
   }
 }

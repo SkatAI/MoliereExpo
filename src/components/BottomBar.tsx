@@ -1,7 +1,7 @@
-import React from 'react';
-import { View, TouchableOpacity } from 'react-native';
-import { Surface, Text, IconButton, useTheme } from 'react-native-paper';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import React from "react";
+import { View, TouchableOpacity } from "react-native";
+import { Surface, Text, IconButton, useTheme } from "react-native-paper";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface BottomBarProps {
   value: string;
@@ -9,40 +9,48 @@ interface BottomBarProps {
   onHomePress?: () => void;
 }
 
-export default function BottomBar({ value, onValueChange, onHomePress }: BottomBarProps) {
+export default function BottomBar({
+  value,
+  onValueChange,
+  onHomePress,
+}: BottomBarProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
 
   const buttons = [
     {
-      value: 'presentation',
-      label: 'Préz.',
+      value: "presentation",
+      label: "Préz.",
     },
     {
-      value: 'summary',
-      label: 'Récap',
+      value: "summary",
+      label: "Récap",
     },
     {
-      value: 'characters',
-      label: 'Persos',
+      value: "characters",
+      label: "Persos",
     },
     {
-      value: 'read',
-      label: 'Lire',
+      value: "read",
+      label: "Lire",
     },
   ];
 
   return (
     <View>
-      <View style={{
-        height: 1,
-        backgroundColor: theme.colors.outline
-      }} />
-      <Surface style={{
-        paddingBottom: insets.bottom,
-        borderRadius: 0
-      }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <View
+        style={{
+          height: 1,
+          backgroundColor: theme.colors.outline,
+        }}
+      />
+      <Surface
+        style={{
+          paddingBottom: insets.bottom,
+          borderRadius: 0,
+        }}
+      >
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
           {/* Home Icon Button */}
           {onHomePress && (
             <>
@@ -50,8 +58,8 @@ export default function BottomBar({ value, onValueChange, onHomePress }: BottomB
                 style={{
                   paddingVertical: 12,
                   paddingHorizontal: 0,
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  alignItems: "center",
+                  justifyContent: "center",
                 }}
                 onPress={onHomePress}
               >
@@ -71,19 +79,21 @@ export default function BottomBar({ value, onValueChange, onHomePress }: BottomB
                 style={{
                   flex: 1,
                   paddingVertical: 12,
-                  backgroundColor: value === button.value
-                    ? theme.colors.secondaryContainer
-                    : 'transparent',
+                  backgroundColor:
+                    value === button.value
+                      ? theme.colors.secondaryContainer
+                      : "transparent",
                 }}
                 onPress={() => onValueChange(button.value)}
               >
                 <Text
                   variant="labelLarge"
                   style={{
-                    textAlign: 'center',
-                    color: value === button.value
-                      ? theme.colors.onSecondaryContainer
-                      : theme.colors.onSurface,
+                    textAlign: "center",
+                    color:
+                      value === button.value
+                        ? theme.colors.onSecondaryContainer
+                        : theme.colors.onSurface,
                   }}
                 >
                   {button.label}

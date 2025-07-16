@@ -1,6 +1,6 @@
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { Play } from '../types';
+import { useNavigation } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { Play } from "../types";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -19,32 +19,32 @@ export function usePlayNavigation(plays: Play[], play?: Play) {
     if (!play) return;
 
     switch (value) {
-      case 'presentation':
-        navigation.navigate('Play', { play, plays });
+      case "presentation":
+        navigation.navigate("Play", { play, plays });
         break;
-      case 'summary':
-        navigation.navigate('Resume', { play, plays });
+      case "summary":
+        navigation.navigate("Resume", { play, plays });
         break;
-      case 'characters':
-        navigation.navigate('Characters', { play, plays });
+      case "characters":
+        navigation.navigate("Characters", { play, plays });
         break;
-      case 'read':
-        navigation.navigate('Scenes', { play, plays });
+      case "read":
+        navigation.navigate("Scenes", { play, plays });
         break;
     }
   };
 
   const handleHomePress = () => {
-    navigation.navigate('Home', { plays });
+    navigation.navigate("Home", { plays });
   };
 
   const handlePlayPress = (selectedPlay: Play) => {
-    navigation.navigate('Play', { play: selectedPlay, plays });
+    navigation.navigate("Play", { play: selectedPlay, plays });
   };
 
   return {
     handleTabChange,
     handleHomePress,
-    handlePlayPress
+    handlePlayPress,
   };
 }

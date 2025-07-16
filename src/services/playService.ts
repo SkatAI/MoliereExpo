@@ -1,60 +1,80 @@
-import { getDatabase } from './database';
-import { Play, Character, Verse, ActStructure, Scene } from '../types';
-import { processPlayText } from '../utils/textUtils';
+import { getDatabase } from "./database";
+import { Play, Character, Verse, ActStructure, Scene } from "../types";
+import { processPlayText } from "../utils/textUtils";
 
 // ===== PLAY OPERATIONS =====
 
 export const getAllPlays = async (): Promise<Play[]> => {
   const db = await getDatabase();
-  const result = await db.getAllAsync<Play>('SELECT * FROM plays ORDER BY play_key');
+  const result = await db.getAllAsync<Play>(
+    "SELECT * FROM plays ORDER BY play_key",
+  );
 
-  return result.map(play => ({
+  return result.map((play) => ({
     ...play,
     quote: processPlayText(play.quote),
-    presentation: play.presentation ? processPlayText(play.presentation) : play.presentation,
+    presentation: play.presentation
+      ? processPlayText(play.presentation)
+      : play.presentation,
     summary: processPlayText(play.summary),
-    detailed_summary: play.detailed_summary ? processPlayText(play.detailed_summary) : play.detailed_summary,
+    detailed_summary: play.detailed_summary
+      ? processPlayText(play.detailed_summary)
+      : play.detailed_summary,
   }));
 };
 
 export const getPlay = async (playKey: string): Promise<Play | null> => {
   const db = await getDatabase();
-  const result = await db.getFirstAsync<Play>('SELECT * FROM plays WHERE play_key = ?', [playKey]);
+  const result = await db.getFirstAsync<Play>(
+    "SELECT * FROM plays WHERE play_key = ?",
+    [playKey],
+  );
 
   if (!result) return null;
 
   return {
     ...result,
     quote: processPlayText(result.quote),
-    presentation: result.presentation ? processPlayText(result.presentation) : result.presentation,
+    presentation: result.presentation
+      ? processPlayText(result.presentation)
+      : result.presentation,
     summary: processPlayText(result.summary),
-    detailed_summary: result.detailed_summary ? processPlayText(result.detailed_summary) : result.detailed_summary,
+    detailed_summary: result.detailed_summary
+      ? processPlayText(result.detailed_summary)
+      : result.detailed_summary,
   };
 };
 
 // ===== CHARACTER OPERATIONS =====
 
-export const getPlayCharacters = async (playKey: string): Promise<Character[]> => {
+export const getPlayCharacters = async (
+  playKey: string,
+): Promise<Character[]> => {
   const db = await getDatabase();
   const result = await db.getAllAsync<Character>(
-    'SELECT * FROM characters WHERE play_key = ? ORDER BY featured DESC, name ASC',
-    [playKey]
+    "SELECT * FROM characters WHERE play_key = ? ORDER BY featured DESC, name ASC",
+    [playKey],
   );
   return result;
 };
 
-export const getFeaturedCharacters = async (playKey: string): Promise<Character[]> => {
+export const getFeaturedCharacters = async (
+  playKey: string,
+): Promise<Character[]> => {
   const db = await getDatabase();
   const result = await db.getAllAsync<Character>(
-    'SELECT * FROM characters WHERE play_key = ? AND featured = 1 ORDER BY name ASC',
-    [playKey]
+    "SELECT * FROM characters WHERE play_key = ? AND featured = 1 ORDER BY name ASC",
+    [playKey],
   );
   return result;
 };
 
 export const getCharacter = async (slug: string): Promise<Character | null> => {
   const db = await getDatabase();
-  const result = await db.getFirstAsync<Character>('SELECT * FROM characters WHERE slug = ?', [slug]);
+  const result = await db.getFirstAsync<Character>(
+    "SELECT * FROM characters WHERE slug = ?",
+    [slug],
+  );
   return result || null;
 };
 
@@ -63,28 +83,36 @@ export const getCharacter = async (slug: string): Promise<Character | null> => {
 export const getPlayScenes = async (playKey: string): Promise<Scene[]> => {
   const db = await getDatabase();
   const result = await db.getAllAsync<Scene>(
-    'SELECT * FROM scenes WHERE play_key = ? ORDER BY act, scene',
-    [playKey]
+    "SELECT * FROM scenes WHERE play_key = ? ORDER BY act, scene",
+    [playKey],
   );
   return result;
 };
 
-export const getScene = async (playKey: string, act: number, scene: number): Promise<Scene | null> => {
+export const getScene = async (
+  playKey: string,
+  act: number,
+  scene: number,
+): Promise<Scene | null> => {
   const db = await getDatabase();
   const result = await db.getFirstAsync<Scene>(
-    'SELECT * FROM scenes WHERE play_key = ? AND act = ? AND scene = ?',
-    [playKey, act, scene]
+    "SELECT * FROM scenes WHERE play_key = ? AND act = ? AND scene = ?",
+    [playKey, act, scene],
   );
   return result || null;
 };
 
 // ===== VERSE OPERATIONS =====
 
-export const getSceneVerses = async (playKey: string, act: number, scene: number): Promise<Verse[]> => {
+export const getSceneVerses = async (
+  playKey: string,
+  act: number,
+  scene: number,
+): Promise<Verse[]> => {
   const db = await getDatabase();
   const result = await db.getAllAsync<Verse>(
-    'SELECT * FROM verses WHERE play_key = ? AND act = ? AND scene = ? ORDER BY verse_id ASC',
-    [playKey, act, scene]
+    "SELECT * FROM verses WHERE play_key = ? AND act = ? AND scene = ? ORDER BY verse_id ASC",
+    [playKey, act, scene],
   );
   return result;
 };
@@ -92,19 +120,21 @@ export const getSceneVerses = async (playKey: string, act: number, scene: number
 export const getCharacterVerses = async (char: string): Promise<Verse[]> => {
   const db = await getDatabase();
   const result = await db.getAllAsync<Verse>(
-    'SELECT * FROM verses WHERE char = ? ORDER BY play_key, act, scene, verse_id ASC',
-    [char]
+    "SELECT * FROM verses WHERE char = ? ORDER BY play_key, act, scene, verse_id ASC",
+    [char],
   );
   return result;
 };
 
 // ===== COMPUTED NAVIGATION =====
 
-export const getPlayStructure = async (playKey: string): Promise<ActStructure[]> => {
+export const getPlayStructure = async (
+  playKey: string,
+): Promise<ActStructure[]> => {
   const db = await getDatabase();
-  const result = await db.getAllAsync<{act: number, scene: number}>(
-    'SELECT DISTINCT act, scene FROM verses WHERE play_key = ? ORDER BY act, scene',
-    [playKey]
+  const result = await db.getAllAsync<{ act: number; scene: number }>(
+    "SELECT DISTINCT act, scene FROM verses WHERE play_key = ? ORDER BY act, scene",
+    [playKey],
   );
 
   // Group scenes by act
@@ -119,7 +149,7 @@ export const getPlayStructure = async (playKey: string): Promise<ActStructure[]>
   // Convert to ActStructure array
   return Array.from(actMap.entries()).map(([act_number, scenes]) => ({
     act_number,
-    scenes: scenes.sort((a, b) => a - b)
+    scenes: scenes.sort((a, b) => a - b),
   }));
 };
 
@@ -129,8 +159,8 @@ export const searchVerses = async (query: string): Promise<Verse[]> => {
   const db = await getDatabase();
   const searchTerm = `%${query}%`;
   const result = await db.getAllAsync<Verse>(
-    'SELECT * FROM verses WHERE original LIKE ? OR modern LIKE ? ORDER BY play_key, act, scene, verse_id',
-    [searchTerm, searchTerm]
+    "SELECT * FROM verses WHERE original LIKE ? OR modern LIKE ? ORDER BY play_key, act, scene, verse_id",
+    [searchTerm, searchTerm],
   );
   return result;
 };
