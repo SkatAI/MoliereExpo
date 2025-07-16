@@ -8,10 +8,10 @@ import {
   ActivityIndicator,
 } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
-import { Play, Scene } from "../types";
+import { Play, Scene, Verse } from "../types";
 import BottomBar from "../components/BottomBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
-import { getPlayScenes } from "../services/playService";
+import { getPlayScenes, getSceneVerses } from "../services/playService";
 import { toRoman } from "../utils/romanNumerals";
 import InfoCard from "../components/InfoCard";
 
@@ -30,7 +30,9 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
   const theme = useTheme();
   const [scenes, setScenes] = useState<Scene[]>([]);
+  const [verses, setVerses] = useState<Verse[]>([]);
   const [loading, setLoading] = useState(true);
+  const [versesLoading, setVersesLoading] = useState(false);
   const [selectedAct, setSelectedAct] = useState<number | null>(null);
   const [selectedScene, setSelectedScene] = useState<number>(0);
 
@@ -54,6 +56,12 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     loadScenes();
   }, [loadScenes]);
 
+  useEffect(() => {
+    if (selectedAct && currentActScenes.length > 0) {
+      loadVerses(0);
+    }
+  }, [selectedAct, currentActScenes, loadVerses]);
+
   const getActNumbers = () => {
     const actNumbers = Array.from(
       new Set(scenes.map((scene) => scene.act)),
@@ -68,11 +76,29 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const handleActChange = (actNumber: number) => {
     setSelectedAct(actNumber);
     setSelectedScene(0);
+    setVerses([]);
   };
 
   const handleSceneChange = (sceneIndex: number) => {
     setSelectedScene(sceneIndex);
+    loadVerses(sceneIndex);
   };
+
+  const loadVerses = useCallback(async (sceneIndex: number) => {
+    if (!selectedAct || !currentActScenes[sceneIndex]) return;
+    
+    try {
+      setVersesLoading(true);
+      const scene = currentActScenes[sceneIndex];
+      const sceneVerses = await getSceneVerses(play.play_key, scene.act, scene.scene);
+      setVerses(sceneVerses);
+    } catch (error) {
+      console.error("Error loading verses:", error);
+      setVerses([]);
+    } finally {
+      setVersesLoading(false);
+    }
+  }, [play.play_key, selectedAct, currentActScenes]);
 
   const currentActScenes = selectedAct ? getScenesByAct(selectedAct) : [];
 
@@ -219,10 +245,70 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               {currentActScenes[selectedScene].personnages && (
                 <Text
                   variant="titleSmall"
-                  style={{ opacity: 0.7, marginBottom: 8 }}
+                  style={{ opacity: 0.7, marginBottom: 16 }}
                 >
                   {currentActScenes[selectedScene].personnages}
                 </Text>
+              )}
+
+              {versesLoading ? (
+                <View style={{ flex: 1, justifyContent: "center", alignItems: "center", paddingVertical: 32 }}>
+                  <ActivityIndicator size="large" />
+                </View>
+              ) : (
+                verses.map((verse, index) => (
+                  <View key={verse.id || index} style={{ marginBottom: 16 }}>
+                    <View style={{ flexDirection: "row", alignItems: "baseline", marginBottom: 4 }}>
+                      <Text
+                        variant="bodySmall"
+                        style={{ 
+                          opacity: 0.4, 
+                          marginRight: 8,
+                          minWidth: 24
+                        }}
+                      >
+                        {verse.verse_id}
+                      </Text>
+                      <Text
+                        variant="titleSmall"
+                        style={{ 
+                          color: theme.colors.primary,
+                          fontWeight: "600"
+                        }}
+                      >
+                        {verse.char}
+                      </Text>
+                    </View>
+                    
+                    <View style={{ marginBottom: 8 }}>
+                      <Text
+                        variant="bodyMedium"
+                        style={{
+                          fontFamily: "sans-serif",
+                          textAlign: "left",
+                          lineHeight: 20
+                        }}
+                      >
+                        {verse.modern}
+                      </Text>
+                    </View>
+                    
+                    <View>
+                      <Text
+                        variant="bodyMedium"
+                        style={{
+                          fontFamily: "serif",
+                          fontStyle: "italic",
+                          textAlign: "right",
+                          opacity: 0.7,
+                          lineHeight: 20
+                        }}
+                      >
+                        {verse.original}
+                      </Text>
+                    </View>
+                  </View>
+                ))
               )}
             </>
           )}
