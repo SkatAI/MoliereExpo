@@ -27,7 +27,7 @@ export interface Scene {
   scene: number;
   title: string;
   personnages: string;
-  subtitle?: string;
+  subtitle: string;
   summary: string;
 }
 

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState, useMemo } from "react";
-import { ScrollView, View, TouchableOpacity, Image } from "react-native";
+import { ScrollView, View, Image } from "react-native";
 import {
   Surface,
   Text,
@@ -12,9 +12,9 @@ import { Play, Scene, Verse } from "../types";
 import BottomBar from "../components/BottomBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayScenes, getSceneVerses } from "../services/playService";
-import { toRoman } from "../utils/romanNumerals";
 import InfoCard from "../components/InfoCard";
 import ActSceneNavigation from "../components/ActSceneNavigation";
+import CharacterAvatars from "../components/CharacterAvatars";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -53,12 +53,10 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     }
   }, [play.play_key]);
 
-  const getScenesByAct = (act: number) => {
-    return scenes.filter((scene) => scene.act === act);
-  };
-
   const currentActScenes = useMemo(() => {
-    return selectedAct ? scenes.filter((scene) => scene.act === selectedAct) : [];
+    return selectedAct
+      ? scenes.filter((scene) => scene.act === selectedAct)
+      : [];
   }, [selectedAct, scenes]);
 
   const loadVerses = useCallback(
@@ -103,13 +101,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const handleSceneChange = (sceneIndex: number) => {
     setSelectedScene(sceneIndex);
     loadVerses(sceneIndex);
-  };
-
-  const getUniqueCharacterSlugs = () => {
-    const uniqueSlugs = Array.from(
-      new Set(verses.map((verse) => verse.char_slug).filter(Boolean)),
-    );
-    return uniqueSlugs;
   };
 
   if (loading) {
@@ -167,28 +158,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
               {!versesLoading && verses.length > 0 && (
                 <View style={{ marginBottom: 16 }}>
-                  <ScrollView
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    contentContainerStyle={{ paddingHorizontal: 4 }}
-                  >
-                    {getUniqueCharacterSlugs().map((charSlug) => (
-                      <View key={charSlug} style={{ marginHorizontal: 4 }}>
-                        <Image
-                          source={{
-                            uri: `../assets/characters/${play.play_key}/${charSlug}_small.webp`,
-                          }}
-                          style={{
-                            width: 48,
-                            height: 48,
-                            borderRadius: 24,
-                            backgroundColor: theme.colors.surfaceVariant,
-                          }}
-                          resizeMode="cover"
-                        />
-                      </View>
-                    ))}
-                  </ScrollView>
+                  <CharacterAvatars playKey={play.play_key} verses={verses} />
                 </View>
               )}
 

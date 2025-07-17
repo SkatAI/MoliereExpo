@@ -12,18 +12,18 @@ interface ActSceneNavigationProps {
   onSceneChange: (sceneIndex: number) => void;
 }
 
-const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({ 
+const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
   scenes,
   selectedAct,
   selectedScene,
   onActChange,
-  onSceneChange
+  onSceneChange,
 }) => {
   const theme = useTheme();
 
   const getActNumbers = () => {
     return Array.from(new Set(scenes.map((scene) => scene.act))).sort(
-      (a, b) => a - b
+      (a, b) => a - b,
     );
   };
 

@@ -27,7 +27,9 @@ export const useSceneData = (playKey: string) => {
   }, [playKey]);
 
   const currentActScenes = useMemo(() => {
-    return selectedAct ? scenes.filter((scene) => scene.act === selectedAct) : [];
+    return selectedAct
+      ? scenes.filter((scene) => scene.act === selectedAct)
+      : [];
   }, [selectedAct, scenes]);
 
   const loadVerses = useCallback(
@@ -89,17 +91,17 @@ export const useSceneData = (playKey: string) => {
     verses,
     currentActScenes,
     currentScene,
-    
+
     // State
     loading,
     versesLoading,
     selectedAct,
     selectedScene,
-    
+
     // Actions
     handleActChange,
     handleSceneChange,
-    
+
     // Computed
     actNumbers: getActNumbers(),
   };
