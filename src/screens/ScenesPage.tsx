@@ -1,12 +1,6 @@
 import React from "react";
 import { ScrollView, View } from "react-native";
-import {
-  Surface,
-  Text,
-  Appbar,
-  useTheme,
-  ActivityIndicator,
-} from "react-native-paper";
+import { Surface, Text, Appbar, ActivityIndicator } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import BottomBar from "../components/BottomBar";
@@ -15,6 +9,7 @@ import { useSceneData } from "../hooks/useSceneData";
 import InfoCard from "../components/InfoCard";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
+import VerseList from "../components/VerseList";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -29,7 +24,6 @@ type ScenesPageProps = StackScreenProps<RootStackParamList, "Scenes">;
 export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const { play, plays } = route.params;
   const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
-  const theme = useTheme();
   const {
     scenes,
     verses,
@@ -101,87 +95,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                 </View>
               )}
 
-              {currentActScenes[selectedScene].personnages && (
-                <Text
-                  variant="titleSmall"
-                  style={{ opacity: 0.7, marginBottom: 16 }}
-                >
-                  {currentActScenes[selectedScene].personnages}
-                </Text>
-              )}
-
-              {versesLoading ? (
-                <View
-                  style={{
-                    flex: 1,
-                    justifyContent: "center",
-                    alignItems: "center",
-                    paddingVertical: 32,
-                  }}
-                >
-                  <ActivityIndicator size="large" />
-                </View>
-              ) : (
-                verses.map((verse, index) => (
-                  <View key={verse.id || index} style={{ marginBottom: 16 }}>
-                    <View
-                      style={{
-                        flexDirection: "row",
-                        alignItems: "baseline",
-                        marginBottom: 4,
-                      }}
-                    >
-                      <Text
-                        variant="bodySmall"
-                        style={{
-                          opacity: 0.4,
-                          marginRight: 8,
-                          minWidth: 24,
-                        }}
-                      >
-                        {verse.verse_id}
-                      </Text>
-                      <Text
-                        variant="titleSmall"
-                        style={{
-                          color: theme.colors.primary,
-                          fontWeight: "600",
-                        }}
-                      >
-                        {verse.char}
-                      </Text>
-                    </View>
-
-                    <View style={{ marginBottom: 8 }}>
-                      <Text
-                        variant="bodyMedium"
-                        style={{
-                          fontFamily: "sans-serif",
-                          textAlign: "left",
-                          lineHeight: 20,
-                        }}
-                      >
-                        {verse.modern}
-                      </Text>
-                    </View>
-
-                    <View>
-                      <Text
-                        variant="bodyMedium"
-                        style={{
-                          fontFamily: "serif",
-                          fontStyle: "italic",
-                          textAlign: "right",
-                          opacity: 0.7,
-                          lineHeight: 20,
-                        }}
-                      >
-                        {verse.original}
-                      </Text>
-                    </View>
-                  </View>
-                ))
-              )}
+              <VerseList loading={versesLoading} verses={verses} />
             </>
           )}
         </ScrollView>
