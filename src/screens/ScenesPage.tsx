@@ -14,6 +14,7 @@ import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayScenes, getSceneVerses } from "../services/playService";
 import { toRoman } from "../utils/romanNumerals";
 import InfoCard from "../components/InfoCard";
+import ActSceneNavigation from "../components/ActSceneNavigation";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -93,13 +94,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     }
   }, [selectedAct, currentActScenes, loadVerses]);
 
-  const getActNumbers = () => {
-    const actNumbers = Array.from(
-      new Set(scenes.map((scene) => scene.act)),
-    ).sort((a, b) => a - b);
-    return actNumbers;
-  };
-
   const handleActChange = (actNumber: number) => {
     setSelectedAct(actNumber);
     setSelectedScene(0);
@@ -146,104 +140,13 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         <Appbar.Content title={play.title} />
       </Appbar.Header>
 
-      {/* Acts Header */}
-      <View
-        style={{
-          borderBottomWidth: 0,
-          // borderBottomColor: theme.colors.outline,
-          backgroundColor: theme.colors.surface,
-        }}
-      >
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={{ padding: 8 }}
-        >
-          <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <Text
-              variant="titleMedium"
-              style={{ marginBottom: 4, marginRight: 0 }}
-            >
-              Acte :
-            </Text>
-
-            {getActNumbers().map((actNumber) => (
-              <TouchableOpacity
-                key={actNumber}
-                onPress={() => handleActChange(actNumber)}
-                style={{ marginHorizontal: 4 }}
-              >
-                <Text
-                  style={{
-                    fontSize: 18,
-                    fontWeight: selectedAct === actNumber ? "bold" : "normal",
-                    color:
-                      selectedAct === actNumber
-                        ? theme.colors.primary
-                        : theme.colors.onSurfaceVariant,
-                    borderBottomWidth: selectedAct === actNumber ? 2 : 0,
-                    borderBottomColor: theme.colors.primary,
-                    paddingBottom: 2,
-                  }}
-                >
-                  {toRoman(actNumber)}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </ScrollView>
-      </View>
-
-      {/* Scenes Header */}
-      {selectedAct && currentActScenes.length > 0 && (
-        <View
-          style={{
-            borderBottomWidth: 0,
-            // borderBottomColor: theme.colors.outline,
-            backgroundColor: theme.colors.surface,
-          }}
-        >
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={true}
-            contentContainerStyle={{ alignItems: "center" }}
-            style={{ padding: 8 }}
-          >
-            <View style={{ flexDirection: "row", alignItems: "center" }}>
-              <Text
-                variant="titleMedium"
-                style={{ marginBottom: 2, marginRight: 4 }}
-              >
-                Scène :
-              </Text>
-
-              {currentActScenes.map((scene, index) => (
-                <TouchableOpacity
-                  key={`${scene.act}-${scene.scene}`}
-                  onPress={() => handleSceneChange(index)}
-                  style={{ marginHorizontal: 4 }}
-                >
-                  <Text
-                    style={{
-                      fontSize: 16,
-                      fontWeight: selectedScene === index ? "bold" : "normal",
-                      color:
-                        selectedScene === index
-                          ? theme.colors.primary
-                          : theme.colors.onSurfaceVariant,
-                      borderBottomWidth: selectedScene === index ? 2 : 0,
-                      borderBottomColor: theme.colors.primary,
-                      paddingBottom: 2,
-                    }}
-                  >
-                    {scene.scene}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </ScrollView>
-        </View>
-      )}
+      <ActSceneNavigation
+        scenes={scenes}
+        selectedAct={selectedAct}
+        selectedScene={selectedScene}
+        onActChange={handleActChange}
+        onSceneChange={handleSceneChange}
+      />
 
       {/* Scene Content */}
       {selectedAct && currentActScenes.length > 0 ? (
