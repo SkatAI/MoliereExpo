@@ -8,12 +8,15 @@ interface CharacterAvatarsProps {
   verses: Verse[];
 }
 
-const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({ playKey, verses }) => {
+const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
+  playKey,
+  verses,
+}) => {
   const theme = useTheme();
 
   const getUniqueCharacterSlugs = () => {
     const uniqueSlugs = Array.from(
-      new Set(verses.map((verse) => verse.char_slug).filter(Boolean))
+      new Set(verses.map((verse) => verse.char_slug).filter(Boolean)),
     );
     return uniqueSlugs;
   };

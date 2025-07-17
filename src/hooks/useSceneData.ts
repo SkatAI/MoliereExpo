@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { Scene, Verse } from "../types";
 import { getPlayScenes, getSceneVerses } from "../services/playService";
 
@@ -65,13 +65,6 @@ export const useSceneData = (playKey: string) => {
     }
   }, [selectedAct, currentActScenes, loadVerses]);
 
-  const getActNumbers = () => {
-    const actNumbers = Array.from(
-      new Set(scenes.map((scene) => scene.act)),
-    ).sort((a, b) => a - b);
-    return actNumbers;
-  };
-
   const handleActChange = (actNumber: number) => {
     setSelectedAct(actNumber);
     setSelectedScene(0);
@@ -83,26 +76,15 @@ export const useSceneData = (playKey: string) => {
     loadVerses(sceneIndex);
   };
 
-  const currentScene = currentActScenes[selectedScene] || null;
-
   return {
-    // Data
     scenes,
     verses,
-    currentActScenes,
-    currentScene,
-
-    // State
     loading,
     versesLoading,
     selectedAct,
     selectedScene,
-
-    // Actions
+    currentActScenes,
     handleActChange,
     handleSceneChange,
-
-    // Computed
-    actNumbers: getActNumbers(),
   };
 };

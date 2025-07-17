@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState, useMemo } from "react";
-import { ScrollView, View, Image } from "react-native";
+import React from "react";
+import { ScrollView, View } from "react-native";
 import {
   Surface,
   Text,
@@ -8,10 +8,10 @@ import {
   ActivityIndicator,
 } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
-import { Play, Scene, Verse } from "../types";
+import { Play } from "../types";
 import BottomBar from "../components/BottomBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
-import { getPlayScenes, getSceneVerses } from "../services/playService";
+import { useSceneData } from "../hooks/useSceneData";
 import InfoCard from "../components/InfoCard";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
@@ -30,78 +30,17 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const { play, plays } = route.params;
   const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
   const theme = useTheme();
-  const [scenes, setScenes] = useState<Scene[]>([]);
-  const [verses, setVerses] = useState<Verse[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [versesLoading, setVersesLoading] = useState(false);
-  const [selectedAct, setSelectedAct] = useState<number | null>(null);
-  const [selectedScene, setSelectedScene] = useState<number>(0);
-
-  const loadScenes = useCallback(async () => {
-    try {
-      setLoading(true);
-      const playScenes = await getPlayScenes(play.play_key);
-      setScenes(playScenes);
-      if (playScenes.length > 0) {
-        setSelectedAct(1);
-        setSelectedScene(0);
-      }
-    } catch (error) {
-      console.error("Error loading scenes:", error);
-    } finally {
-      setLoading(false);
-    }
-  }, [play.play_key]);
-
-  const currentActScenes = useMemo(() => {
-    return selectedAct
-      ? scenes.filter((scene) => scene.act === selectedAct)
-      : [];
-  }, [selectedAct, scenes]);
-
-  const loadVerses = useCallback(
-    async (sceneIndex: number) => {
-      if (!selectedAct || !currentActScenes[sceneIndex]) return;
-
-      try {
-        setVersesLoading(true);
-        const scene = currentActScenes[sceneIndex];
-        const sceneVerses = await getSceneVerses(
-          play.play_key,
-          scene.act,
-          scene.scene,
-        );
-        setVerses(sceneVerses);
-      } catch (error) {
-        console.error("Error loading verses:", error);
-        setVerses([]);
-      } finally {
-        setVersesLoading(false);
-      }
-    },
-    [play.play_key, selectedAct, currentActScenes],
-  );
-
-  useEffect(() => {
-    loadScenes();
-  }, [loadScenes]);
-
-  useEffect(() => {
-    if (selectedAct && currentActScenes.length > 0) {
-      loadVerses(0);
-    }
-  }, [selectedAct, currentActScenes, loadVerses]);
-
-  const handleActChange = (actNumber: number) => {
-    setSelectedAct(actNumber);
-    setSelectedScene(0);
-    setVerses([]);
-  };
-
-  const handleSceneChange = (sceneIndex: number) => {
-    setSelectedScene(sceneIndex);
-    loadVerses(sceneIndex);
-  };
+  const {
+    scenes,
+    verses,
+    loading,
+    versesLoading,
+    selectedAct,
+    selectedScene,
+    currentActScenes,
+    handleActChange,
+    handleSceneChange,
+  } = useSceneData(play.play_key);
 
   if (loading) {
     return (
