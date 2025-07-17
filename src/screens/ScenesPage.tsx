@@ -81,13 +81,12 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         >
           {currentActScenes[selectedScene] && (
             <>
-              {currentActScenes[selectedScene].subtitle &&
-                currentActScenes[selectedScene].summary && (
-                  <InfoCard
-                    title={currentActScenes[selectedScene].subtitle}
-                    content={currentActScenes[selectedScene].summary}
-                  />
-                )}
+              {/* {currentActScenes[selectedScene].summary && ( */}
+                <InfoCard
+                  title={currentActScenes[selectedScene].subtitle || 'Résumé'}
+                  content={currentActScenes[selectedScene].summary || 'Aucun résumé disponible'}
+                />
+              {/* )} */}
 
               {!versesLoading && verses.length > 0 && (
                 <View style={{ marginBottom: 16 }}>
