@@ -40,6 +40,7 @@ export interface Verse {
   char: string;
   original: string;
   modern: string;
+  char_slug: string;
 }
 
 // Computed structure interfaces (derived from verses)

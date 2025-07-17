@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState, useMemo } from "react";
 import { ScrollView, View, TouchableOpacity, Image } from "react-native";
 import {
   Surface,
@@ -52,6 +52,37 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     }
   }, [play.play_key]);
 
+  const getScenesByAct = (act: number) => {
+    return scenes.filter((scene) => scene.act === act);
+  };
+
+  const currentActScenes = useMemo(() => {
+    return selectedAct ? scenes.filter((scene) => scene.act === selectedAct) : [];
+  }, [selectedAct, scenes]);
+
+  const loadVerses = useCallback(
+    async (sceneIndex: number) => {
+      if (!selectedAct || !currentActScenes[sceneIndex]) return;
+
+      try {
+        setVersesLoading(true);
+        const scene = currentActScenes[sceneIndex];
+        const sceneVerses = await getSceneVerses(
+          play.play_key,
+          scene.act,
+          scene.scene,
+        );
+        setVerses(sceneVerses);
+      } catch (error) {
+        console.error("Error loading verses:", error);
+        setVerses([]);
+      } finally {
+        setVersesLoading(false);
+      }
+    },
+    [play.play_key, selectedAct, currentActScenes],
+  );
+
   useEffect(() => {
     loadScenes();
   }, [loadScenes]);
@@ -69,10 +100,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     return actNumbers;
   };
 
-  const getScenesByAct = (act: number) => {
-    return scenes.filter((scene) => scene.act === act);
-  };
-
   const handleActChange = (actNumber: number) => {
     setSelectedAct(actNumber);
     setSelectedScene(0);
@@ -84,27 +111,9 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     loadVerses(sceneIndex);
   };
 
-  const loadVerses = useCallback(async (sceneIndex: number) => {
-    if (!selectedAct || !currentActScenes[sceneIndex]) return;
-    
-    try {
-      setVersesLoading(true);
-      const scene = currentActScenes[sceneIndex];
-      const sceneVerses = await getSceneVerses(play.play_key, scene.act, scene.scene);
-      setVerses(sceneVerses);
-    } catch (error) {
-      console.error("Error loading verses:", error);
-      setVerses([]);
-    } finally {
-      setVersesLoading(false);
-    }
-  }, [play.play_key, selectedAct, currentActScenes]);
-
-  const currentActScenes = selectedAct ? getScenesByAct(selectedAct) : [];
-
   const getUniqueCharacterSlugs = () => {
     const uniqueSlugs = Array.from(
-      new Set(verses.map((verse) => verse.char_slug).filter(Boolean))
+      new Set(verses.map((verse) => verse.char_slug).filter(Boolean)),
     );
     return uniqueSlugs;
   };
@@ -245,9 +254,13 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         >
           {currentActScenes[selectedScene] && (
             <>
-              {currentActScenes[selectedScene].subtitle && currentActScenes[selectedScene].summary && (
-                  <InfoCard title={currentActScenes[selectedScene].subtitle} content={currentActScenes[selectedScene].summary} />
-              )}
+              {currentActScenes[selectedScene].subtitle &&
+                currentActScenes[selectedScene].summary && (
+                  <InfoCard
+                    title={currentActScenes[selectedScene].subtitle}
+                    content={currentActScenes[selectedScene].summary}
+                  />
+                )}
 
               {!versesLoading && verses.length > 0 && (
                 <View style={{ marginBottom: 16 }}>
@@ -260,13 +273,13 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                       <View key={charSlug} style={{ marginHorizontal: 4 }}>
                         <Image
                           source={{
-                            uri: `../assets/characters/${play.play_key}/${charSlug}_small.webp`
+                            uri: `../assets/characters/${play.play_key}/${charSlug}_small.webp`,
                           }}
                           style={{
                             width: 48,
                             height: 48,
                             borderRadius: 24,
-                            backgroundColor: theme.colors.surfaceVariant
+                            backgroundColor: theme.colors.surfaceVariant,
                           }}
                           resizeMode="cover"
                         />
@@ -286,47 +299,60 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               )}
 
               {versesLoading ? (
-                <View style={{ flex: 1, justifyContent: "center", alignItems: "center", paddingVertical: 32 }}>
+                <View
+                  style={{
+                    flex: 1,
+                    justifyContent: "center",
+                    alignItems: "center",
+                    paddingVertical: 32,
+                  }}
+                >
                   <ActivityIndicator size="large" />
                 </View>
               ) : (
                 verses.map((verse, index) => (
                   <View key={verse.id || index} style={{ marginBottom: 16 }}>
-                    <View style={{ flexDirection: "row", alignItems: "baseline", marginBottom: 4 }}>
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "baseline",
+                        marginBottom: 4,
+                      }}
+                    >
                       <Text
                         variant="bodySmall"
-                        style={{ 
-                          opacity: 0.4, 
+                        style={{
+                          opacity: 0.4,
                           marginRight: 8,
-                          minWidth: 24
+                          minWidth: 24,
                         }}
                       >
                         {verse.verse_id}
                       </Text>
                       <Text
                         variant="titleSmall"
-                        style={{ 
+                        style={{
                           color: theme.colors.primary,
-                          fontWeight: "600"
+                          fontWeight: "600",
                         }}
                       >
                         {verse.char}
                       </Text>
                     </View>
-                    
+
                     <View style={{ marginBottom: 8 }}>
                       <Text
                         variant="bodyMedium"
                         style={{
                           fontFamily: "sans-serif",
                           textAlign: "left",
-                          lineHeight: 20
+                          lineHeight: 20,
                         }}
                       >
                         {verse.modern}
                       </Text>
                     </View>
-                    
+
                     <View>
                       <Text
                         variant="bodyMedium"
@@ -335,7 +361,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                           fontStyle: "italic",
                           textAlign: "right",
                           opacity: 0.7,
-                          lineHeight: 20
+                          lineHeight: 20,
                         }}
                       >
                         {verse.original}
