@@ -1,17 +1,19 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { ScrollView } from "react-native";
+import { ScrollView, View, Image } from "react-native";
 import {
   Surface,
   Text,
   Appbar,
   Card,
   ActivityIndicator,
+  Divider,
 } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play, Character } from "../types";
 import BottomBar from "../components/BottomBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayCharacters } from "../services/playService";
+import { getCharacterImageSource } from "../assets/characterImageMap";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -62,50 +64,81 @@ export default function CharactersPage({
         contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
         contentInsetAdjustmentBehavior="automatic"
       >
-        <Text variant="headlineMedium" style={{ marginBottom: 16 }}>
-          Personnages
-        </Text>
-
         {loading ? (
           <ActivityIndicator size="large" style={{ marginTop: 32 }} />
         ) : (
           <>
             {featuredCharacters.length > 0 && (
               <>
-                <Text variant="titleMedium" style={{ marginBottom: 12 }}>
+                <Text variant="headlineMedium" style={{ marginBottom: 12 }}>
                   Personnages principaux
                 </Text>
-                {featuredCharacters.map((character) => (
-                  <Card key={character.id} style={{ marginBottom: 16 }}>
-                    <Card.Content>
-                      <Text variant="titleMedium" style={{ marginBottom: 8 }}>
-                        {character.name}
-                      </Text>
-                      <Text variant="bodyMedium">{character.long_bio}</Text>
-                    </Card.Content>
-                  </Card>
-                ))}
+                {featuredCharacters.map((character) => {
+                  const imageSource = getCharacterImageSource(character.slug);
+                  return (
+                    <Card key={character.id} style={{ marginBottom: 16 }}>
+                      <Card.Content>
+                        {imageSource && (
+                          <View style={{ alignItems: "center", marginBottom: 12 }}>
+                            <Image
+                              source={imageSource}
+                              style={{
+                                width: 128,
+                                height: 128,
+                                borderRadius: 64,
+                              }}
+                            />
+                          </View>
+                        )}
+                        <Text variant="titleLarge" style={{ textAlign: "center", marginBottom: 2 }}>
+                          {character.name}
+                        </Text>
+                        <Text variant="bodyLarge" style={{ textAlign: "left", marginBottom: 2 }}>
+                          {character.bio}
+                        </Text>
+                        <Text variant="bodyMedium" style={{ textAlign: "left", marginBottom: 8 }}>{character.long_bio}</Text>
+                      </Card.Content>
+                    </Card>
+                  );
+                })}
               </>
             )}
 
             {otherCharacters.length > 0 && (
               <>
                 <Text
-                  variant="titleMedium"
+                  variant="headlineSmall"
                   style={{ marginBottom: 12, marginTop: 16 }}
                 >
                   Autres personnages
                 </Text>
-                {otherCharacters.map((character) => (
-                  <Card key={character.id} style={{ marginBottom: 16 }}>
-                    <Card.Content>
-                      <Text variant="titleMedium" style={{ marginBottom: 8 }}>
-                        {character.name}
-                      </Text>
-                      <Text variant="bodyMedium">{character.long_bio}</Text>
-                    </Card.Content>
-                  </Card>
-                ))}
+                {otherCharacters.map((character, index) => {
+                  const imageSource = getCharacterImageSource(character.slug);
+                  return (
+                    <View key={character.id}>
+                      <View style={{ flexDirection: "row", paddingVertical: 16 }}>
+                        {imageSource && (
+                          <Image
+                            source={imageSource}
+                            style={{
+                              width: 64,
+                              height: 64,
+                              borderRadius: 32,
+                              marginRight: 16,
+                            }}
+                          />
+                        )}
+                        <View style={{ flex: 1 }}>
+                          <Text variant="titleMedium" style={{ marginBottom: 4 }}>
+                            {character.name}
+                          </Text>
+                          <Text variant="bodyMedium" style={{ textAlign: "left" }}>{character.long_bio}</Text>
+                        </View>
+                      </View>
+                      {index < otherCharacters.length - 1 && <Divider />}
+                    </View>
+                  );
+                })}
               </>
             )}
 
