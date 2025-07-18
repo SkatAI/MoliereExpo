@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Image, StyleSheet, FlatList } from "react-native";
-import { Text, useTheme, Surface } from "react-native-paper";
+import { Text, Surface } from "react-native-paper";
 import { getCharacterImageSource } from "../assets/characterImageMap";
 import { Character, Verse } from "../types";
 import { getDatabase } from "../services/database";
@@ -14,8 +14,6 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
   playKey,
   verses,
 }) => {
-  const theme = useTheme();
-
   const getUniqueCharacterSlugs = () => {
     return Array.from(
       new Set(verses.map((verse) => verse.char_slug).filter(Boolean)),

@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { ScrollView, View, Animated } from "react-native";
+import { View, Animated } from "react-native";
 import { Surface, Text, Appbar, ActivityIndicator } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StackScreenProps } from "@react-navigation/stack";
@@ -116,7 +116,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     return (
       <Surface style={{ flex: 1 }}>
         <Appbar.Header
-          onLayout={e => {
+          onLayout={(e) => {
             const height = e.nativeEvent.layout.height;
             setAppBarHeight(height);
           }}
@@ -142,7 +142,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   return (
     <Surface style={{ flex: 1 }}>
       <Appbar.Header
-        onLayout={e => {
+        onLayout={(e) => {
           const height = e.nativeEvent.layout.height;
           setAppBarHeight(height);
         }}
@@ -157,7 +157,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         <Animated.ScrollView
           style={{
             flex: 1,
-            marginTop: contentPadding
+            marginTop: contentPadding,
           }}
           contentContainerStyle={{
             padding: 16,
@@ -198,7 +198,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       )}
 
       <Animated.View
-        onLayout={e => {
+        onLayout={(e) => {
           const height = e.nativeEvent.layout.height;
           setNavHeight(height);
         }}
