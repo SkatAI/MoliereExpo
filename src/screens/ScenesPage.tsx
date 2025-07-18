@@ -44,11 +44,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const [navHeight, setNavHeight] = useState(0);
   const [appBarHeight, setAppBarHeight] = useState(48);
 
-  // Debug logging
-  console.log('Current appBarHeight:', appBarHeight);
-  console.log('Current navHeight:', navHeight);
-  console.log('Safe area top:', insets.top);
-
   const handleScroll = Animated.event(
     [{ nativeEvent: { contentOffset: { y: scrollY } } }],
     {
@@ -85,7 +80,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         <Appbar.Header
           onLayout={e => {
             const height = e.nativeEvent.layout.height;
-            console.log('AppBar measured height (loading):', height);
             setAppBarHeight(height);
           }}
           style={{ zIndex: 200, maxHeight: 48 }}
@@ -112,7 +106,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       <Appbar.Header
         onLayout={e => {
           const height = e.nativeEvent.layout.height;
-          console.log('AppBar measured height:', height);
           setAppBarHeight(height);
         }}
         style={{ zIndex: 200, maxHeight: 48 }}
@@ -128,7 +121,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           contentContainerStyle={{
             padding: 16,
             paddingBottom: 32,
-            paddingTop: isNavigationVisible ? appBarHeight + insets.top + navHeight : appBarHeight + insets.top + 16,
+            paddingTop: isNavigationVisible ? appBarHeight + navHeight : appBarHeight,
           }}
           showsVerticalScrollIndicator={false}
           onScroll={handleScroll}
@@ -136,7 +129,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         >
           {currentActScenes[selectedScene] && (
             <>
-              {/* {currentActScenes[selectedScene].summary && ( */}
               <InfoCard
                 title={currentActScenes[selectedScene].subtitle || "Résumé"}
                 content={
@@ -144,7 +136,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                   "Aucun résumé disponible"
                 }
               />
-              {/* )} */}
 
               {!versesLoading && verses.length > 0 && (
                 <View style={{ marginBottom: 16 }}>
@@ -169,8 +160,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       <Animated.View
         onLayout={e => {
           const height = e.nativeEvent.layout.height;
-          console.log('Navigation measured height:', height);
-          console.log(' in animated view appBarHeight', appBarHeight);
           setNavHeight(height);
         }}
         style={{
