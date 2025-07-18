@@ -39,7 +39,7 @@ export function usePlayNavigation(plays: Play[], play?: Play) {
   };
 
   const handlePlayPress = (selectedPlay: Play) => {
-    navigation.navigate("Play", { play: selectedPlay, plays });
+    navigation.navigate("Scenes", { play: selectedPlay, plays });
   };
 
   return {

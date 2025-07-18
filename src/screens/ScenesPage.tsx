@@ -40,7 +40,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     return (
       <Surface style={{ flex: 1 }}>
         <Appbar.Header>
-          <Appbar.BackAction onPress={() => navigation.goBack()} />
+          {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
           <Appbar.Content title={play.title} />
         </Appbar.Header>
         <View
@@ -60,7 +60,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   return (
     <Surface style={{ flex: 1 }}>
       <Appbar.Header>
-        <Appbar.BackAction onPress={() => navigation.goBack()} />
+        {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
         <Appbar.Content title={play.title} />
       </Appbar.Header>
 

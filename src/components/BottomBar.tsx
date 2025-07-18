@@ -19,20 +19,20 @@ export default function BottomBar({
 
   const buttons = [
     {
+      value: "read",
+      label: "Le texte",
+    },
+    {
       value: "presentation",
-      label: "Préz.",
+      label: "La pièce",
     },
     {
       value: "summary",
-      label: "Récap",
+      label: "Résumé",
     },
     {
       value: "characters",
-      label: "Persos",
-    },
-    {
-      value: "read",
-      label: "Lire",
+      label: "Personnages",
     },
   ];
 
@@ -56,7 +56,7 @@ export default function BottomBar({
             <>
               <TouchableOpacity
                 style={{
-                  paddingVertical: 12,
+                  paddingVertical: 8,
                   paddingHorizontal: 0,
                   alignItems: "center",
                   justifyContent: "center",
@@ -78,7 +78,7 @@ export default function BottomBar({
               <TouchableOpacity
                 style={{
                   flex: 1,
-                  paddingVertical: 12,
+                  paddingVertical: 8,
                   backgroundColor:
                     value === button.value
                       ? theme.colors.secondaryContainer
@@ -87,7 +87,7 @@ export default function BottomBar({
                 onPress={() => onValueChange(button.value)}
               >
                 <Text
-                  variant="labelLarge"
+                  variant="labelMedium"
                   style={{
                     textAlign: "center",
                     color:

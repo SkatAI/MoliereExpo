@@ -50,7 +50,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
               variant="titleMedium"
               style={{ marginBottom: 4, marginRight: 0 }}
             >
-              Acte :
+              Acte
             </Text>
 
             {getActNumbers().map((actNumber) => (
@@ -86,12 +86,12 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           style={{
             borderBottomWidth: 1,
             borderBottomColor: theme.colors.outline,
-            backgroundColor: theme.colors.surfaceVariant,
+            backgroundColor: theme.colors.surface,
           }}
         >
           <ScrollView
             horizontal
-            showsHorizontalScrollIndicator={false}
+            showsHorizontalScrollIndicator={true}
             style={{ padding: 8 }}
           >
             <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -99,7 +99,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
                 variant="titleMedium"
                 style={{ marginBottom: 4, marginRight: 0 }}
               >
-                Scène :
+                Scène
               </Text>
               {currentActScenes.map((scene, index) => (
                 <TouchableOpacity
