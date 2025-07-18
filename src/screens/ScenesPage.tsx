@@ -43,6 +43,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const [isNavigationVisible, setIsNavigationVisible] = useState(true);
   const [navHeight, setNavHeight] = useState(0);
   const [appBarHeight, setAppBarHeight] = useState(48);
+  const translateY = useRef(new Animated.Value(0)).current;
+  const contentPadding = useRef(new Animated.Value(48)).current;
 
   const handleScroll = Animated.event(
     [{ nativeEvent: { contentOffset: { y: scrollY } } }],
@@ -54,6 +56,18 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         // Always show navigation when at the top
         if (currentScrollY <= 0) {
           setIsNavigationVisible(true);
+          Animated.parallel([
+            Animated.timing(translateY, {
+              toValue: 0,
+              duration: 300,
+              useNativeDriver: true,
+            }),
+            Animated.timing(contentPadding, {
+              toValue: appBarHeight + navHeight,
+              duration: 300,
+              useNativeDriver: false,
+            }),
+          ]).start();
           lastScrollY.current = 0;
           return;
         }
@@ -63,10 +77,34 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         // Hide navigation when scrolling DOWN (positive delta)
         if (scrollDelta > 25 && isNavigationVisible) {
           setIsNavigationVisible(false);
+          Animated.parallel([
+            Animated.timing(translateY, {
+              toValue: -navHeight,
+              duration: 300,
+              useNativeDriver: true,
+            }),
+            Animated.timing(contentPadding, {
+              toValue: appBarHeight,
+              duration: 300,
+              useNativeDriver: false,
+            }),
+          ]).start();
         }
         // Show navigation when scrolling UP (negative delta)
         else if (scrollDelta < -25 && !isNavigationVisible) {
           setIsNavigationVisible(true);
+          Animated.parallel([
+            Animated.timing(translateY, {
+              toValue: 0,
+              duration: 300,
+              useNativeDriver: true,
+            }),
+            Animated.timing(contentPadding, {
+              toValue: appBarHeight + navHeight,
+              duration: 300,
+              useNativeDriver: false,
+            }),
+          ]).start();
         }
 
         lastScrollY.current = currentScrollY;
@@ -116,12 +154,14 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
       {/* Scene Content */}
       {selectedAct && currentActScenes.length > 0 ? (
-        <ScrollView
-          style={{ flex: 1 }}
+        <Animated.ScrollView
+          style={{ 
+            flex: 1, 
+            marginTop: contentPadding 
+          }}
           contentContainerStyle={{
             padding: 16,
             paddingBottom: 32,
-            paddingTop: isNavigationVisible ? appBarHeight + navHeight : appBarHeight,
           }}
           showsVerticalScrollIndicator={false}
           onScroll={handleScroll}
@@ -146,7 +186,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               <VerseList loading={versesLoading} verses={verses} />
             </>
           )}
-        </ScrollView>
+        </Animated.ScrollView>
       ) : (
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -170,10 +210,9 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           zIndex: 100,
           transform: [
             {
-              translateY: isNavigationVisible ? 0 : -navHeight,
+              translateY: translateY,
             },
           ],
-          opacity: isNavigationVisible ? 1 : 0,
         }}
       >
         <ActSceneNavigation
