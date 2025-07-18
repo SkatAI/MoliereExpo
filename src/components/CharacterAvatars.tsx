@@ -33,7 +33,7 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
           const placeholders = uniqueCharacterSlugs.map(() => "?").join(",");
           const result = await db.getAllAsync<Character>(
             `SELECT * FROM characters WHERE slug IN (${placeholders});`,
-            uniqueCharacterSlugs
+            uniqueCharacterSlugs,
           );
           setCharacters(result);
         } catch (error) {
