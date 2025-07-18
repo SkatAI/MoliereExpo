@@ -63,7 +63,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               useNativeDriver: true,
             }),
             Animated.timing(contentPadding, {
-              toValue: appBarHeight + navHeight,
+              toValue: appBarHeight + navHeight + 16,
               duration: 300,
               useNativeDriver: false,
             }),
@@ -84,7 +84,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               useNativeDriver: true,
             }),
             Animated.timing(contentPadding, {
-              toValue: appBarHeight,
+              toValue: appBarHeight + 16,
               duration: 300,
               useNativeDriver: false,
             }),
@@ -100,7 +100,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               useNativeDriver: true,
             }),
             Animated.timing(contentPadding, {
-              toValue: appBarHeight + navHeight,
+              toValue: appBarHeight + navHeight + 16,
               duration: 300,
               useNativeDriver: false,
             }),
@@ -155,9 +155,9 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       {/* Scene Content */}
       {selectedAct && currentActScenes.length > 0 ? (
         <Animated.ScrollView
-          style={{ 
-            flex: 1, 
-            marginTop: contentPadding 
+          style={{
+            flex: 1,
+            marginTop: contentPadding
           }}
           contentContainerStyle={{
             padding: 16,
