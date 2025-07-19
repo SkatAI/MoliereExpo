@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React from "react";
 import { View, Animated } from "react-native";
 import { Surface, Text, Appbar, ActivityIndicator } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -7,6 +7,7 @@ import { Play } from "../types";
 import BottomBar from "../components/BottomBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { useSceneData } from "../hooks/useSceneData";
+import { useHideableNavigationBar } from "../hooks/useHideableNavigationBar";
 import InfoCard from "../components/InfoCard";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
@@ -38,88 +39,22 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     handleSceneChange,
   } = useSceneData(play.play_key);
 
-  const scrollY = useRef(new Animated.Value(0)).current;
-  const lastScrollY = useRef(0);
-  const [isNavigationVisible, setIsNavigationVisible] = useState(true);
-  const [navHeight, setNavHeight] = useState(0);
-  const [appBarHeight, setAppBarHeight] = useState(48);
-  const translateY = useRef(new Animated.Value(0)).current;
-  const contentPadding = useRef(new Animated.Value(48)).current;
+  const {
+    appBarHeight,
+    navHeight,
+    translateY,
+    contentPadding,
+    handleScroll,
+    onAppBarLayout,
+    onNavLayout,
+  } = useHideableNavigationBar();
 
-  const handleScroll = Animated.event(
-    [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-    {
-      useNativeDriver: false,
-      listener: (event: any) => {
-        const currentScrollY = event.nativeEvent.contentOffset.y;
-
-        // Always show navigation when at the top
-        if (currentScrollY <= 0) {
-          setIsNavigationVisible(true);
-          Animated.parallel([
-            Animated.timing(translateY, {
-              toValue: 0,
-              duration: 300,
-              useNativeDriver: true,
-            }),
-            Animated.timing(contentPadding, {
-              toValue: appBarHeight + navHeight + 16,
-              duration: 300,
-              useNativeDriver: false,
-            }),
-          ]).start();
-          lastScrollY.current = 0;
-          return;
-        }
-
-        const scrollDelta = currentScrollY - lastScrollY.current;
-
-        // Hide navigation when scrolling DOWN (positive delta)
-        if (scrollDelta > 25 && isNavigationVisible) {
-          setIsNavigationVisible(false);
-          Animated.parallel([
-            Animated.timing(translateY, {
-              toValue: -navHeight,
-              duration: 300,
-              useNativeDriver: true,
-            }),
-            Animated.timing(contentPadding, {
-              toValue: appBarHeight + 16,
-              duration: 300,
-              useNativeDriver: false,
-            }),
-          ]).start();
-        }
-        // Show navigation when scrolling UP (negative delta)
-        else if (scrollDelta < -25 && !isNavigationVisible) {
-          setIsNavigationVisible(true);
-          Animated.parallel([
-            Animated.timing(translateY, {
-              toValue: 0,
-              duration: 300,
-              useNativeDriver: true,
-            }),
-            Animated.timing(contentPadding, {
-              toValue: appBarHeight + navHeight + 16,
-              duration: 300,
-              useNativeDriver: false,
-            }),
-          ]).start();
-        }
-
-        lastScrollY.current = currentScrollY;
-      },
-    },
-  );
 
   if (loading) {
     return (
       <Surface style={{ flex: 1 }}>
         <Appbar.Header
-          onLayout={(e) => {
-            const height = e.nativeEvent.layout.height;
-            setAppBarHeight(height);
-          }}
+          onLayout={onAppBarLayout}
           style={{ zIndex: 200, maxHeight: 48 }}
         >
           {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
@@ -142,10 +77,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   return (
     <Surface style={{ flex: 1 }}>
       <Appbar.Header
-        onLayout={(e) => {
-          const height = e.nativeEvent.layout.height;
-          setAppBarHeight(height);
-        }}
+        onLayout={onAppBarLayout}
         style={{ zIndex: 200, maxHeight: 48 }}
       >
         {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
@@ -198,10 +130,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       )}
 
       <Animated.View
-        onLayout={(e) => {
-          const height = e.nativeEvent.layout.height;
-          setNavHeight(height);
-        }}
+        onLayout={onNavLayout}
         style={{
           position: "absolute",
           top: appBarHeight + insets.top,
