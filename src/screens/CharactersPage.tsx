@@ -16,10 +16,10 @@ import { getPlayCharacters } from "../services/playService";
 import { getCharacterImageSource } from "../assets/characterImageMap";
 
 type RootStackParamList = {
-  Home: { plays: Play[] };
-  Play: { play: Play; plays: Play[] };
-  Resume: { play: Play; plays: Play[] };
-  Characters: { play: Play; plays: Play[] };
+  Home: undefined;
+  Play: { play: Play };
+  Resume: { play: Play };
+  Characters: { play: Play };
 };
 
 type CharactersPageProps = StackScreenProps<RootStackParamList, "Characters">;
@@ -28,8 +28,8 @@ export default function CharactersPage({
   navigation,
   route,
 }: CharactersPageProps) {
-  const { play, plays } = route.params;
-  const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
+  const { play } = route.params;
+  const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
 

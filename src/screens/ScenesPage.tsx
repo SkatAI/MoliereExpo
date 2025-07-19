@@ -14,18 +14,18 @@ import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList from "../components/VerseList";
 
 type RootStackParamList = {
-  Home: { plays: Play[] };
-  Play: { play: Play; plays: Play[] };
-  Resume: { play: Play; plays: Play[] };
-  Characters: { play: Play; plays: Play[] };
-  Scenes: { play: Play; plays: Play[] };
+  Home: undefined;
+  Play: { play: Play };
+  Resume: { play: Play };
+  Characters: { play: Play };
+  Scenes: { play: Play };
 };
 
 type ScenesPageProps = StackScreenProps<RootStackParamList, "Scenes">;
 
 export default function ScenesPage({ navigation, route }: ScenesPageProps) {
-  const { play, plays } = route.params;
-  const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
+  const { play } = route.params;
+  const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const insets = useSafeAreaInsets();
   const {
     scenes,

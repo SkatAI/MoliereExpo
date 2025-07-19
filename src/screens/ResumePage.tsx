@@ -7,17 +7,17 @@ import BottomBar from "../components/BottomBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 
 type RootStackParamList = {
-  Home: { plays: Play[] };
-  Play: { play: Play; plays: Play[] };
-  Resume: { play: Play; plays: Play[] };
-  Characters: { play: Play; plays: Play[] };
+  Home: undefined;
+  Play: { play: Play };
+  Resume: { play: Play };
+  Characters: { play: Play };
 };
 
 type ResumePageProps = StackScreenProps<RootStackParamList, "Resume">;
 
 export default function ResumePage({ navigation, route }: ResumePageProps) {
-  const { play, plays } = route.params;
-  const { handleTabChange, handleHomePress } = usePlayNavigation(plays, play);
+  const { play } = route.params;
+  const { handleTabChange, handleHomePress } = usePlayNavigation(play);
 
   return (
     <Surface style={{ flex: 1 }}>

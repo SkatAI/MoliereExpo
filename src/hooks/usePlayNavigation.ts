@@ -3,16 +3,16 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { Play } from "../types";
 
 type RootStackParamList = {
-  Home: { plays: Play[] };
-  Play: { play: Play; plays: Play[] };
-  Resume: { play: Play; plays: Play[] };
-  Characters: { play: Play; plays: Play[] };
-  Scenes: { play: Play; plays: Play[] };
+  Home: undefined;
+  Play: { play: Play };
+  Resume: { play: Play };
+  Characters: { play: Play };
+  Scenes: { play: Play };
 };
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
-export function usePlayNavigation(plays: Play[], play?: Play) {
+export function usePlayNavigation(play?: Play) {
   const navigation = useNavigation<NavigationProp>();
 
   const handleTabChange = (value: string) => {
@@ -20,26 +20,26 @@ export function usePlayNavigation(plays: Play[], play?: Play) {
 
     switch (value) {
       case "presentation":
-        navigation.navigate("Play", { play, plays });
+        navigation.navigate("Play", { play });
         break;
       case "summary":
-        navigation.navigate("Resume", { play, plays });
+        navigation.navigate("Resume", { play });
         break;
       case "characters":
-        navigation.navigate("Characters", { play, plays });
+        navigation.navigate("Characters", { play });
         break;
       case "read":
-        navigation.navigate("Scenes", { play, plays });
+        navigation.navigate("Scenes", { play });
         break;
     }
   };
 
   const handleHomePress = () => {
-    navigation.navigate("Home", { plays });
+    navigation.navigate("Home");
   };
 
   const handlePlayPress = (selectedPlay: Play) => {
-    navigation.navigate("Scenes", { play: selectedPlay, plays });
+    navigation.navigate("Scenes", { play: selectedPlay });
   };
 
   return {
