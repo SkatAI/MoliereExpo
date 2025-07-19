@@ -70,7 +70,6 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
               marginLeft: 32,
             }}
           >
-
             <Text
               variant="bodyMedium"
               style={{
@@ -83,7 +82,7 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
             </Text>
           </View>
 
-          <View>
+          <View style={{ marginLeft: 64 }}>
             <Text
               variant="bodySmall"
               style={{
@@ -91,7 +90,6 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
                 textAlign: "left",
                 opacity: 0.7,
                 lineHeight: 20,
-                marginLeft: 64,
               }}
             >
               {verse.original}
