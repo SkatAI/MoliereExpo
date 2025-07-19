@@ -121,6 +121,7 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
                 opacity: 0.7,
                 lineHeight: 20,
                 flex: 1,
+                flexShrink: 1,
               }}
             >
               {verse.original}
