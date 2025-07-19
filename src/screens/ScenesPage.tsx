@@ -49,7 +49,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     onNavLayout,
   } = useHideableNavigationBar();
 
-
   if (loading) {
     return (
       <Surface style={{ flex: 1 }}>
