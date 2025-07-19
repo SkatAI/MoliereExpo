@@ -1,11 +1,6 @@
 import React, { useState } from "react";
 import { View, TouchableOpacity } from "react-native";
-import {
-  ActivityIndicator,
-  Text,
-  useTheme,
-  IconButton,
-} from "react-native-paper";
+import { ActivityIndicator, Text, useTheme } from "react-native-paper";
 import { Verse } from "../types";
 import { useFonts } from "expo-font";
 interface VerseListProps {
@@ -16,8 +11,10 @@ interface VerseListProps {
 const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
   const theme = useTheme();
   const [expandedVerses, setExpandedVerses] = useState<Set<string>>(new Set());
-  const [multiLineVerses, setMultiLineVerses] = useState<Set<string>>(new Set());
-  const [fontsLoaded] = useFonts({
+  const [multiLineVerses, setMultiLineVerses] = useState<Set<string>>(
+    new Set(),
+  );
+  useFonts({
     Merriweather: require("../../assets/fonts/Merriweather-VariableFont_opsz.ttf"),
     Inter: require("../../assets/fonts/Inter-VariableFont_opsz.ttf"),
   });
@@ -39,9 +36,9 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
     const id = verseId.toString();
     const { lines } = event.nativeEvent;
     if (lines.length > 2) {
-      setMultiLineVerses(prev => new Set(prev).add(id));
+      setMultiLineVerses((prev) => new Set(prev).add(id));
     } else {
-      setMultiLineVerses(prev => {
+      setMultiLineVerses((prev) => {
         const newSet = new Set(prev);
         newSet.delete(id);
         return newSet;
@@ -120,7 +117,9 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
             {/* Hidden text to measure full length */}
             <Text
               variant="bodySmall"
-              onTextLayout={(event) => handleTextLayout(verse.id || index, event)}
+              onTextLayout={(event) =>
+                handleTextLayout(verse.id || index, event)
+              }
               style={{
                 fontFamily: "Merriweather",
                 textAlign: "left",
@@ -134,9 +133,12 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
             >
               {verse.original}
             </Text>
-            
+
             <TouchableOpacity
-              onPress={() => multiLineVerses.has((verse.id || index).toString()) && toggleExpanded(verse.id || index)}
+              onPress={() =>
+                multiLineVerses.has((verse.id || index).toString()) &&
+                toggleExpanded(verse.id || index)
+              }
               disabled={!multiLineVerses.has((verse.id || index).toString())}
             >
               <Text
