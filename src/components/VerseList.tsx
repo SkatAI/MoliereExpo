@@ -2,7 +2,7 @@ import React from "react";
 import { View } from "react-native";
 import { ActivityIndicator, Text, useTheme } from "react-native-paper";
 import { Verse } from "../types";
-
+import { useFonts } from "expo-font";
 interface VerseListProps {
   verses: Verse[];
   loading: boolean;
@@ -10,6 +10,10 @@ interface VerseListProps {
 
 const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
   const theme = useTheme();
+  const [fontsLoaded] = useFonts({
+    Merriweather: require("../../assets/fonts/Merriweather-VariableFont_opsz.ttf"),
+    Inter: require("../../assets/fonts/Inter-VariableFont_opsz.ttf"),
+  });
 
   if (loading) {
     return (
@@ -58,11 +62,19 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
             </Text>
           </View>
 
-          <View style={{ marginBottom: 8 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "baseline",
+              marginBottom: 8,
+              marginLeft: 32,
+            }}
+          >
+
             <Text
               variant="bodyMedium"
               style={{
-                fontFamily: "sans-serif",
+                fontFamily: "Inter",
                 textAlign: "left",
                 lineHeight: 20,
               }}
@@ -73,13 +85,13 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
 
           <View>
             <Text
-              variant="bodyMedium"
+              variant="bodySmall"
               style={{
-                fontFamily: "serif",
-                fontStyle: "italic",
-                textAlign: "right",
+                fontFamily: "Merriweather",
+                textAlign: "left",
                 opacity: 0.7,
                 lineHeight: 20,
+                marginLeft: 64,
               }}
             >
               {verse.original}
