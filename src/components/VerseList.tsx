@@ -16,6 +16,7 @@ interface VerseListProps {
 const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
   const theme = useTheme();
   const [expandedVerses, setExpandedVerses] = useState<Set<string>>(new Set());
+  const [multiLineVerses, setMultiLineVerses] = useState<Set<string>>(new Set());
   const [fontsLoaded] = useFonts({
     Merriweather: require("../../assets/fonts/Merriweather-VariableFont_opsz.ttf"),
     Inter: require("../../assets/fonts/Inter-VariableFont_opsz.ttf"),
@@ -32,6 +33,20 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
       }
       return newSet;
     });
+  };
+
+  const handleTextLayout = (verseId: string | number, event: any) => {
+    const id = verseId.toString();
+    const { lines } = event.nativeEvent;
+    if (lines.length > 2) {
+      setMultiLineVerses(prev => new Set(prev).add(id));
+    } else {
+      setMultiLineVerses(prev => {
+        const newSet = new Set(prev);
+        newSet.delete(id);
+        return newSet;
+      });
+    }
   };
 
   if (loading) {
@@ -101,47 +116,46 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
             </Text>
           </View>
 
-          <View
-            style={{
-              marginLeft: 64,
-              flexDirection: "row",
-              alignItems: "flex-start",
-            }}
-          >
+          <View style={{ marginLeft: 64 }}>
+            {/* Hidden text to measure full length */}
             <Text
               variant="bodySmall"
-              numberOfLines={
-                expandedVerses.has((verse.id || index).toString())
-                  ? undefined
-                  : 2
-              }
+              onTextLayout={(event) => handleTextLayout(verse.id || index, event)}
               style={{
                 fontFamily: "Merriweather",
                 textAlign: "left",
-                opacity: 0.7,
+                opacity: 0,
                 lineHeight: 20,
-                flex: 1,
-                flexShrink: 1,
+                position: "absolute",
+                left: 0,
+                right: 0,
+                zIndex: -1,
               }}
             >
               {verse.original}
             </Text>
-            {verse.original.length > 100 && (
-              <TouchableOpacity
-                onPress={() => toggleExpanded(verse.id || index)}
-                style={{ marginLeft: 4, marginTop: 8 }}
+            
+            <TouchableOpacity
+              onPress={() => multiLineVerses.has((verse.id || index).toString()) && toggleExpanded(verse.id || index)}
+              disabled={!multiLineVerses.has((verse.id || index).toString())}
+            >
+              <Text
+                variant="bodySmall"
+                numberOfLines={
+                  expandedVerses.has((verse.id || index).toString())
+                    ? undefined
+                    : 2
+                }
+                style={{
+                  fontFamily: "Merriweather",
+                  textAlign: "left",
+                  opacity: 0.7,
+                  lineHeight: 20,
+                }}
               >
-                <IconButton
-                  icon={
-                    expandedVerses.has((verse.id || index).toString())
-                      ? "close"
-                      : "chevron-down"
-                  }
-                  size={16}
-                  iconColor={theme.colors.primary}
-                />
-              </TouchableOpacity>
-            )}
+                {verse.original}
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
       ))}
