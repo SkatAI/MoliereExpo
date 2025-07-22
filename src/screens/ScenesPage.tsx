@@ -201,7 +201,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         index={-1}
         snapPoints={snapPoints}
         enablePanDownToClose={true}
-        backgroundStyle={{ backgroundColor: "transparent" }}
+        backgroundStyle={{ backgroundColor: "#F2F2F2" }}
         onChange={handleBottomSheetChange}
       >
         <TouchableOpacity
@@ -219,7 +219,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             {selectedCharacter && (
               <CharacterCard
                 character={selectedCharacter}
-                isClosable={true}
                 onClose={handleCloseBottomSheet}
               />
             )}

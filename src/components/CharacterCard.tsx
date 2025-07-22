@@ -18,24 +18,8 @@ export default function CharacterCard({
   const imageSource = getCharacterImageSource(character.slug);
 
   return (
-    <Card style={{ marginBottom: 16 }}>
-      <Card.Content style={{ position: "relative" }}>
-        {isClosable && (
-          <IconButton
-            icon="close"
-            size={20}
-            onPress={onClose}
-            accessibilityLabel="Fermer la fiche personnage"
-            style={{
-              position: "absolute",
-              top: 8,
-              right: 8,
-              zIndex: 10,
-              backgroundColor: "rgba(255,255,255,0.9)",
-              borderRadius: 20,
-            }}
-          />
-        )}
+    <Card style={{ marginBottom: 32 }}>
+      <Card.Content style={{ position: "relative", backgroundColor: "#FFF1E5" }}>
         {imageSource && (
           <View style={{ alignItems: "center", marginBottom: 12 }}>
             <Image
