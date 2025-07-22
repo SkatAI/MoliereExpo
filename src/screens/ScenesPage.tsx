@@ -35,17 +35,30 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(
     null,
   );
+  const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
   const snapPoints = useMemo(() => ["25%"], []);
 
   // Handle character press
   const handleCharacterPress = useCallback((character: Character) => {
-    setSelectedCharacter(character);
-    bottomSheetRef.current?.expand();
-  }, []);
+    if (selectedCharacter?.slug === character.slug && isBottomSheetOpen) {
+      // Same character clicked while sheet is open - close it
+      bottomSheetRef.current?.close();
+    } else {
+      // Different character or sheet is closed - open with new character
+      setSelectedCharacter(character);
+      bottomSheetRef.current?.expand();
+    }
+  }, [selectedCharacter, isBottomSheetOpen]);
 
   // Handle bottom sheet close
   const handleCloseBottomSheet = useCallback(() => {
     bottomSheetRef.current?.close();
+    setIsBottomSheetOpen(false);
+  }, []);
+
+  // Handle bottom sheet state change
+  const handleBottomSheetChange = useCallback((index: number) => {
+    setIsBottomSheetOpen(index !== -1);
   }, []);
 
   const {
@@ -189,6 +202,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         snapPoints={snapPoints}
         enablePanDownToClose={true}
         backgroundStyle={{ backgroundColor: "transparent" }}
+        onChange={handleBottomSheetChange}
       >
         <TouchableOpacity
           onPress={handleCloseBottomSheet}
@@ -199,7 +213,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             style={{
               flex: 1,
               paddingHorizontal: 16,
-              paddingTop: 8,
+              paddingTop: -8,
             }}
           >
             {selectedCharacter && (
