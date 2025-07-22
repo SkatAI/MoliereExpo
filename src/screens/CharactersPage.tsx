@@ -4,13 +4,13 @@ import {
   Surface,
   Text,
   Appbar,
-  Card,
   ActivityIndicator,
   Divider,
 } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play, Character } from "../types";
 import BottomBar from "../components/BottomBar";
+import CharacterCard from "../components/CharacterCard";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayCharacters } from "../services/playService";
 import { getCharacterImageSource } from "../assets/characterImageMap";
@@ -73,47 +73,9 @@ export default function CharactersPage({
                 <Text variant="headlineMedium" style={{ marginBottom: 12 }}>
                   Personnages principaux
                 </Text>
-                {featuredCharacters.map((character) => {
-                  const imageSource = getCharacterImageSource(character.slug);
-                  return (
-                    <Card key={character.id} style={{ marginBottom: 16 }}>
-                      <Card.Content>
-                        {imageSource && (
-                          <View
-                            style={{ alignItems: "center", marginBottom: 12 }}
-                          >
-                            <Image
-                              source={imageSource}
-                              style={{
-                                width: 128,
-                                height: 128,
-                                borderRadius: 64,
-                              }}
-                            />
-                          </View>
-                        )}
-                        <Text
-                          variant="titleLarge"
-                          style={{ textAlign: "center", marginBottom: 2 }}
-                        >
-                          {character.name}
-                        </Text>
-                        <Text
-                          variant="bodyLarge"
-                          style={{ textAlign: "left", marginBottom: 2 }}
-                        >
-                          {character.bio}
-                        </Text>
-                        <Text
-                          variant="bodyMedium"
-                          style={{ textAlign: "left", marginBottom: 8 }}
-                        >
-                          {character.long_bio}
-                        </Text>
-                      </Card.Content>
-                    </Card>
-                  );
-                })}
+                {featuredCharacters.map((character) => (
+                  <CharacterCard key={character.id} character={character} />
+                ))}
               </>
             )}
 
