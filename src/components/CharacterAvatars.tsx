@@ -3,7 +3,7 @@ import { View, Image, StyleSheet, FlatList } from "react-native";
 import { Text, Surface } from "react-native-paper";
 import { getCharacterImageSource } from "../assets/characterImageMap";
 import { Character, Verse } from "../types";
-import { getDatabase } from "../services/database";
+import { getCharactersBySlugs } from "../services/playService";
 
 interface CharacterAvatarsProps {
   playKey: string;
@@ -25,19 +25,8 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
 
   useEffect(() => {
     const fetchCharacters = async () => {
-      if (uniqueCharacterSlugs.length > 0) {
-        try {
-          const db = await getDatabase();
-          const placeholders = uniqueCharacterSlugs.map(() => "?").join(",");
-          const result = await db.getAllAsync<Character>(
-            `SELECT * FROM characters WHERE slug IN (${placeholders});`,
-            uniqueCharacterSlugs,
-          );
-          setCharacters(result);
-        } catch (error) {
-          console.error("Failed to fetch characters:", error);
-        }
-      }
+      const result = await getCharactersBySlugs(uniqueCharacterSlugs);
+      setCharacters(result);
     };
 
     fetchCharacters();

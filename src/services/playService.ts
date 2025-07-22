@@ -78,6 +78,25 @@ export const getCharacter = async (slug: string): Promise<Character | null> => {
   return result || null;
 };
 
+export const getCharactersBySlugs = async (
+  slugs: string[],
+): Promise<Character[]> => {
+  if (slugs.length === 0) return [];
+
+  try {
+    const db = await getDatabase();
+    const placeholders = slugs.map(() => "?").join(",");
+    const result = await db.getAllAsync<Character>(
+      `SELECT * FROM characters WHERE slug IN (${placeholders})`,
+      slugs,
+    );
+    return result;
+  } catch (error) {
+    console.error("Failed to fetch characters:", error);
+    return [];
+  }
+};
+
 // ===== SCENE OPERATIONS =====
 
 export const getPlayScenes = async (playKey: string): Promise<Scene[]> => {

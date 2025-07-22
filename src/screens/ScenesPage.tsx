@@ -41,7 +41,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
   const {
     appBarHeight,
-    navHeight,
     translateY,
     contentPadding,
     handleScroll,
