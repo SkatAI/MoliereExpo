@@ -14,6 +14,7 @@ import InfoCard from "../components/InfoCard";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList from "../components/VerseList";
+import { toRoman } from "../utils/romanNumerals";
 
 type RootStackParamList = {
   Home: undefined;
@@ -39,16 +40,19 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const snapPoints = useMemo(() => ["25%"], []);
 
   // Handle character press
-  const handleCharacterPress = useCallback((character: Character) => {
-    if (selectedCharacter?.slug === character.slug && isBottomSheetOpen) {
-      // Same character clicked while sheet is open - close it
-      bottomSheetRef.current?.close();
-    } else {
-      // Different character or sheet is closed - open with new character
-      setSelectedCharacter(character);
-      bottomSheetRef.current?.expand();
-    }
-  }, [selectedCharacter, isBottomSheetOpen]);
+  const handleCharacterPress = useCallback(
+    (character: Character) => {
+      if (selectedCharacter?.slug === character.slug && isBottomSheetOpen) {
+        // Same character clicked while sheet is open - close it
+        bottomSheetRef.current?.close();
+      } else {
+        // Different character or sheet is closed - open with new character
+        setSelectedCharacter(character);
+        bottomSheetRef.current?.expand();
+      }
+    },
+    [selectedCharacter, isBottomSheetOpen],
+  );
 
   // Handle bottom sheet close
   const handleCloseBottomSheet = useCallback(() => {
@@ -73,6 +77,20 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     handleSceneChange,
   } = useSceneData(play.play_key);
 
+  // Generate dynamic title with act and scene
+  const getTitle = useCallback(() => {
+    if (
+      selectedAct &&
+      currentActScenes.length > 0 &&
+      currentActScenes[selectedScene]
+    ) {
+      const actRoman = toRoman(selectedAct);
+      const sceneNumber = (selectedScene + 1).toString().padStart(2, '0'); // selectedScene is 0-indexed, pad with 0
+      return `${play.title}, ${actRoman}.${sceneNumber}`;
+    }
+    return play.title;
+  }, [play.title, selectedAct, selectedScene, currentActScenes]);
+
   const {
     appBarHeight,
     translateY,
@@ -90,7 +108,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           style={{ zIndex: 200, maxHeight: 48 }}
         >
           {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
-          <Appbar.Content title={play.title} titleStyle={{ fontSize: 16 }} />
+          <Appbar.Content title={getTitle()} titleStyle={{ fontSize: 16 }} />
         </Appbar.Header>
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -113,7 +131,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         style={{ zIndex: 200, maxHeight: 48 }}
       >
         {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
-        <Appbar.Content title={play.title} titleStyle={{ fontSize: 16 }} />
+        <Appbar.Content title={getTitle()} titleStyle={{ fontSize: 16 }} />
       </Appbar.Header>
 
       {/* Scene Content */}

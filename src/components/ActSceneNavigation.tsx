@@ -32,72 +32,61 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
     : [];
 
   return (
-    <>
-      {/* Acts Header */}
-      <View
-        style={{
-          borderBottomWidth: 0,
-          backgroundColor: theme.colors.surface,
-        }}
+    <View
+      style={{
+        borderBottomWidth: 1,
+        borderBottomColor: theme.colors.outline,
+        backgroundColor: theme.colors.surface,
+      }}
+    >
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={{ padding: 8 }}
       >
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={{ padding: 8 }}
-        >
-          <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <Text
-              variant="titleMedium"
-              style={{ marginBottom: 4, marginRight: 0 }}
-            >
-              Acte
-            </Text>
-
-            {getActNumbers().map((actNumber) => (
-              <TouchableOpacity
-                key={actNumber}
-                onPress={() => onActChange(actNumber)}
-                style={{ marginHorizontal: 4 }}
-              >
-                <Text
-                  style={{
-                    fontSize: 18,
-                    fontWeight: selectedAct === actNumber ? "bold" : "normal",
-                    color:
-                      selectedAct === actNumber
-                        ? theme.colors.primary
-                        : theme.colors.onSurfaceVariant,
-                    borderBottomWidth: selectedAct === actNumber ? 2 : 0,
-                    borderBottomColor: theme.colors.primary,
-                    paddingBottom: 2,
-                  }}
-                >
-                  {toRoman(actNumber)}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </ScrollView>
-      </View>
-
-      {/* Scenes Header */}
-      {selectedAct && currentActScenes.length > 0 && (
-        <View
-          style={{
-            borderBottomWidth: 1,
-            borderBottomColor: theme.colors.outline,
-            backgroundColor: theme.colors.surface,
-          }}
-        >
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={true}
-            style={{ padding: 8 }}
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          {/* Acts Section */}
+          <Text
+            variant="titleMedium"
+            style={{ marginBottom: 4, marginRight: 8 }}
           >
-            <View style={{ flexDirection: "row", alignItems: "center" }}>
+            Acte
+          </Text>
+          {getActNumbers().map((actNumber) => (
+            <TouchableOpacity
+              key={actNumber}
+              onPress={() => onActChange(actNumber)}
+              style={{ marginHorizontal: 4 }}
+            >
+              <Text
+                style={{
+                  fontSize: 18,
+                  fontWeight: selectedAct === actNumber ? "bold" : "normal",
+                  color:
+                    selectedAct === actNumber
+                      ? theme.colors.primary
+                      : theme.colors.onSurfaceVariant,
+                  borderBottomWidth: selectedAct === actNumber ? 2 : 0,
+                  borderBottomColor: theme.colors.primary,
+                  paddingBottom: 2,
+                }}
+              >
+                {toRoman(actNumber)}
+              </Text>
+            </TouchableOpacity>
+          ))}
+
+          {/* Spacer between Acts and Scenes */}
+          {selectedAct && currentActScenes.length > 0 && (
+            <View style={{ width: 24, height: 1, marginHorizontal: 8 }} />
+          )}
+
+          {/* Scenes Section */}
+          {selectedAct && currentActScenes.length > 0 && (
+            <>
               <Text
                 variant="titleMedium"
-                style={{ marginBottom: 4, marginRight: 0 }}
+                style={{ marginBottom: 4, marginRight: 8 }}
               >
                 Scène
               </Text>
@@ -124,11 +113,11 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
                   </Text>
                 </TouchableOpacity>
               ))}
-            </View>
-          </ScrollView>
+            </>
+          )}
         </View>
-      )}
-    </>
+      </ScrollView>
+    </View>
   );
 };
 
