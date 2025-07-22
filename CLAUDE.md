@@ -155,5 +155,3 @@ Fix the errors
 
 - short commit messages
 - no need to specify Generated with Claude or co-authored by Claude. You are the only developper here.
-
-
