@@ -6,13 +6,11 @@ import { getCharacterImageSource } from "../assets/characterImageMap";
 
 interface CharacterCardProps {
   character: Character;
-  isClosable?: boolean;
   onClose?: () => void;
 }
 
 export default function CharacterCard({
   character,
-  isClosable = false,
   onClose,
 }: CharacterCardProps) {
   const imageSource = getCharacterImageSource(character.slug);
