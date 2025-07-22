@@ -132,3 +132,28 @@ navigation.navigate("Play", { play });
 
 - avoid any css style
 - only use default Paper theme
+
+## prettier
+
+After finishing your tasks, always run prettier to format the code.
+
+```
+npx prettier . --write
+```
+
+## linting
+
+After finishing your tasks, always run linting to check for any potential issues.
+
+```
+npx expo lint
+```
+
+Fix the errors
+
+## git
+
+- short commit messages
+- no need to specify Generated with Claude or co-authored by Claude. You are the only developper here.
+
+
