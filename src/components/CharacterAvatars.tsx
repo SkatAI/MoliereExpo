@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { View, Image, StyleSheet, FlatList } from "react-native";
+import {
+  View,
+  Image,
+  StyleSheet,
+  FlatList,
+  TouchableOpacity,
+} from "react-native";
 import { Text, Surface } from "react-native-paper";
 import { getCharacterImageSource } from "../assets/characterImageMap";
 import { Character, Verse } from "../types";
@@ -8,11 +14,13 @@ import { getCharactersBySlugs } from "../services/playService";
 interface CharacterAvatarsProps {
   playKey: string;
   verses: Verse[];
+  onCharacterPress?: (character: Character) => void;
 }
 
 const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
   playKey,
   verses,
+  onCharacterPress,
 }) => {
   const getUniqueCharacterSlugs = () => {
     return Array.from(
@@ -39,23 +47,29 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
   const renderItem = ({ item }: { item: Character }) => {
     const imageSource = getCharacterImageSource(item.slug);
     return (
-      <Surface style={styles.surface} elevation={0}>
-        {imageSource && (
-          <Image
-            source={imageSource}
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: 24,
-              marginRight: 12,
-            }}
-          />
-        )}
-        <View style={{ flex: 1 }}>
-          <Text variant="titleMedium">{item.name}</Text>
-          <Text variant="bodySmall">{item.bio}</Text>
-        </View>
-      </Surface>
+      <TouchableOpacity
+        onPress={() => onCharacterPress?.(item)}
+        activeOpacity={0.7}
+        style={styles.touchable}
+      >
+        <Surface style={styles.surface} elevation={0}>
+          {imageSource && (
+            <Image
+              source={imageSource}
+              style={{
+                width: 48,
+                height: 48,
+                borderRadius: 24,
+                marginRight: 12,
+              }}
+            />
+          )}
+          <View style={{ flex: 1 }}>
+            <Text variant="titleMedium">{item.name}</Text>
+            <Text variant="bodySmall">{item.bio}</Text>
+          </View>
+        </Surface>
+      </TouchableOpacity>
     );
   };
 
@@ -76,12 +90,14 @@ const styles = StyleSheet.create({
   row: {
     justifyContent: "space-between",
   },
+  touchable: {
+    width: "48%",
+    marginBottom: 12,
+  },
   surface: {
     flexDirection: "row",
     alignItems: "center",
-    width: "48%",
     padding: 8,
-    marginBottom: 12,
     borderRadius: 8,
   },
 });

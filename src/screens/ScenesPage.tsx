@@ -1,10 +1,12 @@
-import React from "react";
-import { View, Animated } from "react-native";
+import React, { useCallback, useMemo, useRef, useState } from "react";
+import { View, Animated, TouchableOpacity } from "react-native";
 import { Surface, Text, Appbar, ActivityIndicator } from "react-native-paper";
+import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StackScreenProps } from "@react-navigation/stack";
-import { Play } from "../types";
+import { Play, Character } from "../types";
 import BottomBar from "../components/BottomBar";
+import CharacterCard from "../components/CharacterCard";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { useSceneData } from "../hooks/useSceneData";
 import { useHideableNavigationBar } from "../hooks/useHideableNavigationBar";
@@ -27,6 +29,25 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const { play } = route.params;
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const insets = useSafeAreaInsets();
+
+  // Bottom sheet state
+  const bottomSheetRef = useRef<BottomSheet>(null);
+  const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(
+    null,
+  );
+  const snapPoints = useMemo(() => ["25%"], []);
+
+  // Handle character press
+  const handleCharacterPress = useCallback((character: Character) => {
+    setSelectedCharacter(character);
+    bottomSheetRef.current?.expand();
+  }, []);
+
+  // Handle bottom sheet close
+  const handleCloseBottomSheet = useCallback(() => {
+    bottomSheetRef.current?.close();
+  }, []);
+
   const {
     scenes,
     verses,
@@ -109,7 +130,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
               {!versesLoading && verses.length > 0 && (
                 <View style={{ marginBottom: 16 }}>
-                  <CharacterAvatars playKey={play.play_key} verses={verses} />
+                  <CharacterAvatars
+                    playKey={play.play_key}
+                    verses={verses}
+                    onCharacterPress={handleCharacterPress}
+                  />
                 </View>
               )}
 
@@ -156,6 +181,33 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         onValueChange={handleTabChange}
         onHomePress={handleHomePress}
       />
+
+      {/* Character Bottom Sheet */}
+      <BottomSheet
+        ref={bottomSheetRef}
+        index={-1}
+        snapPoints={snapPoints}
+        enablePanDownToClose={true}
+        backgroundStyle={{ backgroundColor: "transparent" }}
+      >
+        <TouchableOpacity
+          onPress={handleCloseBottomSheet}
+          activeOpacity={1}
+          style={{ flex: 1 }}
+        >
+          <BottomSheetView
+            style={{
+              flex: 1,
+              paddingHorizontal: 16,
+              paddingTop: 8,
+            }}
+          >
+            {selectedCharacter && (
+              <CharacterCard character={selectedCharacter} />
+            )}
+          </BottomSheetView>
+        </TouchableOpacity>
+      </BottomSheet>
     </Surface>
   );
 }
