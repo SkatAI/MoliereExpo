@@ -203,7 +203,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             }}
           >
             {selectedCharacter && (
-              <CharacterCard character={selectedCharacter} />
+              <CharacterCard
+                character={selectedCharacter}
+                isClosable={true}
+                onClose={handleCloseBottomSheet}
+              />
             )}
           </BottomSheetView>
         </TouchableOpacity>
