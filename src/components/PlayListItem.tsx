@@ -20,7 +20,9 @@ export default function PlayListItem({ play, onPress }: PlayListItemProps) {
       style={{ marginBottom: 16, marginHorizontal: 16, marginTop: 16 }}
     >
       <Surface style={{ borderRadius: 8, elevation: 2 }}>
-        <View style={{ flexDirection: "row", overflow: "hidden", borderRadius: 8 }}>
+        <View
+          style={{ flexDirection: "row", overflow: "hidden", borderRadius: 8 }}
+        >
           {imageSource && (
             <Image
               source={imageSource}
