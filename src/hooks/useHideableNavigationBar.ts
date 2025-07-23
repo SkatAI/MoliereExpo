@@ -14,6 +14,7 @@ export function useHideableNavigationBar(
   const contentPadding = useRef(
     new Animated.Value(defaultAppBarHeight + defaultNavHeight + 16),
   ).current;
+
   const lastScrollY = useRef(0);
 
   // Callbacks for layout events

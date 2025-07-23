@@ -34,12 +34,6 @@ const NavScroll: React.FC<NavScrollProps> = ({
   useEffect(() => {
     const overflow = contentWidth > containerWidth;
     setIsOverflowing(overflow);
-    console.log(`${title} overflow:`, {
-      isOverflowing: overflow,
-      contentWidth,
-      containerWidth,
-      numbers: numbers.length,
-    });
   }, [contentWidth, containerWidth, title, numbers]);
 
   const currentIndex = selectedValue ? numbers.indexOf(selectedValue) : -1;

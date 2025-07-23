@@ -6,6 +6,7 @@ import {
   Appbar,
   ActivityIndicator,
   useTheme,
+  Divider,
 } from "react-native-paper";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -128,7 +129,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           onLayout={onAppBarLayout}
           style={{ zIndex: 200, maxHeight: 48 }}
         >
-          {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
           <Appbar.Content title={getTitle()} />
         </Appbar.Header>
         <View
@@ -151,16 +151,29 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         onLayout={onAppBarLayout}
         style={{ zIndex: 200, maxHeight: 48 }}
       >
-        {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
-        <Appbar.Content title={getTitle()} />
+        <Appbar.Action
+    icon="chevron-left"
+    // onPress={goToPrevScene}
+    disabled={selectedScene === 0}
+    accessibilityLabel="Previous Scene"
+  />
+
+  <Appbar.Content title={getTitle()} />
+
+  <Appbar.Action
+    icon="chevron-right"
+    // onPress={goToNextScene}
+    disabled={selectedScene >= currentActScenes.length - 1}
+    accessibilityLabel="Next Scene"
+  />
       </Appbar.Header>
 
-      {/* Scene Content */}
       {selectedAct && currentActScenes.length > 0 ? (
         <Animated.ScrollView
           style={{
             flex: 1,
-            marginTop: contentPadding,
+            // marginTop: contentPadding,
+            marginTop: 48,
           }}
           contentContainerStyle={{
             padding: 16,
@@ -172,16 +185,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         >
           {currentActScenes[selectedScene] && (
             <>
-              <InfoCard
-                title={currentActScenes[selectedScene].subtitle || "Résumé"}
-                content={
-                  currentActScenes[selectedScene].summary ||
-                  "Aucun résumé disponible"
-                }
-              />
-
               {!versesLoading && verses.length > 0 && (
-                <View style={{ marginBottom: 16 }}>
+                <View style={{ marginBottom: 0 }}>
                   <CharacterAvatars
                     playKey={play.play_key}
                     verses={verses}
@@ -189,6 +194,16 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                   />
                 </View>
               )}
+
+              <Divider />
+              <View style={{ marginBottom: 16 }}>
+                <Text variant="titleSmall">{currentActScenes[selectedScene].subtitle}</Text>
+                <Text variant="bodySmall">
+                  {currentActScenes[selectedScene].summary}
+                </Text>
+              </View>
+
+              <Divider style={{ marginBottom: 16 }}/>
 
               <VerseList loading={versesLoading} verses={verses} />
 
