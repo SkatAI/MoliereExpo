@@ -20,6 +20,7 @@ import InfoCard from "../components/InfoCard";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList from "../components/VerseList";
+import BottomSceneNavigation from "../components/BottomSceneNavigation";
 import { toRoman } from "../utils/romanNumerals";
 
 type RootStackParamList = {
@@ -190,6 +191,14 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               )}
 
               <VerseList loading={versesLoading} verses={verses} />
+
+              <BottomSceneNavigation
+                scenes={scenes}
+                selectedAct={selectedAct}
+                selectedScene={selectedScene}
+                onActChange={handleActChange}
+                onSceneChange={handleSceneChange}
+              />
             </>
           )}
         </Animated.ScrollView>
