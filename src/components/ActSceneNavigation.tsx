@@ -1,8 +1,63 @@
 import React from "react";
-import { ScrollView, View, TouchableOpacity } from "react-native";
+import { ScrollView, View, TouchableOpacity, Dimensions } from "react-native";
 import { Text, useTheme } from "react-native-paper";
 import { Scene } from "../types";
 import { toRoman } from "../utils/romanNumerals";
+
+interface NavScrollProps {
+  title: "acte" | "scene";
+  numbers: number[];
+  selectedValue: number | null;
+  onChange: (value: number) => void;
+}
+
+const NavScroll: React.FC<NavScrollProps> = ({
+  title,
+  numbers,
+  selectedValue,
+  onChange,
+}) => {
+  const theme = useTheme();
+
+  const formatNumber = (num: number) => {
+    if (title === "acte") {
+      return toRoman(num);
+    } else {
+      return num.toString().padStart(2, "0");
+    }
+  };
+
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center" }}>
+      <Text variant="titleMedium" style={{ marginBottom: 4, marginTop: 8, marginRight: 8 }}>
+        {title === "acte" ? "Acte" : "Scène"}
+      </Text>
+      {numbers.map((number) => (
+        <TouchableOpacity
+          key={number}
+          onPress={() => onChange(number)}
+          style={{ marginHorizontal: 4 }}
+        >
+          <Text
+            style={{
+              fontSize: 16,
+              fontWeight: selectedValue === number ? "bold" : "normal",
+              color:
+                selectedValue === number
+                  ? theme.colors.primary
+                  : theme.colors.onSurfaceVariant,
+              borderBottomWidth: selectedValue === number ? 2 : 0,
+              borderBottomColor: theme.colors.primary,
+              paddingBottom: 2,
+            }}
+          >
+            {formatNumber(number)}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+};
 
 interface ActSceneNavigationProps {
   scenes: Scene[];
@@ -20,6 +75,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
   onSceneChange,
 }) => {
   const theme = useTheme();
+  const screenWidth = Dimensions.get("window").width;
 
   const getActNumbers = () => {
     return Array.from(new Set(scenes.map((scene) => scene.act))).sort(
@@ -31,92 +87,62 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
     ? scenes.filter((scene) => scene.act === selectedAct)
     : [];
 
+  const getSceneNumbers = () => {
+    return currentActScenes.map((scene) => scene.scene);
+  };
+
+  const handleSceneChange = (sceneNumber: number) => {
+    const sceneIndex = currentActScenes.findIndex(
+      (scene) => scene.scene === sceneNumber,
+    );
+    if (sceneIndex !== -1) {
+      onSceneChange(sceneIndex);
+    }
+  };
+
+  const getSelectedSceneNumber = () => {
+    return currentActScenes[selectedScene]?.scene || null;
+  };
+
   return (
     <View
       style={{
         borderBottomWidth: 1,
         borderBottomColor: theme.colors.outline,
         backgroundColor: theme.colors.surface,
+        padding: 8,
       }}
     >
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={{ padding: 8 }}
-      >
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          {/* Acts Section */}
-          <Text
-            variant="titleMedium"
-            style={{ marginBottom: 4, marginRight: 8 }}
-          >
-            Acte
-          </Text>
-          {getActNumbers().map((actNumber) => (
-            <TouchableOpacity
-              key={actNumber}
-              onPress={() => onActChange(actNumber)}
-              style={{ marginHorizontal: 4 }}
-            >
-              <Text
-                style={{
-                  fontSize: 18,
-                  fontWeight: selectedAct === actNumber ? "bold" : "normal",
-                  color:
-                    selectedAct === actNumber
-                      ? theme.colors.primary
-                      : theme.colors.onSurfaceVariant,
-                  borderBottomWidth: selectedAct === actNumber ? 2 : 0,
-                  borderBottomColor: theme.colors.primary,
-                  paddingBottom: 2,
-                }}
-              >
-                {toRoman(actNumber)}
-              </Text>
-            </TouchableOpacity>
-          ))}
-
-          {/* Spacer between Acts and Scenes */}
-          {selectedAct && currentActScenes.length > 0 && (
-            <View style={{ width: 24, height: 1, marginHorizontal: 8 }} />
-          )}
-
-          {/* Scenes Section */}
-          {selectedAct && currentActScenes.length > 0 && (
-            <>
-              <Text
-                variant="titleMedium"
-                style={{ marginBottom: 4, marginRight: 8 }}
-              >
-                Scène
-              </Text>
-              {currentActScenes.map((scene, index) => (
-                <TouchableOpacity
-                  key={scene.scene}
-                  onPress={() => onSceneChange(index)}
-                  style={{ marginHorizontal: 4 }}
-                >
-                  <Text
-                    style={{
-                      fontSize: 18,
-                      fontWeight: selectedScene === index ? "bold" : "normal",
-                      color:
-                        selectedScene === index
-                          ? theme.colors.primary
-                          : theme.colors.onSurfaceVariant,
-                      borderBottomWidth: selectedScene === index ? 2 : 0,
-                      borderBottomColor: theme.colors.primary,
-                      paddingBottom: 2,
-                    }}
-                  >
-                    {scene.scene}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </>
-          )}
+      <View style={{ flexDirection: "row", alignItems: "center" }}>
+        {/* Acts Section - 30% of screen width */}
+        <View style={{ width: screenWidth * 0.3, paddingRight: 8 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <NavScroll
+              title="acte"
+              numbers={getActNumbers()}
+              selectedValue={selectedAct}
+              onChange={onActChange}
+            />
+          </ScrollView>
         </View>
-      </ScrollView>
+
+        {/* Spacer */}
+        <View style={{ width: 8 }} />
+
+        {/* Scenes Section - Rest of the width */}
+        {selectedAct && currentActScenes.length > 0 && (
+          <View style={{ flex: 1 }}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+              <NavScroll
+                title="scene"
+                numbers={getSceneNumbers()}
+                selectedValue={getSelectedSceneNumber()}
+                onChange={handleSceneChange}
+              />
+            </ScrollView>
+          </View>
+        )}
+      </View>
     </View>
   );
 };

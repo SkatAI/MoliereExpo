@@ -85,7 +85,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       currentActScenes[selectedScene]
     ) {
       const actRoman = toRoman(selectedAct);
-      const sceneNumber = (selectedScene + 1).toString().padStart(2, '0'); // selectedScene is 0-indexed, pad with 0
+      const sceneNumber = (selectedScene + 1).toString().padStart(2, "0"); // selectedScene is 0-indexed, pad with 0
       return `${play.title}, ${actRoman}.${sceneNumber}`;
     }
     return play.title;
