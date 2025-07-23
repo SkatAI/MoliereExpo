@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { ScrollView, View, TouchableOpacity, Dimensions } from "react-native";
-import { Text, useTheme } from "react-native-paper";
+import { Text, useTheme, IconButton } from "react-native-paper";
 import { Scene } from "../types";
 import { toRoman } from "../utils/romanNumerals";
 
@@ -49,9 +49,26 @@ const NavScroll: React.FC<NavScrollProps> = ({
       >
         {title === "acte" ? "Acte" : "Scène"} :
       </Text>
+
+      {/* Left arrow - only show when overflowing */}
+      {isOverflowing && (
+        <IconButton
+          icon="chevron-left"
+          size={12}
+          iconColor={theme.colors.onSurfaceVariant}
+          style={{
+            margin: 0,
+            padding: 0,
+            marginRight: 0,
+            backgroundColor: "#F2F2F2",
+          }}
+        />
+      )}
+
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
+        style={{ flex: 1 }}
         onLayout={(event) => {
           setContainerWidth(event.nativeEvent.layout.width);
         }}
@@ -85,6 +102,16 @@ const NavScroll: React.FC<NavScrollProps> = ({
           ))}
         </View>
       </ScrollView>
+
+      {/* Right arrow - only show when overflowing */}
+      {isOverflowing && (
+        <IconButton
+          icon="chevron-right"
+          size={12}
+          iconColor={theme.colors.onSurfaceVariant}
+          style={{ margin: 0, padding: 0, marginLeft: 0, backgroundColor: "#F2F2F2" }}
+        />
+      )}
     </View>
   );
 };
@@ -145,7 +172,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
     >
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         {/* Acts Section - 30% of screen width */}
-        <View style={{ width: screenWidth * 0.3, paddingRight: 8 }}>
+        <View style={{ width: screenWidth * 0.35, paddingRight: 8 }}>
           <NavScroll
             title="acte"
             numbers={getActNumbers()}
@@ -155,7 +182,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
         </View>
 
         {/* Spacer */}
-        <View style={{ width: 24 }} />
+        <View style={{ width: 16 }} />
 
         {/* Scenes Section - Rest of the width */}
         {selectedAct && currentActScenes.length > 0 && (
