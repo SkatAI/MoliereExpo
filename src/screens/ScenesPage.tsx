@@ -1,6 +1,12 @@
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { View, Animated, TouchableOpacity } from "react-native";
-import { Surface, Text, Appbar, ActivityIndicator } from "react-native-paper";
+import {
+  Surface,
+  Text,
+  Appbar,
+  ActivityIndicator,
+  useTheme,
+} from "react-native-paper";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StackScreenProps } from "@react-navigation/stack";
@@ -30,6 +36,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const { play } = route.params;
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const insets = useSafeAreaInsets();
+  const theme = useTheme();
 
   // Bottom sheet state
   const bottomSheetRef = useRef<BottomSheet>(null);
@@ -86,10 +93,23 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     ) {
       const actRoman = toRoman(selectedAct);
       const sceneNumber = (selectedScene + 1).toString().padStart(2, "0"); // selectedScene is 0-indexed, pad with 0
-      return `${play.title}, ${actRoman}.${sceneNumber}`;
+      return (
+        <Text style={{ fontSize: 16 }}>
+          {play.title},{" "}
+          <Text style={{ color: theme.colors.primary, fontWeight: "bold" }}>
+            {actRoman}.{sceneNumber}
+          </Text>
+        </Text>
+      );
     }
     return play.title;
-  }, [play.title, selectedAct, selectedScene, currentActScenes]);
+  }, [
+    play.title,
+    selectedAct,
+    selectedScene,
+    currentActScenes,
+    theme.colors.primary,
+  ]);
 
   const {
     appBarHeight,
@@ -108,7 +128,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           style={{ zIndex: 200, maxHeight: 48 }}
         >
           {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
-          <Appbar.Content title={getTitle()} titleStyle={{ fontSize: 16 }} />
+          <Appbar.Content title={getTitle()} />
         </Appbar.Header>
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -131,7 +151,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         style={{ zIndex: 200, maxHeight: 48 }}
       >
         {/* <Appbar.BackAction onPress={() => navigation.goBack()} /> */}
-        <Appbar.Content title={getTitle()} titleStyle={{ fontSize: 16 }} />
+        <Appbar.Content title={getTitle()} />
       </Appbar.Header>
 
       {/* Scene Content */}
