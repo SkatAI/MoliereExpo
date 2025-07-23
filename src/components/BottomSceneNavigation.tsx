@@ -95,7 +95,7 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
             color: theme.colors.primary,
           }}
         >
-          Précédent
+          Scène précédente
         </Button>
       )}
 
@@ -107,7 +107,7 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
             backgroundColor: theme.colors.primary,
           }}
         >
-          Suivant
+          Scène suivante
         </Button>
       )}
     </View>
