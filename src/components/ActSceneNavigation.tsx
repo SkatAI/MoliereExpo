@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ScrollView, View, TouchableOpacity, Dimensions } from "react-native";
 import { Text, useTheme, IconButton } from "react-native-paper";
 import { Scene } from "../types";
@@ -18,6 +18,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
   onChange,
 }) => {
   const theme = useTheme();
+  const scrollViewRef = useRef<ScrollView>(null);
   const [isOverflowing, setIsOverflowing] = useState(false);
   const [containerWidth, setContainerWidth] = useState(0);
   const [contentWidth, setContentWidth] = useState(0);
@@ -41,6 +42,34 @@ const NavScroll: React.FC<NavScrollProps> = ({
     });
   }, [contentWidth, containerWidth, title, numbers]);
 
+  const currentIndex = selectedValue ? numbers.indexOf(selectedValue) : -1;
+  const isLeftDisabled = currentIndex <= 0;
+  const isRightDisabled = currentIndex >= numbers.length - 1;
+
+  const handleLeftPress = () => {
+    if (!isLeftDisabled && currentIndex > 0) {
+      const prevValue = numbers[currentIndex - 1];
+      onChange(prevValue);
+      // Auto-scroll to make the new selection visible
+      scrollViewRef.current?.scrollTo({
+        x: (currentIndex - 1) * 60,
+        animated: true,
+      });
+    }
+  };
+
+  const handleRightPress = () => {
+    if (!isRightDisabled && currentIndex < numbers.length - 1) {
+      const nextValue = numbers[currentIndex + 1];
+      onChange(nextValue);
+      // Auto-scroll to make the new selection visible
+      scrollViewRef.current?.scrollTo({
+        x: (currentIndex + 1) * 60,
+        animated: true,
+      });
+    }
+  };
+
   return (
     <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
       <Text
@@ -55,17 +84,25 @@ const NavScroll: React.FC<NavScrollProps> = ({
         <IconButton
           icon="chevron-left"
           size={12}
-          iconColor={theme.colors.onSurfaceVariant}
+          iconColor={
+            isLeftDisabled
+              ? theme.colors.outline
+              : theme.colors.onSurfaceVariant
+          }
+          onPress={handleLeftPress}
+          disabled={isLeftDisabled}
           style={{
             margin: 0,
             padding: 0,
             marginRight: 0,
             backgroundColor: "#F2F2F2",
+            opacity: isLeftDisabled ? 0.3 : 1,
           }}
         />
       )}
 
       <ScrollView
+        ref={scrollViewRef}
         horizontal
         showsHorizontalScrollIndicator={false}
         style={{ flex: 1 }}
@@ -108,8 +145,20 @@ const NavScroll: React.FC<NavScrollProps> = ({
         <IconButton
           icon="chevron-right"
           size={12}
-          iconColor={theme.colors.onSurfaceVariant}
-          style={{ margin: 0, padding: 0, marginLeft: 0, backgroundColor: "#F2F2F2" }}
+          iconColor={
+            isRightDisabled
+              ? theme.colors.outline
+              : theme.colors.onSurfaceVariant
+          }
+          onPress={handleRightPress}
+          disabled={isRightDisabled}
+          style={{
+            margin: 0,
+            padding: 0,
+            marginLeft: 0,
+            backgroundColor: "#F2F2F2",
+            opacity: isRightDisabled ? 0.3 : 1,
+          }}
         />
       )}
     </View>
