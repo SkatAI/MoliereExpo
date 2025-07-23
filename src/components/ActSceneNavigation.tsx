@@ -259,8 +259,6 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
   return (
     <View
       style={{
-        borderBottomWidth: 1,
-        borderBottomColor: theme.colors.outline,
         backgroundColor: theme.colors.surface,
         padding: 8,
       }}

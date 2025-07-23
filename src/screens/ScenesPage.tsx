@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   useTheme,
   Divider,
+  ProgressBar,
 } from "react-native-paper";
 import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -140,6 +141,10 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const isFirstScene = currentGlobalIndex <= 0;
   const isLastScene = currentGlobalIndex >= scenes.length - 1;
 
+  // Calculate progress for scene-by-scene reading
+  const progress =
+    scenes.length > 0 ? (currentGlobalIndex + 1) / scenes.length : 0;
+
   const handlePrevious = useCallback(() => {
     if (isFirstScene) return;
 
@@ -264,8 +269,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               )}
 
               <Divider />
-              <View style={{ marginBottom: 16, marginTop: 16,
-                }}>
+              <View style={{ marginBottom: 16, marginTop: 16 }}>
                 <Text variant="titleSmall">
                   {currentActScenes[selectedScene].subtitle}
                 </Text>
@@ -319,6 +323,13 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           selectedScene={selectedScene}
           onActChange={handleActChange}
           onSceneChange={handleSceneChange}
+        />
+        <ProgressBar
+          progress={progress}
+          style={{
+            backgroundColor: theme.colors.surfaceVariant,
+          }}
+          color={theme.colors.primary}
         />
       </Animated.View>
 

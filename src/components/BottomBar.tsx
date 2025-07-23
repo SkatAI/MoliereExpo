@@ -24,15 +24,15 @@ export default function BottomBar({
     },
     {
       value: "presentation",
-      label: "La pièce",
+      label: "Les fiches",
     },
     {
       value: "summary",
-      label: "Résumé",
+      label: "Le résumé",
     },
     {
       value: "characters",
-      label: "Personnages",
+      label: "Les personnages",
     },
   ];
 
