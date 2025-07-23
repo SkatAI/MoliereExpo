@@ -31,9 +31,9 @@ const NavScroll: React.FC<NavScrollProps> = ({
     <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
       <Text
         variant="titleMedium"
-        style={{ marginBottom: 4, marginTop: 8, marginRight: 8 }}
+        style={{ marginBottom: 8, marginTop: 8, marginRight: 8 }}
       >
-        {title === "acte" ? "Acte" : "Scène"}
+        {title === "acte" ? "Acte" : "Scène"} :
       </Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -53,7 +53,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
                       : theme.colors.onSurfaceVariant,
                   borderBottomWidth: selectedValue === number ? 2 : 0,
                   borderBottomColor: theme.colors.primary,
-                  paddingBottom: 2,
+                  // paddingBottom: 2,
                 }}
               >
                 {formatNumber(number)}
@@ -132,7 +132,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
         </View>
 
         {/* Spacer */}
-        <View style={{ width: 8 }} />
+        <View style={{ width: 24 }} />
 
         {/* Scenes Section - Rest of the width */}
         {selectedAct && currentActScenes.length > 0 && (
@@ -145,6 +145,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
             />
           </View>
         )}
+        <View style={{ width: 12 }} />
       </View>
     </View>
   );
