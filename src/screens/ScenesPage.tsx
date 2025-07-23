@@ -122,6 +122,74 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     onNavLayout,
   } = useHideableNavigationBar();
 
+  // Get current scene in the context of all scenes in the play
+  const getCurrentGlobalSceneIndex = useCallback(() => {
+    if (!selectedAct) return -1;
+
+    let globalIndex = 0;
+    for (const scene of scenes) {
+      if (scene.act === selectedAct && scene.scene === selectedScene + 1) {
+        return globalIndex;
+      }
+      globalIndex++;
+    }
+    return -1;
+  }, [scenes, selectedAct, selectedScene]);
+
+  const currentGlobalIndex = getCurrentGlobalSceneIndex();
+  const isFirstScene = currentGlobalIndex <= 0;
+  const isLastScene = currentGlobalIndex >= scenes.length - 1;
+
+  const handlePrevious = useCallback(() => {
+    if (isFirstScene) return;
+
+    const prevScene = scenes[currentGlobalIndex - 1];
+    if (prevScene) {
+      // If different act, change act first
+      if (prevScene.act !== selectedAct) {
+        handleActChange(prevScene.act);
+      }
+      // Find the scene index within that act
+      const actScenes = scenes.filter((s) => s.act === prevScene.act);
+      const sceneIndex = actScenes.findIndex(
+        (s) => s.scene === prevScene.scene,
+      );
+      handleSceneChange(sceneIndex);
+    }
+  }, [
+    isFirstScene,
+    scenes,
+    currentGlobalIndex,
+    selectedAct,
+    handleActChange,
+    handleSceneChange,
+  ]);
+
+  const handleNext = useCallback(() => {
+    if (isLastScene) return;
+
+    const nextScene = scenes[currentGlobalIndex + 1];
+    if (nextScene) {
+      // If different act, change act first
+      if (nextScene.act !== selectedAct) {
+        handleActChange(nextScene.act);
+      }
+      // Find the scene index within that act
+      const actScenes = scenes.filter((s) => s.act === nextScene.act);
+      const sceneIndex = actScenes.findIndex(
+        (s) => s.scene === nextScene.scene,
+      );
+      handleSceneChange(sceneIndex);
+    }
+  }, [
+    isLastScene,
+    scenes,
+    currentGlobalIndex,
+    selectedAct,
+    handleActChange,
+    handleSceneChange,
+  ]);
+
   if (loading) {
     return (
       <Surface style={{ flex: 1 }}>
@@ -152,20 +220,20 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         style={{ zIndex: 200, maxHeight: 48 }}
       >
         <Appbar.Action
-    icon="chevron-left"
-    // onPress={goToPrevScene}
-    disabled={selectedScene === 0}
-    accessibilityLabel="Previous Scene"
-  />
+          icon="chevron-left"
+          onPress={handlePrevious}
+          disabled={isFirstScene}
+          accessibilityLabel="Previous Scene"
+        />
 
-  <Appbar.Content title={getTitle()} />
+        <Appbar.Content title={getTitle()} />
 
-  <Appbar.Action
-    icon="chevron-right"
-    // onPress={goToNextScene}
-    disabled={selectedScene >= currentActScenes.length - 1}
-    accessibilityLabel="Next Scene"
-  />
+        <Appbar.Action
+          icon="chevron-right"
+          onPress={handleNext}
+          disabled={isLastScene}
+          accessibilityLabel="Next Scene"
+        />
       </Appbar.Header>
 
       {selectedAct && currentActScenes.length > 0 ? (
@@ -197,13 +265,15 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
               <Divider />
               <View style={{ marginBottom: 16 }}>
-                <Text variant="titleSmall">{currentActScenes[selectedScene].subtitle}</Text>
+                <Text variant="titleSmall">
+                  {currentActScenes[selectedScene].subtitle}
+                </Text>
                 <Text variant="bodySmall">
                   {currentActScenes[selectedScene].summary}
                 </Text>
               </View>
 
-              <Divider style={{ marginBottom: 16 }}/>
+              <Divider style={{ marginBottom: 16 }} />
 
               <VerseList loading={versesLoading} verses={verses} />
 
