@@ -166,7 +166,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             padding: 16,
             paddingBottom: 32,
           }}
-          showsVerticalScrollIndicator={false}
+          showsVerticalScrollIndicator={true}
           onScroll={handleScroll}
           scrollEventThrottle={16}
         >
