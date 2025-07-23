@@ -83,11 +83,88 @@ const NavScroll: React.FC<NavScrollProps> = ({
     }
   };
 
+  // Show all numbers in ScrollView to enable scrolling
+  const displayNumbers = numbers;
+
+  // Get opacity for each number based on 5-number visual window
+  const getNumberOpacity = (number: number) => {
+    if (title !== "scene" || numbers.length <= 5) {
+      return 1;
+    }
+
+    const selectedIndex = selectedValue ? numbers.indexOf(selectedValue) : 0;
+    const numberIndex = numbers.indexOf(number);
+    const stronglyFaded = 0.5;
+    const lightlyFaded = 0.8;
+
+    // Calculate the 5-number window around the selected scene
+    let windowStart, windowEnd;
+
+    // Edge case: selected is 1 or 2 (window shows first 5)
+    if (selectedIndex <= 1) {
+      windowStart = 0;
+      windowEnd = 4;
+    }
+    // Edge case: selected is N or N-1 (window shows last 5)
+    else if (selectedIndex >= numbers.length - 2) {
+      windowStart = numbers.length - 5;
+      windowEnd = numbers.length - 1;
+    }
+    // Normal case: center the selected scene (2 before, selected, 2 after)
+    else {
+      windowStart = selectedIndex - 2;
+      windowEnd = selectedIndex + 2;
+    }
+
+    // Numbers outside the 5-number window are hidden/very faded
+    if (numberIndex < windowStart || numberIndex > windowEnd) {
+      return stronglyFaded;
+    }
+
+    // Within the window, apply edge fading
+    const windowPosition = numberIndex - windowStart;
+
+    // Edge case fading within the 5-number window
+    if (selectedIndex <= 1) {
+      // Fade rightmost positions
+      if (windowPosition === 4) return lightlyFaded;
+      if (windowPosition === 3 && numbers.length > 6) return lightlyFaded;
+    } else if (selectedIndex >= numbers.length - 2) {
+      // Fade leftmost positions
+      if (windowPosition === 0) return lightlyFaded;
+      if (windowPosition === 1 && numbers.length > 6) return lightlyFaded;
+    } else {
+      // Normal centered case - fade outer positions
+      if (windowPosition === 0 || windowPosition === 4) return lightlyFaded;
+    }
+
+    return 1;
+  };
+
+  // Auto-scroll to center the selected scene
+  useEffect(() => {
+    if (
+      title === "scene" &&
+      selectedValue &&
+      scrollViewRef.current &&
+      numbers.length > 5
+    ) {
+      const selectedIndex = numbers.indexOf(selectedValue);
+      if (selectedIndex !== -1) {
+        const scrollX = getScrollPositionForIndex(selectedIndex);
+        scrollViewRef.current.scrollTo({
+          x: scrollX,
+          animated: true,
+        });
+      }
+    }
+  }, [selectedValue, numbers, title]);
+
   return (
     <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
       <Text
         variant="titleMedium"
-        style={{ marginBottom: 8, marginTop: 8, marginRight: 8 }}
+        style={{ marginBottom: 8, marginTop: 8, marginRight: 4 }}
       >
         {title === "acte" ? "Acte" : "Scène"} :
       </Text>
@@ -105,7 +182,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
         }}
       >
         <View style={{ flexDirection: "row", alignItems: "center" }}>
-          {numbers.map((number) => (
+          {displayNumbers.map((number) => (
             <TouchableOpacity
               key={number}
               onPress={() => onChange(number)}
@@ -121,7 +198,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
                       : theme.colors.onSurfaceVariant,
                   borderBottomWidth: selectedValue === number ? 2 : 0,
                   borderBottomColor: theme.colors.primary,
-                  // paddingBottom: 2,
+                  opacity: getNumberOpacity(number),
                 }}
               >
                 {formatNumber(number)}
@@ -189,6 +266,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center" }}>
+        <View style={{ width: 16 }} />
         <View style={{ width: screenWidth * 0.35, paddingRight: 8 }}>
           <NavScroll
             title="acte"
@@ -198,7 +276,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           />
         </View>
 
-        {/* <View style={{ width: 16 }} /> */}
+        <View style={{ width: 16 }} />
 
         {/* Scenes Section - Rest of the width */}
         {selectedAct && currentActScenes.length > 0 && (

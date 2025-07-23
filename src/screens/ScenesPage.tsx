@@ -264,7 +264,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               )}
 
               <Divider />
-              <View style={{ marginBottom: 16 }}>
+              <View style={{ marginBottom: 16, marginTop: 16,
+                }}>
                 <Text variant="titleSmall">
                   {currentActScenes[selectedScene].subtitle}
                 </Text>
