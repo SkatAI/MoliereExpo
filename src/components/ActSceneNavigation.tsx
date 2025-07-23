@@ -189,7 +189,6 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        {/* Acts Section - 30% of screen width */}
         <View style={{ width: screenWidth * 0.35, paddingRight: 8 }}>
           <NavScroll
             title="acte"
@@ -199,8 +198,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           />
         </View>
 
-        {/* Spacer */}
-        <View style={{ width: 16 }} />
+        {/* <View style={{ width: 16 }} /> */}
 
         {/* Scenes Section - Rest of the width */}
         {selectedAct && currentActScenes.length > 0 && (

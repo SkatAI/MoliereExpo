@@ -141,16 +141,6 @@ After finishing your tasks, always run prettier to format the code.
 npx prettier . --write
 ```
 
-## linting
-
-After finishing your tasks, always run linting to check for any potential issues.
-
-```
-npx expo lint
-```
-
-Fix the errors
-
 ## git
 
 - short commit messages
