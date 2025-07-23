@@ -46,13 +46,31 @@ const NavScroll: React.FC<NavScrollProps> = ({
   const isLeftDisabled = currentIndex <= 0;
   const isRightDisabled = currentIndex >= numbers.length - 1;
 
+  const getScrollPositionForIndex = (index: number) => {
+    if (containerWidth === 0 || contentWidth === 0) return 0;
+
+    // Estimate item width (each number + margins)
+    const estimatedItemWidth = contentWidth / numbers.length;
+
+    // Calculate position to center the item
+    const itemCenterX = index * estimatedItemWidth + estimatedItemWidth / 2;
+    const desiredScrollX = itemCenterX - containerWidth / 2;
+
+    // Handle edge cases
+    const maxScrollX = Math.max(0, contentWidth - containerWidth);
+
+    // Clamp scroll position to valid range
+    return Math.max(0, Math.min(desiredScrollX, maxScrollX));
+  };
+
   const handleLeftPress = () => {
     if (!isLeftDisabled && currentIndex > 0) {
       const prevValue = numbers[currentIndex - 1];
       onChange(prevValue);
-      // Auto-scroll to make the new selection visible
+
+      const scrollX = getScrollPositionForIndex(currentIndex - 1);
       scrollViewRef.current?.scrollTo({
-        x: (currentIndex - 1) * 60,
+        x: scrollX,
         animated: true,
       });
     }
@@ -62,9 +80,10 @@ const NavScroll: React.FC<NavScrollProps> = ({
     if (!isRightDisabled && currentIndex < numbers.length - 1) {
       const nextValue = numbers[currentIndex + 1];
       onChange(nextValue);
-      // Auto-scroll to make the new selection visible
+
+      const scrollX = getScrollPositionForIndex(currentIndex + 1);
       scrollViewRef.current?.scrollTo({
-        x: (currentIndex + 1) * 60,
+        x: scrollX,
         animated: true,
       });
     }
