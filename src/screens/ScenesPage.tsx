@@ -18,7 +18,6 @@ import CharacterCard from "../components/CharacterCard";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { useSceneData } from "../hooks/useSceneData";
 import { useHideableNavigationBar } from "../hooks/useHideableNavigationBar";
-import InfoCard from "../components/InfoCard";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList from "../components/VerseList";
@@ -117,7 +116,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const {
     appBarHeight,
     translateY,
-    contentPadding,
     handleScroll,
     onAppBarLayout,
     onNavLayout,

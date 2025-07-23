@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { ScrollView, View, TouchableOpacity, Dimensions } from "react-native";
 import { Text, useTheme } from "react-native-paper";
 import { Scene } from "../types";
@@ -40,22 +40,25 @@ const NavScroll: React.FC<NavScrollProps> = ({
   const isLeftDisabled = currentIndex <= 0;
   const isRightDisabled = currentIndex >= numbers.length - 1;
 
-  const getScrollPositionForIndex = (index: number) => {
-    if (containerWidth === 0 || contentWidth === 0) return 0;
+  const getScrollPositionForIndex = useCallback(
+    (index: number) => {
+      if (containerWidth === 0 || contentWidth === 0) return 0;
 
-    // Estimate item width (each number + margins)
-    const estimatedItemWidth = contentWidth / numbers.length;
+      // Estimate item width (each number + margins)
+      const estimatedItemWidth = contentWidth / numbers.length;
 
-    // Calculate position to center the item
-    const itemCenterX = index * estimatedItemWidth + estimatedItemWidth / 2;
-    const desiredScrollX = itemCenterX - containerWidth / 2;
+      // Calculate position to center the item
+      const itemCenterX = index * estimatedItemWidth + estimatedItemWidth / 2;
+      const desiredScrollX = itemCenterX - containerWidth / 2;
 
-    // Handle edge cases
-    const maxScrollX = Math.max(0, contentWidth - containerWidth);
+      // Handle edge cases
+      const maxScrollX = Math.max(0, contentWidth - containerWidth);
 
-    // Clamp scroll position to valid range
-    return Math.max(0, Math.min(desiredScrollX, maxScrollX));
-  };
+      // Clamp scroll position to valid range
+      return Math.max(0, Math.min(desiredScrollX, maxScrollX));
+    },
+    [containerWidth, contentWidth, numbers.length],
+  );
 
   const handleLeftPress = () => {
     if (!isLeftDisabled && currentIndex > 0) {
@@ -158,7 +161,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
         });
       }
     }
-  }, [selectedValue, numbers, title]);
+  }, [selectedValue, numbers, title, getScrollPositionForIndex]);
 
   return (
     <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>

@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Image, TouchableOpacity } from "react-native";
-import { Surface, Text, useTheme } from "react-native-paper";
+import { Surface, Text } from "react-native-paper";
 import { Play } from "../types";
 import { getPlayImageSource } from "../assets/imageMap";
 
@@ -10,7 +10,6 @@ interface PlayListItemProps {
 }
 
 export default function PlayListItem({ play, onPress }: PlayListItemProps) {
-  const theme = useTheme();
   const imageSource = getPlayImageSource(play.play_key.toLowerCase());
 
   return (
