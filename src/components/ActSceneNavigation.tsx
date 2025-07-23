@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { ScrollView, View, TouchableOpacity, Dimensions } from "react-native";
-import { Text, useTheme, IconButton } from "react-native-paper";
+import { Text, useTheme } from "react-native-paper";
 import { Scene } from "../types";
 import { toRoman } from "../utils/romanNumerals";
 
@@ -92,28 +92,6 @@ const NavScroll: React.FC<NavScrollProps> = ({
         {title === "acte" ? "Acte" : "Scène"} :
       </Text>
 
-      {/* Left arrow - only show when overflowing */}
-      {isOverflowing && (
-        <IconButton
-          icon="chevron-left"
-          size={12}
-          iconColor={
-            isLeftDisabled
-              ? theme.colors.outline
-              : theme.colors.onSurfaceVariant
-          }
-          onPress={handleLeftPress}
-          disabled={isLeftDisabled}
-          style={{
-            margin: 0,
-            padding: 0,
-            marginRight: 0,
-            backgroundColor: "#F2F2F2",
-            opacity: isLeftDisabled ? 0.3 : 1,
-          }}
-        />
-      )}
-
       <ScrollView
         ref={scrollViewRef}
         horizontal
@@ -152,28 +130,6 @@ const NavScroll: React.FC<NavScrollProps> = ({
           ))}
         </View>
       </ScrollView>
-
-      {/* Right arrow - only show when overflowing */}
-      {isOverflowing && (
-        <IconButton
-          icon="chevron-right"
-          size={12}
-          iconColor={
-            isRightDisabled
-              ? theme.colors.outline
-              : theme.colors.onSurfaceVariant
-          }
-          onPress={handleRightPress}
-          disabled={isRightDisabled}
-          style={{
-            margin: 0,
-            padding: 0,
-            marginLeft: 0,
-            backgroundColor: "#F2F2F2",
-            opacity: isRightDisabled ? 0.3 : 1,
-          }}
-        />
-      )}
     </View>
   );
 };
