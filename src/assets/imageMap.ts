@@ -68,8 +68,17 @@ export const imageMap: Record<string, any> = {
   mml_char_sganarelle: require("../../assets/characters/MML/mml_char_sganarelle_small.webp"),
   mml_char_thibaut: require("../../assets/characters/MML/mml_char_thibaut_small.webp"),
   mml_char_valere: require("../../assets/characters/MML/mml_char_valere_small.webp"),
+  avr_play_large: require("../../assets/avr_play_large.webp"),
+  djp_play_large: require("../../assets/djp_play_large.webp"),
+  fsc_play_large: require("../../assets/fsc_play_large.webp"),
+  lmi_play_large: require("../../assets/lmi_play_large.webp"),
+  mml_play_large: require("../../assets/mml_play_large.webp"),
 };
 
 export function getCharacterImageSource(charSlug: string) {
   return imageMap[charSlug] || null;
+}
+
+export function getPlayImageSource(playKey: string) {
+  return imageMap[`${playKey}_play_large`] || null;
 }

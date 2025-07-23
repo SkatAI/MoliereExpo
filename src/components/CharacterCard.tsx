@@ -2,7 +2,7 @@ import React from "react";
 import { View, Image } from "react-native";
 import { Card, Text } from "react-native-paper";
 import { Character } from "../types";
-import { getCharacterImageSource } from "../assets/characterImageMap";
+import { getCharacterImageSource } from "../assets/imageMap";
 
 interface CharacterCardProps {
   character: Character;

@@ -13,7 +13,7 @@ import BottomBar from "../components/BottomBar";
 import CharacterCard from "../components/CharacterCard";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayCharacters } from "../services/playService";
-import { getCharacterImageSource } from "../assets/characterImageMap";
+import { getCharacterImageSource } from "../assets/imageMap";
 
 type RootStackParamList = {
   Home: undefined;
