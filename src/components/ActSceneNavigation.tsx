@@ -28,33 +28,40 @@ const NavScroll: React.FC<NavScrollProps> = ({
   };
 
   return (
-    <View style={{ flexDirection: "row", alignItems: "center" }}>
-      <Text variant="titleMedium" style={{ marginBottom: 4, marginTop: 8, marginRight: 8 }}>
+    <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
+      <Text
+        variant="titleMedium"
+        style={{ marginBottom: 4, marginTop: 8, marginRight: 8 }}
+      >
         {title === "acte" ? "Acte" : "Scène"}
       </Text>
-      {numbers.map((number) => (
-        <TouchableOpacity
-          key={number}
-          onPress={() => onChange(number)}
-          style={{ marginHorizontal: 4 }}
-        >
-          <Text
-            style={{
-              fontSize: 16,
-              fontWeight: selectedValue === number ? "bold" : "normal",
-              color:
-                selectedValue === number
-                  ? theme.colors.primary
-                  : theme.colors.onSurfaceVariant,
-              borderBottomWidth: selectedValue === number ? 2 : 0,
-              borderBottomColor: theme.colors.primary,
-              paddingBottom: 2,
-            }}
-          >
-            {formatNumber(number)}
-          </Text>
-        </TouchableOpacity>
-      ))}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          {numbers.map((number) => (
+            <TouchableOpacity
+              key={number}
+              onPress={() => onChange(number)}
+              style={{ marginHorizontal: 4 }}
+            >
+              <Text
+                style={{
+                  fontSize: 16,
+                  fontWeight: selectedValue === number ? "bold" : "normal",
+                  color:
+                    selectedValue === number
+                      ? theme.colors.primary
+                      : theme.colors.onSurfaceVariant,
+                  borderBottomWidth: selectedValue === number ? 2 : 0,
+                  borderBottomColor: theme.colors.primary,
+                  paddingBottom: 2,
+                }}
+              >
+                {formatNumber(number)}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </ScrollView>
     </View>
   );
 };
@@ -116,14 +123,12 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         {/* Acts Section - 30% of screen width */}
         <View style={{ width: screenWidth * 0.3, paddingRight: 8 }}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <NavScroll
-              title="acte"
-              numbers={getActNumbers()}
-              selectedValue={selectedAct}
-              onChange={onActChange}
-            />
-          </ScrollView>
+          <NavScroll
+            title="acte"
+            numbers={getActNumbers()}
+            selectedValue={selectedAct}
+            onChange={onActChange}
+          />
         </View>
 
         {/* Spacer */}
@@ -132,14 +137,12 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
         {/* Scenes Section - Rest of the width */}
         {selectedAct && currentActScenes.length > 0 && (
           <View style={{ flex: 1 }}>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              <NavScroll
-                title="scene"
-                numbers={getSceneNumbers()}
-                selectedValue={getSelectedSceneNumber()}
-                onChange={handleSceneChange}
-              />
-            </ScrollView>
+            <NavScroll
+              title="scene"
+              numbers={getSceneNumbers()}
+              selectedValue={getSelectedSceneNumber()}
+              onChange={handleSceneChange}
+            />
           </View>
         )}
       </View>
