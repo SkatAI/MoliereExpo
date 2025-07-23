@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { ScrollView } from "react-native";
-import { Surface, Text, Card, ActivityIndicator } from "react-native-paper";
+import { FlatList, View } from "react-native";
+import { Surface, Text, ActivityIndicator } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getAllPlays } from "../services/playService";
+import PlayListItem from "../components/PlayListItem";
 
 type RootStackParamList = {
   Home: undefined;
@@ -45,36 +46,37 @@ export default function HomePage({ navigation, route }: HomePageProps) {
     );
   }
 
+  const renderHeader = () => (
+    <View>
+      <Text
+        variant="headlineMedium"
+        style={{ marginHorizontal: 8, textAlign: "center" }}
+      >
+        ❤️❤️ Molière ❤️❤️
+      </Text>
+      <Text
+        variant="bodyMedium"
+        style={{ marginHorizontal: 8, marginBottom: 16, textAlign: "center" }}
+      >
+        Depuis 400 ans, la langue de Molière a bien évolué. Voici la version
+        moderne des pièces de Molière.
+      </Text>
+    </View>
+  );
+
+  const renderItem = ({ item }: { item: Play }) => (
+    <PlayListItem play={item} onPress={handlePlayPress} />
+  );
+
   return (
     <Surface style={{ flex: 1 }}>
-      <ScrollView contentInsetAdjustmentBehavior="automatic">
-        <Text
-          variant="headlineMedium"
-          style={{ marginHorizontal: 8, textAlign: "center" }}
-        >
-          ❤️❤️ Molière ❤️❤️
-        </Text>
-        <Text
-          variant="bodyMedium"
-          style={{ marginHorizontal: 8, marginBottom: 16, textAlign: "center" }}
-        >
-          Depuis 400 ans, la langue de Molière a bien évolué. Voici la version
-          moderne des pièces de Molière.
-        </Text>
-
-        {plays.map((play) => (
-          <Card
-            key={play.play_key}
-            onPress={() => handlePlayPress(play)}
-            style={{ marginBottom: 16, marginHorizontal: 8 }}
-          >
-            <Card.Content>
-              <Text variant="titleMedium">{play.title}</Text>
-              <Text variant="bodySmall">{play.subtitle}</Text>
-            </Card.Content>
-          </Card>
-        ))}
-      </ScrollView>
+      <FlatList
+        data={plays}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.play_key}
+        ListHeaderComponent={renderHeader}
+        contentInsetAdjustmentBehavior="automatic"
+      />
     </Surface>
   );
 }
