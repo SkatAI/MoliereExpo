@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { ScrollView, View, TouchableOpacity, Dimensions } from "react-native";
 import { Text, useTheme } from "react-native-paper";
 import { Scene } from "../types";
@@ -18,6 +18,9 @@ const NavScroll: React.FC<NavScrollProps> = ({
   onChange,
 }) => {
   const theme = useTheme();
+  const [isOverflowing, setIsOverflowing] = useState(false);
+  const [containerWidth, setContainerWidth] = useState(0);
+  const [contentWidth, setContentWidth] = useState(0);
 
   const formatNumber = (num: number) => {
     if (title === "acte") {
@@ -27,6 +30,17 @@ const NavScroll: React.FC<NavScrollProps> = ({
     }
   };
 
+  useEffect(() => {
+    const overflow = contentWidth > containerWidth;
+    setIsOverflowing(overflow);
+    console.log(`${title} overflow:`, {
+      isOverflowing: overflow,
+      contentWidth,
+      containerWidth,
+      numbers: numbers.length,
+    });
+  }, [contentWidth, containerWidth, title, numbers]);
+
   return (
     <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
       <Text
@@ -35,7 +49,16 @@ const NavScroll: React.FC<NavScrollProps> = ({
       >
         {title === "acte" ? "Acte" : "Scène"} :
       </Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        onLayout={(event) => {
+          setContainerWidth(event.nativeEvent.layout.width);
+        }}
+        onContentSizeChange={(contentWidth, contentHeight) => {
+          setContentWidth(contentWidth);
+        }}
+      >
         <View style={{ flexDirection: "row", alignItems: "center" }}>
           {numbers.map((number) => (
             <TouchableOpacity
