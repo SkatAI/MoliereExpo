@@ -49,7 +49,10 @@ export default function CharactersPage({
     loadCharacters();
   }, [loadCharacters]);
 
-  const featuredCharacters = characters.filter((char) => char.featured);
+  const principalCharacter = characters.find((char) => char.principal);
+  const featuredCharacters = characters.filter(
+    (char) => char.featured && !char.principal,
+  );
   const otherCharacters = characters.filter((char) => !char.featured);
 
   return (
@@ -68,10 +71,25 @@ export default function CharactersPage({
           <ActivityIndicator size="large" style={{ marginTop: 32 }} />
         ) : (
           <>
-            {featuredCharacters.length > 0 && (
+            {principalCharacter && (
               <>
                 <Text variant="headlineMedium" style={{ marginBottom: 12 }}>
-                  Personnages principaux
+                  Le personnage principal
+                </Text>
+                <CharacterCard character={principalCharacter} />
+              </>
+            )}
+
+            {featuredCharacters.length > 0 && (
+              <>
+                <Text
+                  variant="headlineSmall"
+                  style={{
+                    marginBottom: 12,
+                    marginTop: principalCharacter ? 16 : 0,
+                  }}
+                >
+                  Les principaux personnages
                 </Text>
                 {featuredCharacters.map((character) => (
                   <CharacterCard key={character.id} character={character} />
@@ -83,9 +101,15 @@ export default function CharactersPage({
               <>
                 <Text
                   variant="headlineSmall"
-                  style={{ marginBottom: 12, marginTop: 16 }}
+                  style={{
+                    marginBottom: 12,
+                    marginTop:
+                      principalCharacter || featuredCharacters.length > 0
+                        ? 16
+                        : 0,
+                  }}
                 >
-                  Autres personnages
+                  Les autres personnages
                 </Text>
                 {otherCharacters.map((character, index) => {
                   const imageSource = getCharacterImageSource(character.slug);
@@ -110,13 +134,13 @@ export default function CharactersPage({
                             variant="titleMedium"
                             style={{ marginBottom: 4 }}
                           >
-                            {character.name}
+                            {character.name || ""}
                           </Text>
                           <Text
                             variant="bodyMedium"
                             style={{ textAlign: "left" }}
                           >
-                            {character.long_bio}
+                            {character.long_bio || ""}
                           </Text>
                         </View>
                       </View>

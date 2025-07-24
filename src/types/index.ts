@@ -18,6 +18,7 @@ export interface Character {
   long_bio: string;
   featured: boolean;
   slug: string;
+  principal: boolean;
 }
 
 export interface Scene {
