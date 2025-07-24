@@ -20,19 +20,19 @@ export default function BottomBar({
   const buttons = [
     {
       value: "read",
-      label: "Le texte",
+      label: "Texte",
     },
     {
       value: "presentation",
-      label: "Les fiches",
+      label: "Fiches",
     },
     {
       value: "summary",
-      label: "Le résumé",
+      label: "Résumé",
     },
     {
       value: "characters",
-      label: "Les personnages",
+      label: "Personnages",
     },
   ];
 
