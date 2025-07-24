@@ -22,7 +22,6 @@ import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList from "../components/VerseList";
 import BottomSceneNavigation from "../components/BottomSceneNavigation";
-import { toRoman } from "../utils/romanNumerals";
 
 type RootStackParamList = {
   Home: undefined;
@@ -85,33 +84,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     handleActChange,
     handleSceneChange,
   } = useSceneData(play.play_key);
-
-  // Generate dynamic title with act and scene
-  const getTitle = useCallback(() => {
-    if (
-      selectedAct &&
-      currentActScenes.length > 0 &&
-      currentActScenes[selectedScene]
-    ) {
-      const actRoman = toRoman(selectedAct);
-      const sceneNumber = (selectedScene + 1).toString().padStart(2, "0"); // selectedScene is 0-indexed, pad with 0
-      return (
-        <Text style={{ fontSize: 16 }}>
-          {play.title},{" "}
-          <Text style={{ color: theme.colors.primary, fontWeight: "bold" }}>
-            {actRoman}.{sceneNumber}
-          </Text>
-        </Text>
-      );
-    }
-    return play.title;
-  }, [
-    play.title,
-    selectedAct,
-    selectedScene,
-    currentActScenes,
-    theme.colors.primary,
-  ]);
 
   const {
     appBarHeight,
@@ -200,7 +172,33 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           onLayout={onAppBarLayout}
           style={{ zIndex: 200, maxHeight: 48 }}
         >
-          <Appbar.Content title={getTitle()} />
+          <View style={{ flex: 1 }} />
+
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              flex: 2,
+            }}
+          >
+            <View style={{ paddingHorizontal: 8 }}>
+              <Text variant="titleLarge">{play.title}</Text>
+            </View>
+          </View>
+
+          <View style={{ flex: 1, alignItems: "flex-end" }}>
+            <Appbar.Action
+              icon="dots-vertical"
+              onPress={() => {}}
+              accessibilityLabel="Settings"
+              style={{
+                backgroundColor: theme.colors.surfaceVariant,
+                borderRadius: 20,
+                margin: 4,
+              }}
+            />
+          </View>
         </Appbar.Header>
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -222,21 +220,49 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         onLayout={onAppBarLayout}
         style={{ zIndex: 200, maxHeight: 48 }}
       >
-        <Appbar.Action
-          icon="chevron-left"
-          onPress={handlePrevious}
-          disabled={isFirstScene}
-          accessibilityLabel="Previous Scene"
-        />
+        <View style={{ flex: 1 }} />
 
-        <Appbar.Content title={getTitle()} />
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            flex: 2,
+          }}
+        >
+          <Appbar.Action
+            icon="chevron-left"
+            onPress={handlePrevious}
+            disabled={isFirstScene}
+            accessibilityLabel="Previous Scene"
+            style={{ marginRight: 8 }}
+          />
 
-        <Appbar.Action
-          icon="chevron-right"
-          onPress={handleNext}
-          disabled={isLastScene}
-          accessibilityLabel="Next Scene"
-        />
+          <View style={{ paddingHorizontal: 8 }}>
+            <Text variant="titleLarge">{play.title}</Text>
+          </View>
+
+          <Appbar.Action
+            icon="chevron-right"
+            onPress={handleNext}
+            disabled={isLastScene}
+            accessibilityLabel="Next Scene"
+            style={{ marginLeft: 8 }}
+          />
+        </View>
+
+        <View style={{ flex: 1, alignItems: "flex-end" }}>
+          <Appbar.Action
+            icon="dots-vertical"
+            onPress={() => {}}
+            accessibilityLabel="Settings"
+            style={{
+              backgroundColor: theme.colors.surfaceVariant,
+              borderRadius: 20,
+              margin: 4,
+            }}
+          />
+        </View>
       </Appbar.Header>
 
       {selectedAct && currentActScenes.length > 0 ? (
