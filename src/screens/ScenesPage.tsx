@@ -189,12 +189,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
           <View style={{ flex: 1, alignItems: "flex-end" }}>
             <Appbar.Action
-              icon="dots-vertical"
+              icon="dots-horizontal"
               onPress={() => {}}
               accessibilityLabel="Settings"
               style={{
-                backgroundColor: theme.colors.surfaceVariant,
-                borderRadius: 20,
+                // backgroundColor: theme.colors.surfaceVariant,
                 margin: 4,
               }}
             />
@@ -253,12 +252,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>
           <Appbar.Action
-            icon="dots-vertical"
+            icon="dots-horizontal"
             onPress={() => {}}
             accessibilityLabel="Settings"
             style={{
-              backgroundColor: theme.colors.surfaceVariant,
-              borderRadius: 20,
+              // backgroundColor: theme.colors.surfaceVariant,
               margin: 4,
             }}
           />
