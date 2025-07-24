@@ -72,8 +72,8 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
           </View>
         )}
         <View style={{ flex: 1 }}>
-          <Text variant="titleMedium">{item.name}</Text>
-          <Text variant="bodySmall">{item.bio}</Text>
+          <Text variant="titleMedium">{item.name || ""}</Text>
+          <Text variant="bodySmall">{item.bio || ""}</Text>
         </View>
       </Surface>
     );
