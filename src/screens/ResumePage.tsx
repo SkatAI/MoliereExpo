@@ -1,9 +1,10 @@
 import React from "react";
 import { ScrollView, Image, Dimensions } from "react-native";
-import { Surface, Text, Appbar } from "react-native-paper";
+import { Surface, Text } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import BottomBar from "../components/BottomBar";
+import PlayAppBar from "../components/PlayAppBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayImageSource } from "../assets/imageMap";
 
@@ -24,10 +25,12 @@ export default function ResumePage({ navigation, route }: ResumePageProps) {
 
   return (
     <Surface style={{ flex: 1 }}>
-      <Appbar.Header>
-        <Appbar.BackAction onPress={() => navigation.goBack()} />
-        <Appbar.Content title={`${play.title} - Résumé`} />
-      </Appbar.Header>
+      <PlayAppBar
+        title={`${play.title} - Résumé`}
+        variant="simple"
+        onBack={() => navigation.goBack()}
+        onSettings={() => {}}
+      />
 
       <ScrollView
         style={{ flex: 1 }}

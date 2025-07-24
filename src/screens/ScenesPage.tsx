@@ -3,7 +3,6 @@ import { View, Animated, TouchableOpacity } from "react-native";
 import {
   Surface,
   Text,
-  Appbar,
   ActivityIndicator,
   useTheme,
   Divider,
@@ -15,6 +14,7 @@ import { StackScreenProps } from "@react-navigation/stack";
 import { Play, Character } from "../types";
 import BottomBar from "../components/BottomBar";
 import CharacterCard from "../components/CharacterCard";
+import PlayAppBar from "../components/PlayAppBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { useSceneData } from "../hooks/useSceneData";
 import { useHideableNavigationBar } from "../hooks/useHideableNavigationBar";
@@ -168,37 +168,12 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   if (loading) {
     return (
       <Surface style={{ flex: 1 }}>
-        <Appbar.Header
+        <PlayAppBar
+          title={play.title}
+          variant="loading"
           onLayout={onAppBarLayout}
-          style={{ zIndex: 200, maxHeight: 48 }}
-        >
-          <View style={{ flex: 1 }} />
-
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              flex: 2,
-            }}
-          >
-            <View style={{ paddingHorizontal: 8 }}>
-              <Text variant="titleLarge">{play.title}</Text>
-            </View>
-          </View>
-
-          <View style={{ flex: 1, alignItems: "flex-end" }}>
-            <Appbar.Action
-              icon="dots-horizontal"
-              onPress={() => {}}
-              accessibilityLabel="Settings"
-              style={{
-                // backgroundColor: theme.colors.surfaceVariant,
-                margin: 4,
-              }}
-            />
-          </View>
-        </Appbar.Header>
+          onSettings={() => {}}
+        />
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
         >
@@ -215,53 +190,16 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
   return (
     <Surface style={{ flex: 1 }}>
-      <Appbar.Header
+      <PlayAppBar
+        title={play.title}
+        variant="navigation"
         onLayout={onAppBarLayout}
-        style={{ zIndex: 200, maxHeight: 48 }}
-      >
-        <View style={{ flex: 1 }} />
-
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            flex: 2,
-          }}
-        >
-          <Appbar.Action
-            icon="chevron-left"
-            onPress={handlePrevious}
-            disabled={isFirstScene}
-            accessibilityLabel="Previous Scene"
-            style={{ marginRight: 8 }}
-          />
-
-          <View style={{ paddingHorizontal: 8 }}>
-            <Text variant="titleLarge">{play.title}</Text>
-          </View>
-
-          <Appbar.Action
-            icon="chevron-right"
-            onPress={handleNext}
-            disabled={isLastScene}
-            accessibilityLabel="Next Scene"
-            style={{ marginLeft: 8 }}
-          />
-        </View>
-
-        <View style={{ flex: 1, alignItems: "flex-end" }}>
-          <Appbar.Action
-            icon="dots-horizontal"
-            onPress={() => {}}
-            accessibilityLabel="Settings"
-            style={{
-              // backgroundColor: theme.colors.surfaceVariant,
-              margin: 4,
-            }}
-          />
-        </View>
-      </Appbar.Header>
+        onPrevious={handlePrevious}
+        onNext={handleNext}
+        onSettings={() => {}}
+        isPreviousDisabled={isFirstScene}
+        isNextDisabled={isLastScene}
+      />
 
       {selectedAct && currentActScenes.length > 0 ? (
         <Animated.ScrollView
