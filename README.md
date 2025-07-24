@@ -36,3 +36,11 @@ The app reads directly from a local SQLite database (`moliere.db`) containing:
 - **Frontend**: React Native with Expo
 - **Database**: SQLite with expo-sqlite
 - **Styling**: React Native Paper
+
+## devices
+
+```bash
+xcrun simctl list devices
+xcrun simctl create "iPhone 16 Pro Max" "com.apple.CoreSimulator.SimDeviceType.iPhone-16-Pro-Max"
+npx expo run:ios --device 3AB7474C-30AA-44F0-AB57-C9525D655CE5
+```

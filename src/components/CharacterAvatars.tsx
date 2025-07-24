@@ -48,19 +48,14 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
 
   const renderItem = ({ item }: { item: Character }) => {
     const imageSource = getCharacterImageSource(item.slug);
-    return (
-      <TouchableOpacity
-        onPress={() => onCharacterPress?.(item)}
-        activeOpacity={0.7}
-        style={styles.touchable}
-        accessibilityRole="button"
-        accessibilityLabel={`Voir la fiche de ${item.name}`}
-        accessibilityHint="Appuyer pour voir plus d'informations sur ce personnage"
-      >
-        <Surface style={styles.surface} elevation={0}>
-          {imageSource && (
-            <View style={styles.avatarContainer}>
-              <Image source={imageSource} style={styles.avatar} />
+    const isFeatured = item.featured;
+
+    const content = (
+      <Surface style={styles.surface} elevation={0}>
+        {imageSource && (
+          <View style={styles.avatarContainer}>
+            <Image source={imageSource} style={styles.avatar} />
+            {isFeatured && (
               <View
                 style={[
                   styles.infoIconContainer,
@@ -73,15 +68,32 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
                   color={theme.colors.onPrimary}
                 />
               </View>
-            </View>
-          )}
-          <View style={{ flex: 1 }}>
-            <Text variant="titleMedium">{item.name}</Text>
-            <Text variant="bodySmall">{item.bio}</Text>
+            )}
           </View>
-        </Surface>
-      </TouchableOpacity>
+        )}
+        <View style={{ flex: 1 }}>
+          <Text variant="titleMedium">{item.name}</Text>
+          <Text variant="bodySmall">{item.bio}</Text>
+        </View>
+      </Surface>
     );
+
+    if (isFeatured) {
+      return (
+        <TouchableOpacity
+          onPress={() => onCharacterPress?.(item)}
+          activeOpacity={0.7}
+          style={styles.touchable}
+          accessibilityRole="button"
+          accessibilityLabel={`Voir la fiche de ${item.name}`}
+          accessibilityHint="Appuyer pour voir plus d'informations sur ce personnage"
+        >
+          {content}
+        </TouchableOpacity>
+      );
+    }
+
+    return <View style={styles.touchable}>{content}</View>;
   };
 
   return (
