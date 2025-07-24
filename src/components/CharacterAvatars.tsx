@@ -110,14 +110,14 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
       renderItem={renderItem}
       keyExtractor={(item) => item.id?.toString() || item.slug}
       scrollEnabled={false}
-      contentContainerStyle={{ paddingVertical: 8 }}
+      contentContainerStyle={{ paddingTop: 0, paddingBottom: 8 }}
     />
   );
 };
 
 const styles = StyleSheet.create({
   touchable: {
-    marginBottom: 12,
+    marginBottom: 0,
   },
   surface: {
     flexDirection: "row",
