@@ -89,68 +89,119 @@ const NavScroll: React.FC<NavScrollProps> = ({
   // Show all numbers in ScrollView to enable scrolling
   const displayNumbers = numbers;
 
-  // Get opacity for each number based on 5-number visual window
+  // Get opacity for each number based on visual window (5 for scenes, 3 for acts)
   const getNumberOpacity = (number: number) => {
-    if (title !== "scene" || numbers.length <= 5) {
+    // For acts, apply fading when overflowing and more than 3 items
+    if (title === "acte" && isOverflowing && numbers.length > 3) {
+      const selectedIndex = selectedValue ? numbers.indexOf(selectedValue) : 0;
+      const numberIndex = numbers.indexOf(number);
+      const stronglyFaded = 0.5;
+      const lightlyFaded = 0.8;
+
+      // Calculate the 3-number window around the selected act
+      let windowStart, windowEnd;
+
+      // Edge case: selected is first (window shows first 3)
+      if (selectedIndex <= 0) {
+        windowStart = 0;
+        windowEnd = 2;
+      }
+      // Edge case: selected is last (window shows last 3)
+      else if (selectedIndex >= numbers.length - 1) {
+        windowStart = numbers.length - 3;
+        windowEnd = numbers.length - 1;
+      }
+      // Normal case: center the selected act (1 before, selected, 1 after)
+      else {
+        windowStart = selectedIndex - 1;
+        windowEnd = selectedIndex + 1;
+      }
+
+      // Numbers outside the 3-number window are strongly faded
+      if (numberIndex < windowStart || numberIndex > windowEnd) {
+        return stronglyFaded;
+      }
+
+      // Within the window, apply edge fading
+      const windowPosition = numberIndex - windowStart;
+
+      // Edge case fading within the 3-number window
+      if (selectedIndex <= 0) {
+        // Fade rightmost position
+        if (windowPosition === 2) return lightlyFaded;
+      } else if (selectedIndex >= numbers.length - 1) {
+        // Fade leftmost position
+        if (windowPosition === 0) return lightlyFaded;
+      } else {
+        // Normal centered case - fade outer positions
+        if (windowPosition === 0 || windowPosition === 2) return lightlyFaded;
+      }
+
       return 1;
     }
 
-    const selectedIndex = selectedValue ? numbers.indexOf(selectedValue) : 0;
-    const numberIndex = numbers.indexOf(number);
-    const stronglyFaded = 0.5;
-    const lightlyFaded = 0.8;
+    // For scenes, apply fading when more than 5 items
+    if (title === "scene" && numbers.length > 5) {
+      const selectedIndex = selectedValue ? numbers.indexOf(selectedValue) : 0;
+      const numberIndex = numbers.indexOf(number);
+      const stronglyFaded = 0.5;
+      const lightlyFaded = 0.8;
 
-    // Calculate the 5-number window around the selected scene
-    let windowStart, windowEnd;
+      // Calculate the 5-number window around the selected scene
+      let windowStart, windowEnd;
 
-    // Edge case: selected is 1 or 2 (window shows first 5)
-    if (selectedIndex <= 1) {
-      windowStart = 0;
-      windowEnd = 4;
+      // Edge case: selected is 1 or 2 (window shows first 5)
+      if (selectedIndex <= 1) {
+        windowStart = 0;
+        windowEnd = 4;
+      }
+      // Edge case: selected is N or N-1 (window shows last 5)
+      else if (selectedIndex >= numbers.length - 2) {
+        windowStart = numbers.length - 5;
+        windowEnd = numbers.length - 1;
+      }
+      // Normal case: center the selected scene (2 before, selected, 2 after)
+      else {
+        windowStart = selectedIndex - 2;
+        windowEnd = selectedIndex + 2;
+      }
+
+      // Numbers outside the 5-number window are hidden/very faded
+      if (numberIndex < windowStart || numberIndex > windowEnd) {
+        return stronglyFaded;
+      }
+
+      // Within the window, apply edge fading
+      const windowPosition = numberIndex - windowStart;
+
+      // Edge case fading within the 5-number window
+      if (selectedIndex <= 1) {
+        // Fade rightmost positions
+        if (windowPosition === 4) return lightlyFaded;
+        if (windowPosition === 3 && numbers.length > 6) return lightlyFaded;
+      } else if (selectedIndex >= numbers.length - 2) {
+        // Fade leftmost positions
+        if (windowPosition === 0) return lightlyFaded;
+        if (windowPosition === 1 && numbers.length > 6) return lightlyFaded;
+      } else {
+        // Normal centered case - fade outer positions
+        if (windowPosition === 0 || windowPosition === 4) return lightlyFaded;
+      }
+
+      return 1;
     }
-    // Edge case: selected is N or N-1 (window shows last 5)
-    else if (selectedIndex >= numbers.length - 2) {
-      windowStart = numbers.length - 5;
-      windowEnd = numbers.length - 1;
-    }
-    // Normal case: center the selected scene (2 before, selected, 2 after)
-    else {
-      windowStart = selectedIndex - 2;
-      windowEnd = selectedIndex + 2;
-    }
 
-    // Numbers outside the 5-number window are hidden/very faded
-    if (numberIndex < windowStart || numberIndex > windowEnd) {
-      return stronglyFaded;
-    }
-
-    // Within the window, apply edge fading
-    const windowPosition = numberIndex - windowStart;
-
-    // Edge case fading within the 5-number window
-    if (selectedIndex <= 1) {
-      // Fade rightmost positions
-      if (windowPosition === 4) return lightlyFaded;
-      if (windowPosition === 3 && numbers.length > 6) return lightlyFaded;
-    } else if (selectedIndex >= numbers.length - 2) {
-      // Fade leftmost positions
-      if (windowPosition === 0) return lightlyFaded;
-      if (windowPosition === 1 && numbers.length > 6) return lightlyFaded;
-    } else {
-      // Normal centered case - fade outer positions
-      if (windowPosition === 0 || windowPosition === 4) return lightlyFaded;
-    }
-
+    // Default: no fading
     return 1;
   };
 
-  // Auto-scroll to center the selected scene
+  // Auto-scroll to center the selected item
   useEffect(() => {
     if (
-      title === "scene" &&
       selectedValue &&
       scrollViewRef.current &&
-      numbers.length > 5
+      ((title === "scene" && numbers.length > 5) ||
+        (title === "acte" && isOverflowing && numbers.length > 3))
     ) {
       const selectedIndex = numbers.indexOf(selectedValue);
       if (selectedIndex !== -1) {
@@ -161,7 +212,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
         });
       }
     }
-  }, [selectedValue, numbers, title, getScrollPositionForIndex]);
+  }, [selectedValue, numbers, title, isOverflowing, getScrollPositionForIndex]);
 
   return (
     <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
