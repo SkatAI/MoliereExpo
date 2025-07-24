@@ -36,7 +36,15 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
   useEffect(() => {
     const fetchCharacters = async () => {
       const result = await getCharactersBySlugs(uniqueCharacterSlugs);
-      setCharacters(result);
+      // Sort characters: principal first, then featured, then non-featured
+      const sortedCharacters = result.sort((a, b) => {
+        if (a.principal && !b.principal) return -1;
+        if (!a.principal && b.principal) return 1;
+        if (a.featured && !b.featured) return -1;
+        if (!a.featured && b.featured) return 1;
+        return 0;
+      });
+      setCharacters(sortedCharacters);
     };
 
     fetchCharacters();
@@ -72,7 +80,7 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
           </View>
         )}
         <View style={{ flex: 1 }}>
-          <Text variant="titleMedium">{item.name || ""}</Text>
+          <Text variant="titleSmall">{item.name || ""}</Text>
           <Text variant="bodySmall">{item.bio || ""}</Text>
         </View>
       </Surface>
@@ -101,20 +109,14 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
       data={characters}
       renderItem={renderItem}
       keyExtractor={(item) => item.id?.toString() || item.slug}
-      numColumns={2}
       scrollEnabled={false}
-      columnWrapperStyle={styles.row}
       contentContainerStyle={{ paddingVertical: 8 }}
     />
   );
 };
 
 const styles = StyleSheet.create({
-  row: {
-    justifyContent: "space-between",
-  },
   touchable: {
-    width: "48%",
     marginBottom: 12,
   },
   surface: {
@@ -128,17 +130,17 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   avatar: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
   },
   infoIconContainer: {
     position: "absolute",
     bottom: -2,
     right: -2,
-    width: 18,
-    height: 18,
-    borderRadius: 9,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
     justifyContent: "center",
     alignItems: "center",
     elevation: 2,

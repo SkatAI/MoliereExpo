@@ -267,7 +267,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         <Animated.ScrollView
           style={{
             flex: 1,
-            // marginTop: contentPadding,
             marginTop: 48,
           }}
           contentContainerStyle={{
