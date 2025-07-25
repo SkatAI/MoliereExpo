@@ -14,7 +14,10 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.moliere-love"
+      "bundleIdentifier": "com.anonymous.moliere-love",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -26,7 +29,17 @@
     "web": {
       "favicon": "./assets/images/favicon.png"
     },
-    "plugins": ["expo-sqlite", "expo-font"],
-    "assetBundlePatterns": ["moliere.db"]
+    "plugins": [
+      "expo-sqlite",
+      "expo-font"
+    ],
+    "assetBundlePatterns": [
+      "moliere.db"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "da6aebd2-7a8f-4d09-a1d1-7928e0635e47"
+      }
+    }
   }
 }
