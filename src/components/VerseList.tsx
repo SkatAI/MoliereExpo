@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { View, TouchableOpacity } from "react-native";
 import { ActivityIndicator, Text, useTheme } from "react-native-paper";
 import { Verse } from "../types";
-import { useFonts } from "expo-font";
 interface VerseListProps {
   verses: Verse[];
   loading: boolean;
@@ -14,10 +13,6 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
   const [multiLineVerses, setMultiLineVerses] = useState<Set<string>>(
     new Set(),
   );
-  useFonts({
-    Merriweather: require("../../assets/fonts/Merriweather-VariableFont_opsz.ttf"),
-    Inter: require("../../assets/fonts/Inter-VariableFont_opsz.ttf"),
-  });
 
   const toggleExpanded = (verseId: string | number) => {
     const id = verseId.toString();

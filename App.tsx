@@ -1,6 +1,7 @@
 import "react-native-gesture-handler";
 import React, { useEffect, useState } from "react";
 import { StatusBar } from "expo-status-bar";
+import { useFonts } from "expo-font";
 import {
   PaperProvider,
   Surface,
@@ -54,6 +55,12 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Load fonts globally
+  const [fontsLoaded] = useFonts({
+    Merriweather: require("./assets/fonts/Merriweather-VariableFont_opsz.ttf"),
+    Inter: require("./assets/fonts/Inter-VariableFont_opsz.ttf"),
+  });
+
   useEffect(() => {
     initializeApp();
   }, []);
@@ -88,7 +95,7 @@ export default function App() {
     );
   }
 
-  if (isLoading) {
+  if (isLoading || !fontsLoaded) {
     return (
       <PaperProvider>
         <LoadingScreen />
