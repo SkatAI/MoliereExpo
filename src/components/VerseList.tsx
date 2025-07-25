@@ -41,6 +41,107 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
     }
   };
 
+  const renderVerseItem = ({
+    item: verse,
+    index,
+  }: {
+    item: Verse;
+    index: number;
+  }) => (
+    <View key={verse.id || index} style={{ marginBottom: 16 }}>
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "baseline",
+          marginBottom: 4,
+        }}
+      >
+        <Text
+          variant="bodySmall"
+          style={{
+            opacity: 0.4,
+            marginRight: 8,
+            minWidth: 24,
+          }}
+        >
+          {verse.verse_id}
+        </Text>
+        <Text
+          variant="titleSmall"
+          style={{
+            color: theme.colors.primary,
+            fontWeight: "600",
+          }}
+        >
+          {verse.char}
+        </Text>
+      </View>
+
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "baseline",
+          marginBottom: 8,
+          marginLeft: 32,
+        }}
+      >
+        <Text
+          variant="bodyMedium"
+          style={{
+            fontFamily: "Inter",
+            textAlign: "left",
+            lineHeight: 20,
+          }}
+        >
+          {verse.modern}
+        </Text>
+      </View>
+
+      <View style={{ marginLeft: 64 }}>
+        {/* Hidden text to measure full length */}
+        <Text
+          variant="bodySmall"
+          onTextLayout={(event) => handleTextLayout(verse.id || index, event)}
+          style={{
+            fontFamily: "Merriweather",
+            textAlign: "left",
+            opacity: 0,
+            lineHeight: 20,
+            position: "absolute",
+            left: 0,
+            right: 0,
+            zIndex: -1,
+          }}
+        >
+          {verse.original}
+        </Text>
+
+        <TouchableOpacity
+          onPress={() =>
+            multiLineVerses.has((verse.id || index).toString()) &&
+            toggleExpanded(verse.id || index)
+          }
+          disabled={!multiLineVerses.has((verse.id || index).toString())}
+        >
+          <Text
+            variant="bodySmall"
+            numberOfLines={
+              expandedVerses.has((verse.id || index).toString()) ? undefined : 2
+            }
+            style={{
+              fontFamily: "Merriweather",
+              textAlign: "left",
+              opacity: 0.7,
+              lineHeight: 20,
+            }}
+          >
+            {verse.original}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+
   if (loading) {
     return (
       <View
@@ -57,106 +158,7 @@ const VerseList: React.FC<VerseListProps> = ({ verses, loading }) => {
   }
 
   return (
-    <>
-      {verses.map((verse, index) => (
-        <View key={verse.id || index} style={{ marginBottom: 16 }}>
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "baseline",
-              marginBottom: 4,
-            }}
-          >
-            <Text
-              variant="bodySmall"
-              style={{
-                opacity: 0.4,
-                marginRight: 8,
-                minWidth: 24,
-              }}
-            >
-              {verse.verse_id}
-            </Text>
-            <Text
-              variant="titleSmall"
-              style={{
-                color: theme.colors.primary,
-                fontWeight: "600",
-              }}
-            >
-              {verse.char}
-            </Text>
-          </View>
-
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "baseline",
-              marginBottom: 8,
-              marginLeft: 32,
-            }}
-          >
-            <Text
-              variant="bodyMedium"
-              style={{
-                fontFamily: "Inter",
-                textAlign: "left",
-                lineHeight: 20,
-              }}
-            >
-              {verse.modern}
-            </Text>
-          </View>
-
-          <View style={{ marginLeft: 64 }}>
-            {/* Hidden text to measure full length */}
-            <Text
-              variant="bodySmall"
-              onTextLayout={(event) =>
-                handleTextLayout(verse.id || index, event)
-              }
-              style={{
-                fontFamily: "Merriweather",
-                textAlign: "left",
-                opacity: 0,
-                lineHeight: 20,
-                position: "absolute",
-                left: 0,
-                right: 0,
-                zIndex: -1,
-              }}
-            >
-              {verse.original}
-            </Text>
-
-            <TouchableOpacity
-              onPress={() =>
-                multiLineVerses.has((verse.id || index).toString()) &&
-                toggleExpanded(verse.id || index)
-              }
-              disabled={!multiLineVerses.has((verse.id || index).toString())}
-            >
-              <Text
-                variant="bodySmall"
-                numberOfLines={
-                  expandedVerses.has((verse.id || index).toString())
-                    ? undefined
-                    : 2
-                }
-                style={{
-                  fontFamily: "Merriweather",
-                  textAlign: "left",
-                  opacity: 0.7,
-                  lineHeight: 20,
-                }}
-              >
-                {verse.original}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      ))}
-    </>
+    <>{verses.map((verse, index) => renderVerseItem({ item: verse, index }))}</>
   );
 };
 
