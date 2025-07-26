@@ -5,7 +5,7 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { View, Animated, TouchableOpacity } from "react-native";
+import { View, Animated, ScrollView } from "react-native";
 import {
   Surface,
   Text,
@@ -14,12 +14,12 @@ import {
   Divider,
   ProgressBar,
 } from "react-native-paper";
-import BottomSheet, { BottomSheetView } from "@gorhom/bottom-sheet";
+import BottomSheet from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play, Character } from "../types";
 import BottomBar from "../components/BottomBar";
-import CharacterCard from "../components/CharacterCard";
+import CharacterBottomSheet from "../components/CharacterBottomSheet";
 import PlayAppBar from "../components/PlayAppBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { useSceneData } from "../hooks/useSceneData";
@@ -51,7 +51,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     null,
   );
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
-  const snapPoints = useMemo(() => ["25%"], []);
+  const snapPoints = useMemo(() => ["50%"], []);
 
   // Handle character press
   const handleCharacterPress = useCallback(
@@ -62,7 +62,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       } else {
         // Different character or sheet is closed - open with new character
         setSelectedCharacter(character);
-        bottomSheetRef.current?.expand();
+        bottomSheetRef.current?.snapToIndex(0); // Open to first snap point (s50%)
       }
     },
     [selectedCharacter, isBottomSheetOpen],
@@ -328,35 +328,13 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       />
 
       {/* Character Bottom Sheet */}
-      <BottomSheet
+      <CharacterBottomSheet
         ref={bottomSheetRef}
-        index={-1}
         snapPoints={snapPoints}
-        enablePanDownToClose={true}
-        backgroundStyle={{ backgroundColor: "#F2F2F2" }}
+        selectedCharacter={selectedCharacter}
+        onClose={handleCloseBottomSheet}
         onChange={handleBottomSheetChange}
-      >
-        <TouchableOpacity
-          onPress={handleCloseBottomSheet}
-          activeOpacity={1}
-          style={{ flex: 1 }}
-        >
-          <BottomSheetView
-            style={{
-              flex: 1,
-              paddingHorizontal: 16,
-              paddingTop: -8,
-            }}
-          >
-            {selectedCharacter && (
-              <CharacterCard
-                character={selectedCharacter}
-                onClose={handleCloseBottomSheet}
-              />
-            )}
-          </BottomSheetView>
-        </TouchableOpacity>
-      </BottomSheet>
+      />
     </Surface>
   );
 }
