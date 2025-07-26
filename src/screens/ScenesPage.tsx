@@ -1,4 +1,10 @@
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+  useEffect,
+} from "react";
 import { View, Animated, TouchableOpacity } from "react-native";
 import {
   Surface,
@@ -93,8 +99,16 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     onNavLayout,
   } = useHideableNavigationBar();
 
-  // Get current scene in the context of all scenes in the play
-  const getCurrentGlobalSceneIndex = useCallback(() => {
+  // Cleanup for BottomSheet ref and async operations
+  useEffect(() => {
+    return () => {
+      // Close bottom sheet on unmount
+      bottomSheetRef.current?.close();
+    };
+  }, []);
+
+  // Get current scene in the context of all scenes in the play (memoized)
+  const getCurrentGlobalSceneIndex = useMemo(() => {
     if (!selectedAct) return -1;
 
     let globalIndex = 0;
@@ -107,13 +121,25 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     return -1;
   }, [scenes, selectedAct, selectedScene]);
 
-  const currentGlobalIndex = getCurrentGlobalSceneIndex();
+  const currentGlobalIndex = getCurrentGlobalSceneIndex;
   const isFirstScene = currentGlobalIndex <= 0;
   const isLastScene = currentGlobalIndex >= scenes.length - 1;
 
   // Calculate progress for scene-by-scene reading
   const progress =
     scenes.length > 0 ? (currentGlobalIndex + 1) / scenes.length : 0;
+
+  // Memoize filtered scenes to avoid repeated computation
+  const scenesByAct = useMemo(() => {
+    const grouped = new Map();
+    scenes.forEach((scene) => {
+      if (!grouped.has(scene.act)) {
+        grouped.set(scene.act, []);
+      }
+      grouped.get(scene.act).push(scene);
+    });
+    return grouped;
+  }, [scenes]);
 
   const handlePrevious = useCallback(() => {
     if (isFirstScene) return;
@@ -124,8 +150,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       if (prevScene.act !== selectedAct) {
         handleActChange(prevScene.act);
       }
-      // Find the scene index within that act
-      const actScenes = scenes.filter((s) => s.act === prevScene.act);
+      // Find the scene index within that act using memoized scenes
+      const actScenes = scenesByAct.get(prevScene.act) || [];
       const sceneIndex = actScenes.findIndex(
         (s) => s.scene === prevScene.scene,
       );
@@ -138,6 +164,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     selectedAct,
     handleActChange,
     handleSceneChange,
+    scenesByAct,
   ]);
 
   const handleNext = useCallback(() => {
@@ -149,8 +176,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       if (nextScene.act !== selectedAct) {
         handleActChange(nextScene.act);
       }
-      // Find the scene index within that act
-      const actScenes = scenes.filter((s) => s.act === nextScene.act);
+      // Find the scene index within that act using memoized scenes
+      const actScenes = scenesByAct.get(nextScene.act) || [];
       const sceneIndex = actScenes.findIndex(
         (s) => s.scene === nextScene.scene,
       );
@@ -163,6 +190,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     selectedAct,
     handleActChange,
     handleSceneChange,
+    scenesByAct,
   ]);
 
   if (loading) {

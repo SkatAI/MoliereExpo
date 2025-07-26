@@ -145,3 +145,73 @@ npx prettier . --write
 
 - short commit messages
 - no need to specify Generated with Claude or co-authored by Claude. You are the only developper here.
+
+## memory leaks
+
+In order to avoid memory leaks follow these rules
+
+# Memory Leak Prevention Rules
+
+**Always cleanup in useEffect:**
+
+- Return cleanup function for timers, listeners, fetch, events
+- Cancel async operations with AbortController on unmount
+- Clear setTimeout, setInterval, animation frames on unmount
+- Remove all event listeners on unmount
+
+**State & Navigation:**
+
+- Don't hold refs, state, or navigation params after unmount
+- Clean up navigation listeners in custom hooks
+- Limit array/object growth in state - set max sizes
+
+**Performance:**
+
+- Never nest FlatList/SectionList in same-orientation ScrollView
+- Use useCallback for event handlers passed to children
+- Use useMemo for expensive calculations
+- Load fonts/images once at app start, not in components
+
+**Database (SQLite):**
+
+- Always close database connections in cleanup
+- Clean up prepared statements after use
+
+## Custom Memory Leak Prevention Hooks
+
+**useAbortController** - For async operations:
+```tsx
+import { useAbortController } from '../hooks/useAbortController';
+
+// Use for database calls, API requests, timers
+const { signal, abort, getAbortController } = useAbortController();
+
+useEffect(() => {
+  const controller = getAbortController();
+  fetchData(controller.signal);
+  // Automatic cleanup on unmount
+}, []);
+```
+
+**useLimitedSet/useLimitedMap** - For bounded state:
+```tsx
+import { useLimitedSet } from '../hooks/useLimitedState';
+
+// Replaces useState<Set> with automatic size limits
+const expandedItems = useLimitedSet<string>(50); // max 50 items
+expandedItems.add(id);
+expandedItems.toggle(id);
+expandedItems.has(id);
+```
+
+**When to use:**
+- `useAbortController`: All async operations (database, fetch, timers)
+- `useLimitedSet`: User interaction state (expanded items, selections)
+- `useLimitedMap`: Caching, lookups, computed values
+
+## Red Flags
+
+- No cleanup function in useEffect
+- Growing arrays/objects with no size limit
+- Lists getting slower over time
+- RAM usage increasing during navigation

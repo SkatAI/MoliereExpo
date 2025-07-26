@@ -50,7 +50,13 @@ export default function BottomBar({
           borderRadius: 0,
         }}
       >
-        <View style={{ flexDirection: "row", alignItems: "center", paddingRight: 16 }}>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            paddingRight: 16,
+          }}
+        >
           {/* Home Icon Button */}
           {onHomePress && (
             <>

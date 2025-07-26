@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo, useCallback } from "react";
 import {
   View,
   Image,
@@ -18,102 +18,137 @@ interface CharacterAvatarsProps {
   onCharacterPress?: (character: Character) => void;
 }
 
-const CharacterAvatars: React.FC<CharacterAvatarsProps> = ({
-  playKey,
-  verses,
-  onCharacterPress,
-}) => {
-  const theme = useTheme();
-  const getUniqueCharacterSlugs = () => {
-    return Array.from(
-      new Set(verses.map((verse) => verse.char_slug).filter(Boolean)),
-    );
-  };
+const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
+  ({ playKey, verses, onCharacterPress }) => {
+    const theme = useTheme();
 
-  const [characters, setCharacters] = useState<Character[]>([]);
-  const uniqueCharacterSlugs = getUniqueCharacterSlugs();
+    // Memoize unique character slugs to prevent recalculation on every render
+    const uniqueCharacterSlugs = useMemo(() => {
+      return Array.from(
+        new Set(verses.map((verse) => verse.char_slug).filter(Boolean)),
+      );
+    }, [verses]);
 
-  useEffect(() => {
-    const fetchCharacters = async () => {
-      const result = await getCharactersBySlugs(uniqueCharacterSlugs);
-      // Sort characters: principal first, then featured, then non-featured
-      const sortedCharacters = result.sort((a, b) => {
-        if (a.principal && !b.principal) return -1;
-        if (!a.principal && b.principal) return 1;
-        if (a.featured && !b.featured) return -1;
-        if (!a.featured && b.featured) return 1;
-        return 0;
-      });
-      setCharacters(sortedCharacters);
-    };
+    const [characters, setCharacters] = useState<Character[]>([]);
 
-    fetchCharacters();
-  }, [uniqueCharacterSlugs]);
+    useEffect(() => {
+      // Create AbortController for cleanup
+      const abortController = new AbortController();
 
-  if (characters.length === 0) {
-    return null;
-  }
+      const fetchCharacters = async () => {
+        try {
+          const result = await getCharactersBySlugs(uniqueCharacterSlugs);
 
-  const renderItem = ({ item }: { item: Character }) => {
-    const imageSource = getCharacterImageSource(item.slug);
-    const isFeatured = item.featured;
+          // Check if component is still mounted
+          if (abortController.signal.aborted) {
+            return;
+          }
 
-    const content = (
-      <Surface style={styles.surface} elevation={0}>
-        {imageSource && (
-          <View style={styles.avatarContainer}>
-            <Image source={imageSource} style={styles.avatar} />
-            {isFeatured && (
-              <View
-                style={[
-                  styles.infoIconContainer,
-                  { backgroundColor: theme.colors.primary },
-                ]}
-              >
-                <MaterialCommunityIcons
-                  name="information"
-                  size={12}
-                  color={theme.colors.onPrimary}
-                />
+          // Sort characters: principal first, then featured, then non-featured
+          const sortedCharacters = result.sort((a, b) => {
+            if (a.principal && !b.principal) return -1;
+            if (!a.principal && b.principal) return 1;
+            if (a.featured && !b.featured) return -1;
+            if (!a.featured && b.featured) return 1;
+            return 0;
+          });
+          setCharacters(sortedCharacters);
+        } catch (error) {
+          if (!abortController.signal.aborted) {
+            console.error("Failed to fetch characters:", error);
+          }
+        }
+      };
+
+      if (uniqueCharacterSlugs.length > 0) {
+        fetchCharacters();
+      }
+
+      // Cleanup function
+      return () => {
+        abortController.abort();
+      };
+    }, [uniqueCharacterSlugs]);
+
+    const renderItem = useCallback(
+      ({ item }: { item: Character }) => {
+        const imageSource = getCharacterImageSource(item.slug);
+        const isFeatured = item.featured;
+
+        const content = (
+          <Surface style={styles.surface} elevation={0}>
+            {imageSource && (
+              <View style={styles.avatarContainer}>
+                <Image source={imageSource} style={styles.avatar} />
+                {isFeatured && (
+                  <View
+                    style={[
+                      styles.infoIconContainer,
+                      { backgroundColor: theme.colors.primary },
+                    ]}
+                  >
+                    <MaterialCommunityIcons
+                      name="information"
+                      size={12}
+                      color={theme.colors.onPrimary}
+                    />
+                  </View>
+                )}
               </View>
             )}
-          </View>
-        )}
-        <View style={{ flex: 1 }}>
-          <Text variant="titleSmall">{item.name || ""}</Text>
-          <Text variant="bodySmall">{item.bio || ""}</Text>
-        </View>
-      </Surface>
+            <View style={{ flex: 1 }}>
+              <Text variant="titleSmall">{item.name || ""}</Text>
+              <Text variant="bodySmall">{item.bio || ""}</Text>
+            </View>
+          </Surface>
+        );
+
+        if (isFeatured) {
+          return (
+            <TouchableOpacity
+              onPress={() => onCharacterPress?.(item)}
+              activeOpacity={0.7}
+              style={styles.touchable}
+              accessibilityRole="button"
+              accessibilityLabel={`Voir la fiche de ${item.name}`}
+              accessibilityHint="Appuyer pour voir plus d'informations sur ce personnage"
+            >
+              {content}
+            </TouchableOpacity>
+          );
+        }
+
+        return <View style={styles.touchable}>{content}</View>;
+      },
+      [theme.colors.primary, theme.colors.onPrimary, onCharacterPress],
     );
 
-    if (isFeatured) {
-      return (
-        <TouchableOpacity
-          onPress={() => onCharacterPress?.(item)}
-          activeOpacity={0.7}
-          style={styles.touchable}
-          accessibilityRole="button"
-          accessibilityLabel={`Voir la fiche de ${item.name}`}
-          accessibilityHint="Appuyer pour voir plus d'informations sur ce personnage"
-        >
-          {content}
-        </TouchableOpacity>
-      );
+    // Memoize key extractor to prevent re-renders
+    const keyExtractor = useCallback(
+      (item: Character) => item.id?.toString() || item.slug,
+      [],
+    );
+
+    if (characters.length === 0) {
+      return null;
     }
 
-    return <View style={styles.touchable}>{content}</View>;
-  };
-
-  return (
-    <FlatList
-      data={characters}
-      renderItem={renderItem}
-      keyExtractor={(item) => item.id?.toString() || item.slug}
-      scrollEnabled={false}
-      contentContainerStyle={{ paddingTop: 0, paddingBottom: 8 }}
-    />
-  );
-};
+    return (
+      <FlatList
+        data={characters}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        scrollEnabled={false}
+        contentContainerStyle={{ paddingTop: 0, paddingBottom: 8 }}
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={5}
+        updateCellsBatchingPeriod={100}
+        windowSize={5}
+        initialNumToRender={5}
+      />
+    );
+  },
+);
 
 const styles = StyleSheet.create({
   touchable: {
