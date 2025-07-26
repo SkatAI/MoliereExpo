@@ -154,7 +154,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       // Find the scene index within that act using memoized scenes
       const actScenes = scenesByAct.get(prevScene.act) || [];
       const sceneIndex = actScenes.findIndex(
-        (s) => s.scene === prevScene.scene,
+        (s: any) => s.scene === prevScene.scene,
       );
       handleSceneChange(sceneIndex);
     }
@@ -180,7 +180,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       // Find the scene index within that act using memoized scenes
       const actScenes = scenesByAct.get(nextScene.act) || [];
       const sceneIndex = actScenes.findIndex(
-        (s) => s.scene === nextScene.scene,
+        (s: any) => s.scene === nextScene.scene,
       );
       handleSceneChange(sceneIndex);
     }
