@@ -5,7 +5,7 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { View, Animated, ScrollView } from "react-native";
+import { View, Animated } from "react-native";
 import {
   Surface,
   Text,

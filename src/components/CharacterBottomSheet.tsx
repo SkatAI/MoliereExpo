@@ -1,5 +1,8 @@
 import React, { forwardRef, useCallback } from "react";
-import BottomSheet, { BottomSheetView, BottomSheetScrollView } from "@gorhom/bottom-sheet";
+import BottomSheet, {
+  BottomSheetView,
+  BottomSheetScrollView,
+} from "@gorhom/bottom-sheet";
 import { Character } from "../types";
 import CharacterCard from "./CharacterCard";
 
