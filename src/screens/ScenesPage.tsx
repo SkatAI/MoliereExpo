@@ -6,6 +6,7 @@ import React, {
   useEffect,
 } from "react";
 import { View, Animated } from "react-native";
+import { PanGestureHandler, State } from "react-native-gesture-handler";
 import {
   Surface,
   Text,
@@ -194,6 +195,34 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     scenesByAct,
   ]);
 
+  // Handle swipe gestures for scene navigation
+  const onSwipeHandlerStateChange = useCallback(
+    (event: any) => {
+      const { translationX, velocityX, state } = event.nativeEvent;
+
+      if (state === State.END) {
+        const swipeThreshold = 80;
+        const velocityThreshold = 300;
+
+        // Right swipe (previous scene)
+        if (
+          (translationX > swipeThreshold || velocityX > velocityThreshold) &&
+          !isFirstScene
+        ) {
+          handlePrevious();
+        }
+        // Left swipe (next scene)
+        else if (
+          (translationX < -swipeThreshold || velocityX < -velocityThreshold) &&
+          !isLastScene
+        ) {
+          handleNext();
+        }
+      }
+    },
+    [handlePrevious, handleNext, isFirstScene, isLastScene],
+  );
+
   if (loading) {
     return (
       <Surface style={{ flex: 1 }}>
@@ -231,57 +260,63 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       />
 
       {selectedAct && currentActScenes.length > 0 ? (
-        <Animated.ScrollView
-          style={{
-            flex: 1,
-            marginTop: 48,
-          }}
-          contentContainerStyle={{
-            padding: 16,
-            paddingBottom: 32,
-          }}
-          showsVerticalScrollIndicator={true}
-          onScroll={handleScroll}
-          scrollEventThrottle={16}
+        <PanGestureHandler
+          onHandlerStateChange={onSwipeHandlerStateChange}
+          activeOffsetX={[-10, 10]}
+          failOffsetY={[-50, 50]}
         >
-          {currentActScenes[selectedScene] && (
-            <>
-              {!versesLoading && verses.length > 0 && (
-                <View style={{ marginBottom: 0 }}>
-                  <CharacterAvatars
-                    playKey={play.play_key}
-                    verses={verses}
-                    onCharacterPress={handleCharacterPress}
-                  />
-                </View>
-              )}
-
-              <Divider />
-              <View style={{ marginBottom: 16, marginTop: 16 }}>
-                {currentActScenes[selectedScene].subtitle && (
-                  <Text variant="titleSmall">
-                    {currentActScenes[selectedScene].subtitle}
-                  </Text>
+          <Animated.ScrollView
+            style={{
+              flex: 1,
+              marginTop: 48,
+            }}
+            contentContainerStyle={{
+              padding: 16,
+              paddingBottom: 32,
+            }}
+            showsVerticalScrollIndicator={true}
+            onScroll={handleScroll}
+            scrollEventThrottle={16}
+          >
+            {currentActScenes[selectedScene] && (
+              <>
+                {!versesLoading && verses.length > 0 && (
+                  <View style={{ marginBottom: 0 }}>
+                    <CharacterAvatars
+                      playKey={play.play_key}
+                      verses={verses}
+                      onCharacterPress={handleCharacterPress}
+                    />
+                  </View>
                 )}
-                <Text variant="bodySmall">
-                  {currentActScenes[selectedScene].summary}
-                </Text>
-              </View>
 
-              <Divider style={{ marginBottom: 16 }} />
+                <Divider />
+                <View style={{ marginBottom: 16, marginTop: 16 }}>
+                  {currentActScenes[selectedScene].subtitle && (
+                    <Text variant="titleSmall">
+                      {currentActScenes[selectedScene].subtitle}
+                    </Text>
+                  )}
+                  <Text variant="bodySmall">
+                    {currentActScenes[selectedScene].summary}
+                  </Text>
+                </View>
 
-              <VerseList loading={versesLoading} verses={verses} />
+                <Divider style={{ marginBottom: 16 }} />
 
-              <BottomSceneNavigation
-                scenes={scenes}
-                selectedAct={selectedAct}
-                selectedScene={selectedScene}
-                onActChange={handleActChange}
-                onSceneChange={handleSceneChange}
-              />
-            </>
-          )}
-        </Animated.ScrollView>
+                <VerseList loading={versesLoading} verses={verses} />
+
+                <BottomSceneNavigation
+                  scenes={scenes}
+                  selectedAct={selectedAct}
+                  selectedScene={selectedScene}
+                  onActChange={handleActChange}
+                  onSceneChange={handleSceneChange}
+                />
+              </>
+            )}
+          </Animated.ScrollView>
+        </PanGestureHandler>
       ) : (
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
