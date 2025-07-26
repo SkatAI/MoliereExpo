@@ -258,9 +258,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
               <Divider />
               <View style={{ marginBottom: 16, marginTop: 16 }}>
-                <Text variant="titleSmall">
-                  {currentActScenes[selectedScene].subtitle}
-                </Text>
+                {currentActScenes[selectedScene].subtitle && (
+                  <Text variant="titleSmall">
+                    {currentActScenes[selectedScene].subtitle}
+                  </Text>
+                )}
                 <Text variant="bodySmall">
                   {currentActScenes[selectedScene].summary}
                 </Text>
