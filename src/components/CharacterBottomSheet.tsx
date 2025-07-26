@@ -1,5 +1,4 @@
 import React, { forwardRef, useCallback } from "react";
-import { TouchableOpacity } from "react-native";
 import BottomSheet, { BottomSheetView, BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { Character } from "../types";
 import CharacterCard from "./CharacterCard";
@@ -26,35 +25,29 @@ const CharacterBottomSheet = forwardRef<BottomSheet, CharacterBottomSheetProps>(
         backgroundStyle={{ backgroundColor: "#F2F2F2" }}
         onChange={onChange}
       >
-        <TouchableOpacity
-          onPress={handleClosePress}
-          activeOpacity={1}
-          style={{ flex: 1 }}
+        <BottomSheetView
+          style={{
+            flex: 1,
+            paddingHorizontal: 16,
+            paddingTop: -8,
+          }}
         >
-          <BottomSheetView
-            style={{
-              flex: 1,
-              paddingHorizontal: 16,
-              paddingTop: -8,
+          <BottomSheetScrollView
+            style={{ flex: 1 }}
+            showsVerticalScrollIndicator={true}
+            contentContainerStyle={{
+              flexGrow: 1,
+              paddingBottom: 16,
             }}
           >
-            <BottomSheetScrollView
-              style={{ flex: 1 }}
-              showsVerticalScrollIndicator={true}
-              contentContainerStyle={{
-                flexGrow: 1,
-                paddingBottom: 16,
-              }}
-            >
-              {selectedCharacter && (
-                <CharacterCard
-                  character={selectedCharacter}
-                  onClose={handleClosePress}
-                />
-              )}
-            </BottomSheetScrollView>
-          </BottomSheetView>
-        </TouchableOpacity>
+            {selectedCharacter && (
+              <CharacterCard
+                character={selectedCharacter}
+                onClose={handleClosePress}
+              />
+            )}
+          </BottomSheetScrollView>
+        </BottomSheetView>
       </BottomSheet>
     );
   },
