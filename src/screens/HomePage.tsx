@@ -8,7 +8,7 @@ import { getAllPlays } from "../services/playService";
 import PlayListItem from "../components/PlayListItem";
 
 type RootStackParamList = {
-  Home: undefined;
+  Home: { plays: Play[] };
   Play: { play: Play };
   Resume: { play: Play };
   Characters: { play: Play };
