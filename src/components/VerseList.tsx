@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useCallback } from "react";
 import { View, TouchableOpacity, FlatList } from "react-native";
 import { ActivityIndicator, Text, useTheme } from "react-native-paper";
 import { Verse } from "../types";
@@ -137,8 +137,8 @@ const VerseList: React.FC<VerseListProps> = React.memo(
         </View>
       ),
       [
-        expandedVerses.set,
-        multiLineVerses.set,
+        expandedVerses,
+        multiLineVerses,
         theme.colors.primary,
         handleTextLayout,
         toggleExpanded,
@@ -192,5 +192,7 @@ const VerseList: React.FC<VerseListProps> = React.memo(
     );
   },
 );
+
+VerseList.displayName = "VerseList";
 
 export default VerseList;

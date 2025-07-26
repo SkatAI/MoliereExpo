@@ -1,6 +1,6 @@
 import React from "react";
 import { View } from "react-native";
-import { Appbar, Text, useTheme } from "react-native-paper";
+import { Appbar, Text } from "react-native-paper";
 
 interface PlayAppBarProps {
   title: string;
@@ -25,8 +25,6 @@ export default function PlayAppBar({
   isNextDisabled = false,
   onLayout,
 }: PlayAppBarProps) {
-  const theme = useTheme();
-
   if (variant === "simple") {
     return (
       <Appbar.Header onLayout={onLayout}>

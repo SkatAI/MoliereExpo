@@ -150,6 +150,8 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
   },
 );
 
+CharacterAvatars.displayName = "CharacterAvatars";
+
 const styles = StyleSheet.create({
   touchable: {
     marginBottom: 0,

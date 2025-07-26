@@ -101,9 +101,10 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
   // Cleanup for BottomSheet ref and async operations
   useEffect(() => {
+    const currentBottomSheet = bottomSheetRef.current;
     return () => {
       // Close bottom sheet on unmount
-      bottomSheetRef.current?.close();
+      currentBottomSheet?.close();
     };
   }, []);
 

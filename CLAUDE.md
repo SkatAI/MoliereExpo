@@ -180,8 +180,9 @@ In order to avoid memory leaks follow these rules
 ## Custom Memory Leak Prevention Hooks
 
 **useAbortController** - For async operations:
+
 ```tsx
-import { useAbortController } from '../hooks/useAbortController';
+import { useAbortController } from "../hooks/useAbortController";
 
 // Use for database calls, API requests, timers
 const { signal, abort, getAbortController } = useAbortController();
@@ -194,8 +195,9 @@ useEffect(() => {
 ```
 
 **useLimitedSet/useLimitedMap** - For bounded state:
+
 ```tsx
-import { useLimitedSet } from '../hooks/useLimitedState';
+import { useLimitedSet } from "../hooks/useLimitedState";
 
 // Replaces useState<Set> with automatic size limits
 const expandedItems = useLimitedSet<string>(50); // max 50 items
@@ -205,6 +207,7 @@ expandedItems.has(id);
 ```
 
 **When to use:**
+
 - `useAbortController`: All async operations (database, fetch, timers)
 - `useLimitedSet`: User interaction state (expanded items, selections)
 - `useLimitedMap`: Caching, lookups, computed values
