@@ -31,7 +31,14 @@ export default function PlayListItem({ play, onPress }: PlayListItemProps) {
               }}
             />
           )}
-          <View style={{ flex: 1, paddingLeft: 16, justifyContent: "center" }}>
+          <View
+            style={{
+              flex: 1,
+              paddingLeft: 8,
+              paddingRight: 8,
+              justifyContent: "center",
+            }}
+          >
             <Text variant="titleMedium">{play.title}</Text>
             {play.subtitle && <Text variant="bodySmall">{play.subtitle}</Text>}
           </View>
