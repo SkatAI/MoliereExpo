@@ -1,0 +1,163 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradients for gaming feel -->
+    <linearGradient id="scrollGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff8c00;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="crystalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="orbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#feca57;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff9ff3;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Glow effects -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="400" fill="#1a1a2e"/>
+
+  <!-- Labels -->
+  <text x="50" y="30" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Theater Play Text</text>
+  <text x="250" y="30" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Play Summary</text>
+  <text x="50" y="230" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Play Analysis</text>
+  <text x="250" y="230" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">Characters</text>
+
+  <!-- Icon 1: Theater Play Text - Ancient Scroll with Magic -->
+  <g transform="translate(100, 80)">
+    <!-- Scroll base -->
+    <rect x="-25" y="-30" width="50" height="60" rx="8" fill="url(#scrollGrad)" filter="url(#glow)"/>
+    <!-- Scroll caps -->
+    <circle cx="-25" cy="-30" r="4" fill="#8b4513"/>
+    <circle cx="25" cy="-30" r="4" fill="#8b4513"/>
+    <circle cx="-25" cy="30" r="4" fill="#8b4513"/>
+    <circle cx="25" cy="30" r="4" fill="#8b4513"/>
+    <!-- Text lines with sparkle effect -->
+    <line x1="-15" y1="-20" x2="15" y2="-20" stroke="#2c1810" stroke-width="2"/>
+    <line x1="-15" y1="-10" x2="10" y2="-10" stroke="#2c1810" stroke-width="2"/>
+    <line x1="-15" y1="0" x2="15" y2="0" stroke="#2c1810" stroke-width="2"/>
+    <line x1="-15" y1="10" x2="8" y2="10" stroke="#2c1810" stroke-width="2"/>
+    <line x1="-15" y1="20" x2="12" y2="20" stroke="#2c1810" stroke-width="2"/>
+    <!-- Magic sparkles -->
+    <circle cx="30" cy="-35" r="2" fill="#fff" opacity="0.8">
+      <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-30" cy="25" r="1.5" fill="#ffd700" opacity="0.6">
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="35" cy="15" r="1" fill="#fff" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0.1;0.7" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Icon 2: Play Summary - Crystal Tome -->
+  <g transform="translate(300, 80)">
+    <!-- Crystal book base -->
+    <path d="M-20,-25 L20,-25 L25,-20 L25,25 L-25,25 L-25,-20 Z" fill="url(#crystalGrad)" filter="url(#softGlow)"/>
+    <!-- Crystal facets -->
+    <path d="M-20,-25 L20,-25 L15,-15 L-15,-15 Z" fill="#87ceeb" opacity="0.7"/>
+    <path d="M20,-25 L25,-20 L25,0 L15,-15 Z" fill="#4682b4" opacity="0.6"/>
+    <!-- Glowing core -->
+    <circle cx="0" cy="0" r="8" fill="#00bfff" opacity="0.4">
+      <animate attributeName="r" values="8;12;8" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.7;0.4" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Summary symbol (condensed lines) -->
+    <rect x="-8" y="-8" width="16" height="3" rx="1" fill="#fff" opacity="0.9"/>
+    <rect x="-8" y="-2" width="16" height="3" rx="1" fill="#fff" opacity="0.9"/>
+    <rect x="-8" y="4" width="16" height="3" rx="1" fill="#fff" opacity="0.9"/>
+    <!-- Energy particles -->
+    <circle cx="30" cy="-30" r="1" fill="#00bfff">
+      <animateTransform attributeName="transform" type="translate" values="30,-30;-30,30;30,-30" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Icon 3: Play Analysis - Multi-faceted Gem -->
+  <g transform="translate(100, 280)">
+    <!-- Main gem body -->
+    <polygon points="0,-30 -20,-10 -15,20 15,20 20,-10" fill="url(#gemGrad)" filter="url(#glow)"/>
+    <!-- Gem facets -->
+    <polygon points="0,-30 -20,-10 0,0" fill="#9b59b6" opacity="0.8"/>
+    <polygon points="0,-30 20,-10 0,0" fill="#8e44ad" opacity="0.8"/>
+    <polygon points="-20,-10 0,0 -15,20" fill="#674ea7" opacity="0.7"/>
+    <polygon points="20,-10 0,0 15,20" fill="#5b2c6f" opacity="0.7"/>
+    <!-- Central analysis symbol (interconnected nodes) -->
+    <circle cx="0" cy="-5" r="3" fill="#fff" opacity="0.9"/>
+    <circle cx="-8" cy="5" r="2.5" fill="#fff" opacity="0.8"/>
+    <circle cx="8" cy="5" r="2.5" fill="#fff" opacity="0.8"/>
+    <line x1="0" y1="-2" x2="-6" y2="3" stroke="#fff" stroke-width="1.5" opacity="0.8"/>
+    <line x1="0" y1="-2" x2="6" y2="3" stroke="#fff" stroke-width="1.5" opacity="0.8"/>
+    <line x1="-5" y1="5" x2="5" y2="5" stroke="#fff" stroke-width="1.5" opacity="0.8"/>
+    <!-- Floating analysis particles -->
+    <circle cx="-25" cy="-25" r="1.5" fill="#e74c3c">
+      <animate attributeName="cy" values="-25;-35;-25" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="25" cy="-15" r="1" fill="#f39c12">
+      <animate attributeName="cy" values="-15;-25;-15" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-30" cy="15" r="1.2" fill="#2ecc71">
+      <animate attributeName="cy" values="15;5;15" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Icon 4: Characters - Mystical Character Orbs -->
+  <g transform="translate(300, 280)">
+    <!-- Main character orb -->
+    <circle cx="0" cy="0" r="18" fill="url(#orbGrad)" filter="url(#glow)"/>
+    <!-- Character silhouette -->
+    <circle cx="0" cy="-5" r="5" fill="#2c3e50" opacity="0.8"/>
+    <path d="M-8,8 Q0,15 8,8 Q8,12 0,18 Q-8,12 -8,8" fill="#2c3e50" opacity="0.8"/>
+    <!-- Companion orbs (other characters) -->
+    <circle cx="-25" cy="-15" r="8" fill="#ff6b6b" opacity="0.7">
+      <animate attributeName="cy" values="-15;-20;-15" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="25" cy="-10" r="8" fill="#4ecdc4" opacity="0.7">
+      <animate attributeName="cy" values="-10;-15;-10" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-20" cy="25" r="6" fill="#45b7d1" opacity="0.6">
+      <animate attributeName="cy" values="25;20;25" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="20" cy="22" r="6" fill="#f9ca24" opacity="0.6">
+      <animate attributeName="cy" values="22;17;22" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Connection lines (character relationships) -->
+    <line x1="0" y1="0" x2="-18" y2="-10" stroke="#fff" stroke-width="1" opacity="0.3">
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="0" x2="18" y2="-5" stroke="#fff" stroke-width="1" opacity="0.3">
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="0" x2="-14" y2="18" stroke="#fff" stroke-width="1" opacity="0.2">
+      <animate attributeName="opacity" values="0.2;0.5;0.2" dur="3s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="0" x2="14" y2="16" stroke="#fff" stroke-width="1" opacity="0.2">
+      <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2.8s" repeatCount="indefinite"/>
+    </line>
+  </g>
+</svg>
