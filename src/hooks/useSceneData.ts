@@ -10,7 +10,6 @@ export const useSceneData = (playKey: string) => {
   const [scenes, setScenes] = useState<Scene[]>([]);
   const [verses, setVerses] = useState<Verse[]>([]);
   const [loading, setLoading] = useState(true);
-  const [versesLoading, setVersesLoading] = useState(false);
   const [selectedAct, setSelectedAct] = useState<number | null>(null);
   const [selectedScene, setSelectedScene] = useState<number>(0);
 
@@ -21,6 +20,9 @@ export const useSceneData = (playKey: string) => {
       setScenes(playScenes);
 
       if (playScenes.length > 0) {
+        let actToLoad = 1;
+        let sceneToLoad = 0;
+
         // Try to load saved reading position
         const savedPosition = await getReadingPosition(playKey);
         if (savedPosition) {
@@ -29,17 +31,24 @@ export const useSceneData = (playKey: string) => {
             (scene) => scene.act === savedPosition.act,
           );
           if (actExists) {
-            setSelectedAct(savedPosition.act);
-            setSelectedScene(savedPosition.scene);
-          } else {
-            // Fallback to defaults if saved position is invalid
-            setSelectedAct(1);
-            setSelectedScene(0);
+            actToLoad = savedPosition.act;
+            sceneToLoad = savedPosition.scene;
           }
-        } else {
-          // No saved position, use defaults
-          setSelectedAct(1);
-          setSelectedScene(0);
+        }
+
+        setSelectedAct(actToLoad);
+        setSelectedScene(sceneToLoad);
+
+        // Load initial verses in parallel
+        const actScenes = playScenes.filter((scene) => scene.act === actToLoad);
+        if (actScenes[sceneToLoad]) {
+          const scene = actScenes[sceneToLoad];
+          const sceneVerses = await getSceneVerses(
+            playKey,
+            scene.act,
+            scene.scene,
+          );
+          setVerses(sceneVerses);
         }
       }
     } catch (error) {
@@ -60,7 +69,6 @@ export const useSceneData = (playKey: string) => {
       if (!selectedAct || !currentActScenes[sceneIndex]) return;
 
       try {
-        setVersesLoading(true);
         const scene = currentActScenes[sceneIndex];
         const sceneVerses = await getSceneVerses(
           playKey,
@@ -71,8 +79,6 @@ export const useSceneData = (playKey: string) => {
       } catch (error) {
         console.error("Error loading verses:", error);
         setVerses([]);
-      } finally {
-        setVersesLoading(false);
       }
     },
     [playKey, selectedAct, currentActScenes],
@@ -81,12 +87,6 @@ export const useSceneData = (playKey: string) => {
   useEffect(() => {
     loadScenes();
   }, [loadScenes]);
-
-  useEffect(() => {
-    if (selectedAct && currentActScenes.length > 0) {
-      loadVerses(0);
-    }
-  }, [selectedAct, currentActScenes, loadVerses]);
 
   const handleActChange = useCallback(
     (actNumber: number) => {
@@ -117,7 +117,6 @@ export const useSceneData = (playKey: string) => {
     scenes,
     verses,
     loading,
-    versesLoading,
     selectedAct,
     selectedScene,
     currentActScenes,

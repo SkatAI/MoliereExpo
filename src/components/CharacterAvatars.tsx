@@ -7,7 +7,6 @@ import {
   TouchableOpacity,
 } from "react-native";
 import { Text, Surface, useTheme } from "react-native-paper";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { getCharacterImageSource } from "../assets/imageMap";
 import { Character, Verse } from "../types";
 import { getCharactersBySlugs } from "../services/playService";
@@ -117,7 +116,7 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
 
         return <View style={styles.touchable}>{content}</View>;
       },
-      [theme.colors.primary, theme.colors.onPrimary, onCharacterPress],
+      [onCharacterPress],
     );
 
     // Memoize key extractor to prevent re-renders
@@ -155,7 +154,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   scrollContainer: {
-    paddingHorizontal: 16,
+    paddingRight: 16,
+    paddingLeft: 0,
+    // borderWidth: 1,
+    // borderColor: "#ccc",
   },
   characterItem: {
     marginHorizontal: 8,

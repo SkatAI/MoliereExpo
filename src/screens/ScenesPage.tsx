@@ -84,7 +84,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     scenes,
     verses,
     loading,
-    versesLoading,
     selectedAct,
     selectedScene,
     currentActScenes,
@@ -280,7 +279,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           >
             {currentActScenes[selectedScene] && (
               <>
-                {!versesLoading && verses.length > 0 && (
+                {verses.length > 0 && (
                   <View style={{ marginBottom: 0 }}>
                     <CharacterAvatars
                       playKey={play.play_key}
@@ -304,7 +303,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
                 <Divider style={{ marginBottom: 16 }} />
 
-                <VerseList loading={versesLoading} verses={verses} />
+                <VerseList loading={false} verses={verses} />
 
                 <BottomSceneNavigation
                   scenes={scenes}

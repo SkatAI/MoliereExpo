@@ -22,7 +22,9 @@ export const useLimitedSet = <T>(
         // If at max size, remove oldest item (first item)
         if (newSet.size >= maxSize) {
           const firstItem = newSet.values().next().value;
-          newSet.delete(firstItem);
+          if (firstItem !== undefined) {
+            newSet.delete(firstItem);
+          }
         }
 
         newSet.add(item);
@@ -53,7 +55,9 @@ export const useLimitedSet = <T>(
           // If at max size, remove oldest item (first item)
           if (newSet.size >= maxSize) {
             const firstItem = newSet.values().next().value;
-            newSet.delete(firstItem);
+            if (firstItem !== undefined) {
+              newSet.delete(firstItem);
+            }
           }
           newSet.add(item);
         }
@@ -110,7 +114,9 @@ export const useLimitedMap = <K, V>(
         // If at max size, remove oldest item (first entry)
         if (newMap.size >= maxSize) {
           const firstKey = newMap.keys().next().value;
-          newMap.delete(firstKey);
+          if (firstKey !== undefined) {
+            newMap.delete(firstKey);
+          }
         }
 
         newMap.set(key, value);

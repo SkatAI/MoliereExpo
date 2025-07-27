@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
  * from async operations that complete after component unmount
  */
 export const useAbortController = () => {
-  const abortControllerRef = useRef<AbortController>();
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     // Create new AbortController on mount
