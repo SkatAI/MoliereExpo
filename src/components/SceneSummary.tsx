@@ -1,5 +1,5 @@
-import React, { useState, useCallback, useEffect } from "react";
-import { View, StyleSheet, TouchableOpacity, Text as RNText } from "react-native";
+import React, { useState, useCallback, useMemo } from "react";
+import { View, StyleSheet, TouchableOpacity } from "react-native";
 import { Text, useTheme } from "react-native-paper";
 import { Scene } from "../types";
 import { MaterialIcons } from '@expo/vector-icons';
@@ -15,22 +15,12 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({
 }) => {
   const theme = useTheme();
   const [isExpanded, setIsExpanded] = useState(false);
-  const [shouldShowToggle, setShouldShowToggle] = useState(false);
-  const [isLayoutMeasured, setIsLayoutMeasured] = useState(false);
 
-  // Use native RNText for initial measurement
-  const handleTextLayout = useCallback((event: any) => {
-    if (isLayoutMeasured) return;
-    
-    const { lines } = event.nativeEvent;
-    const lineCount = lines.length;
-    const needsToggle = lineCount > maxLines;
-    
-    console.log(`SceneSummary: text has ${lineCount} lines, maxLines: ${maxLines}, needsToggle: ${needsToggle}`);
-    
-    setShouldShowToggle(needsToggle);
-    setIsLayoutMeasured(true);
-  }, [maxLines, isLayoutMeasured]);
+  // Simple character count estimation (approximately 50 chars per line)
+  const shouldShowToggle = useMemo(() => {
+    const estimatedLines = Math.ceil(scene.summary.length / 50);
+    return estimatedLines > maxLines;
+  }, [scene.summary, maxLines]);
 
   const toggleExpanded = useCallback(() => {
     setIsExpanded(prev => !prev);
@@ -65,46 +55,28 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({
     : {};
 
   return (
-    <View>
-      {/* Hidden text for measurement */}
-      {!isLayoutMeasured && (
-        <RNText
-          style={{ 
-            position: 'absolute', 
-            opacity: 0, 
-            pointerEvents: 'none',
-            fontSize: 14,
-            lineHeight: 20 
-          }}
-          onTextLayout={handleTextLayout}
-        >
-          {scene.summary}
-        </RNText>
-      )}
-      
-      <WrapperComponent style={styles.container} {...wrapperProps}>
-        <View style={styles.titleRow}>
-          <Text variant="titleSmall" style={styles.titleText}>
-            {scene.subtitle || "Résumé"}
-          </Text>
-          {shouldShowToggle && (
-            <MaterialIcons
-              name={isExpanded ? "expand-less" : "expand-more"}
-              size={20}
-              color={theme.colors.onSurface}
-              style={styles.toggleButton}
-            />
-          )}
-        </View>
-
-        <Text
-          variant="bodySmall"
-          numberOfLines={shouldShowToggle && !isExpanded ? maxLines : undefined}
-        >
-          {scene.summary}
+    <WrapperComponent style={styles.container} {...wrapperProps}>
+      <View style={styles.titleRow}>
+        <Text variant="titleSmall" style={styles.titleText}>
+          {scene.subtitle || "Résumé"}
         </Text>
-      </WrapperComponent>
-    </View>
+        {shouldShowToggle && (
+          <MaterialIcons
+            name={isExpanded ? "expand-less" : "expand-more"}
+            size={20}
+            color={theme.colors.onSurface}
+            style={styles.toggleButton}
+          />
+        )}
+      </View>
+
+      <Text
+        variant="bodySmall"
+        numberOfLines={shouldShowToggle && !isExpanded ? maxLines : undefined}
+      >
+        {scene.summary}
+      </Text>
+    </WrapperComponent>
   );
 };
 
