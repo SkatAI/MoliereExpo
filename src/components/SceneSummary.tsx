@@ -2,17 +2,14 @@ import React, { useState, useCallback, useMemo } from "react";
 import { View, StyleSheet, TouchableOpacity } from "react-native";
 import { Text, useTheme } from "react-native-paper";
 import { Scene } from "../types";
-import { MaterialIcons } from '@expo/vector-icons';
+import { MaterialIcons } from "@expo/vector-icons";
 
 interface SceneSummaryProps {
   scene: Scene;
   maxLines?: number;
 }
 
-const SceneSummary: React.FC<SceneSummaryProps> = ({
-  scene,
-  maxLines = 5
-}) => {
+const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 5 }) => {
   const theme = useTheme();
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -23,7 +20,7 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({
   }, [scene.summary, maxLines]);
 
   const toggleExpanded = useCallback(() => {
-    setIsExpanded(prev => !prev);
+    setIsExpanded((prev) => !prev);
   }, []);
 
   const styles = StyleSheet.create({
@@ -50,7 +47,7 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({
   });
 
   const WrapperComponent = shouldShowToggle ? TouchableOpacity : View;
-  const wrapperProps = shouldShowToggle 
+  const wrapperProps = shouldShowToggle
     ? { onPress: toggleExpanded, activeOpacity: 0.7 }
     : {};
 
