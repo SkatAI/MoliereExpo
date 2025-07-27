@@ -3,7 +3,7 @@ import {
   View,
   Image,
   StyleSheet,
-  FlatList,
+  ScrollView,
   TouchableOpacity,
 } from "react-native";
 import { Text, Surface, useTheme } from "react-native-paper";
@@ -78,28 +78,25 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
         const content = (
           <Surface style={styles.surface} elevation={0}>
             {imageSource && (
-              <View style={styles.avatarContainer}>
+              <View
+                style={
+                  isFeatured
+                    ? [styles.avatarContainer, styles.featuredContainer]
+                    : styles.avatarContainer
+                }
+              >
                 <Image source={imageSource} style={styles.avatar} />
-                {isFeatured && (
-                  <View
-                    style={[
-                      styles.infoIconContainer,
-                      { backgroundColor: theme.colors.primary },
-                    ]}
-                  >
-                    <MaterialCommunityIcons
-                      name="information"
-                      size={12}
-                      color={theme.colors.onPrimary}
-                    />
-                  </View>
-                )}
               </View>
             )}
-            <View style={{ flex: 1 }}>
-              <Text variant="titleSmall">{item.name || ""}</Text>
-              <Text variant="bodySmall">{item.bio || ""}</Text>
-            </View>
+            <Text
+              variant="titleSmall"
+              style={styles.characterName}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+            >
+              {item.name || ""}
+            </Text>
           </Surface>
         );
 
@@ -134,18 +131,19 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
     }
 
     return (
-      <FlatList
-        data={characters}
-        renderItem={renderItem}
-        keyExtractor={keyExtractor}
-        scrollEnabled={false}
-        contentContainerStyle={{ paddingTop: 0, paddingBottom: 8 }}
-        removeClippedSubviews={true}
-        maxToRenderPerBatch={5}
-        updateCellsBatchingPeriod={100}
-        windowSize={5}
-        initialNumToRender={5}
-      />
+      <View style={styles.container}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContainer}
+        >
+          {characters.map((character) => (
+            <View key={keyExtractor(character)} style={styles.characterItem}>
+              {renderItem({ item: character })}
+            </View>
+          ))}
+        </ScrollView>
+      </View>
     );
   },
 );
@@ -153,41 +151,45 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
 CharacterAvatars.displayName = "CharacterAvatars";
 
 const styles = StyleSheet.create({
+  container: {
+    alignItems: "center",
+  },
+  scrollContainer: {
+    paddingHorizontal: 16,
+  },
+  characterItem: {
+    marginHorizontal: 8,
+  },
   touchable: {
     marginBottom: 0,
   },
   surface: {
-    flexDirection: "row",
+    flexDirection: "column",
     alignItems: "center",
     padding: 8,
     borderRadius: 8,
   },
   avatarContainer: {
     position: "relative",
-    marginRight: 12,
+    marginBottom: 8,
   },
   avatar: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 48,
+    height: 48,
   },
-  infoIconContainer: {
-    position: "absolute",
-    bottom: -2,
-    right: -2,
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    justifyContent: "center",
-    alignItems: "center",
-    elevation: 2,
+  featuredContainer: {
+    elevation: 4,
     shadowColor: "#000",
     shadowOffset: {
       width: 0,
-      height: 1,
+      height: 2,
     },
-    shadowOpacity: 0.2,
-    shadowRadius: 1.41,
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+  },
+  characterName: {
+    textAlign: "center",
+    maxWidth: 80,
   },
 });
 
