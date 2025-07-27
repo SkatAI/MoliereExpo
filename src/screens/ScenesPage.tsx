@@ -29,6 +29,7 @@ import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList from "../components/VerseList";
 import BottomSceneNavigation from "../components/BottomSceneNavigation";
+import SceneSummary from "../components/SceneSummary";
 
 type RootStackParamList = {
   Home: undefined;
@@ -289,17 +290,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                   </View>
                 )}
 
-                <Divider />
-                <View style={{ marginBottom: 16, marginTop: 16 }}>
-                  {currentActScenes[selectedScene].subtitle && (
-                    <Text variant="titleSmall">
-                      {currentActScenes[selectedScene].subtitle}
-                    </Text>
-                  )}
-                  <Text variant="bodySmall">
-                    {currentActScenes[selectedScene].summary}
-                  </Text>
-                </View>
+                <SceneSummary scene={currentActScenes[selectedScene]} />
 
                 <Divider style={{ marginBottom: 16 }} />
 
