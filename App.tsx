@@ -8,6 +8,8 @@ import {
   Text,
   ActivityIndicator,
   useTheme,
+  MD3LightTheme,
+  MD3DarkTheme,
 } from "react-native-paper";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
@@ -19,6 +21,7 @@ import ScenesPage from "./src/screens/ScenesPage";
 import { Play } from "./src/types";
 import { getDatabase } from "./src/services/database";
 import { getAllPlays } from "./src/services/playService";
+import { ThemeProvider, useThemeMode } from "./src/contexts/ThemeContext";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -50,10 +53,11 @@ function ErrorScreen({ error }: { error: string }) {
   );
 }
 
-export default function App() {
+function AppContent() {
   const [plays, setPlays] = useState<Play[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const { isDark } = useThemeMode();
 
   // Load fonts globally
   const [fontsLoaded] = useFonts({
@@ -88,41 +92,58 @@ export default function App() {
 
   if (error) {
     return (
-      <PaperProvider>
+      <>
         <ErrorScreen error={error} />
-        <StatusBar style="auto" />
-      </PaperProvider>
+        <StatusBar style={isDark ? "light" : "dark"} />
+      </>
     );
   }
 
   if (isLoading || !fontsLoaded) {
     return (
-      <PaperProvider>
+      <>
         <LoadingScreen />
-        <StatusBar style="auto" />
-      </PaperProvider>
+        <StatusBar style={isDark ? "light" : "dark"} />
+      </>
     );
   }
 
   return (
-    <PaperProvider>
-      <NavigationContainer>
-        <Stack.Navigator
-          initialRouteName="Home"
-          screenOptions={{ headerShown: false }}
-        >
-          <Stack.Screen
-            name="Home"
-            component={HomePage}
-            initialParams={{ plays }}
-          />
-          <Stack.Screen name="Play" component={PlayPage} />
-          <Stack.Screen name="Resume" component={ResumePage} />
-          <Stack.Screen name="Characters" component={CharactersPage} />
-          <Stack.Screen name="Scenes" component={ScenesPage} />
-        </Stack.Navigator>
-        <StatusBar style="auto" />
-      </NavigationContainer>
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Home"
+        screenOptions={{ headerShown: false }}
+      >
+        <Stack.Screen
+          name="Home"
+          component={HomePage}
+          initialParams={{ plays }}
+        />
+        <Stack.Screen name="Play" component={PlayPage} />
+        <Stack.Screen name="Resume" component={ResumePage} />
+        <Stack.Screen name="Characters" component={CharactersPage} />
+        <Stack.Screen name="Scenes" component={ScenesPage} />
+      </Stack.Navigator>
+      <StatusBar style={isDark ? "light" : "dark"} />
+    </NavigationContainer>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <ThemedApp />
+    </ThemeProvider>
+  );
+}
+
+function ThemedApp() {
+  const { isDark } = useThemeMode();
+  const theme = isDark ? MD3DarkTheme : MD3LightTheme;
+
+  return (
+    <PaperProvider theme={theme}>
+      <AppContent />
     </PaperProvider>
   );
 }

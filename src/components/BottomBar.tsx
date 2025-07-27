@@ -98,7 +98,7 @@ export default function BottomBar({
                 <Ionicons
                   name={button.icon as any}
                   size={20}
-                  color={isActive ? 'tomato' : 'gray'}
+                  color={isActive ? "tomato" : "gray"}
                 />
               </TouchableOpacity>
             );

@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { View } from "react-native";
-import { Appbar, Text } from "react-native-paper";
+import { Appbar, Text, Menu, Switch, Divider } from "react-native-paper";
+import { Ionicons } from "@expo/vector-icons";
+import { useThemeMode } from "../contexts/ThemeContext";
 
 interface PlayAppBarProps {
   title: string;
@@ -25,18 +27,43 @@ export default function PlayAppBar({
   isNextDisabled = false,
   onLayout,
 }: PlayAppBarProps) {
+  const [menuVisible, setMenuVisible] = useState(false);
+  const { isDark, toggleTheme } = useThemeMode();
+
+  const SettingsMenu = () => (
+    <Menu
+      visible={menuVisible}
+      onDismiss={() => setMenuVisible(false)}
+      anchor={
+        <Appbar.Action
+          icon="dots-horizontal"
+          onPress={() => setMenuVisible(true)}
+          accessibilityLabel="Settings"
+        />
+      }
+    >
+      <Menu.Item
+        leadingIcon={() => (
+          <Ionicons
+            name={isDark ? "sunny" : "moon"}
+            size={20}
+            color={isDark ? "#FFA000" : "#1976D2"}
+          />
+        )}
+        title={isDark ? "Light Mode" : "Dark Mode"}
+        onPress={() => {
+          toggleTheme();
+          setMenuVisible(false);
+        }}
+      />
+    </Menu>
+  );
   if (variant === "simple") {
     return (
       <Appbar.Header onLayout={onLayout}>
         {onBack && <Appbar.BackAction onPress={onBack} />}
         <Appbar.Content title={title} />
-        {onSettings && (
-          <Appbar.Action
-            icon="dots-horizontal"
-            onPress={onSettings}
-            accessibilityLabel="Settings"
-          />
-        )}
+        <SettingsMenu />
       </Appbar.Header>
     );
   }
@@ -60,15 +87,10 @@ export default function PlayAppBar({
         </View>
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>
-          {onSettings && (
-            <Appbar.Action
-              icon="dots-horizontal"
-              onPress={onSettings}
-              accessibilityLabel="Settings"
-              style={{
-                margin: 4,
-              }}
-            />
+          {(onSettings || onDarkModeToggle) && (
+            <View style={{ margin: 4 }}>
+              <SettingsMenu />
+            </View>
           )}
         </View>
       </Appbar.Header>
@@ -114,15 +136,10 @@ export default function PlayAppBar({
         </View>
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>
-          {onSettings && (
-            <Appbar.Action
-              icon="dots-horizontal"
-              onPress={onSettings}
-              accessibilityLabel="Settings"
-              style={{
-                margin: 4,
-              }}
-            />
+          {(onSettings || onDarkModeToggle) && (
+            <View style={{ margin: 4 }}>
+              <SettingsMenu />
+            </View>
           )}
         </View>
       </Appbar.Header>
