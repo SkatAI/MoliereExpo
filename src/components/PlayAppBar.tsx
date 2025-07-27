@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View } from "react-native";
-import { Appbar, Text, Menu } from "react-native-paper";
-import { Ionicons } from "@expo/vector-icons";
+import { Appbar, Text, Menu, Divider } from "react-native-paper";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useThemeMode } from "../contexts/ThemeContext";
 
 interface PlayAppBarProps {
@@ -28,7 +28,7 @@ export default function PlayAppBar({
   onLayout,
 }: PlayAppBarProps) {
   const [menuVisible, setMenuVisible] = useState(false);
-  const { isDark, toggleTheme } = useThemeMode();
+  const { isDark, toggleTheme, fontSize, toggleFontSize } = useThemeMode();
 
   const SettingsMenu = () => (
     <Menu
@@ -53,6 +53,17 @@ export default function PlayAppBar({
         title={isDark ? "Light Mode" : "Dark Mode"}
         onPress={() => {
           toggleTheme();
+          setMenuVisible(false);
+        }}
+      />
+      <Divider />
+      <Menu.Item
+        leadingIcon={() => (
+          <MaterialIcons name="format-size" size={20} color="#666" />
+        )}
+        title={`Font: ${fontSize === "medium" ? "Medium" : "Large"}`}
+        onPress={() => {
+          toggleFontSize();
           setMenuVisible(false);
         }}
       />

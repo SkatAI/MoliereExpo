@@ -1,5 +1,5 @@
 import "react-native-gesture-handler";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { StatusBar } from "expo-status-bar";
 import { useFonts } from "expo-font";
 import {
@@ -22,6 +22,7 @@ import { Play } from "./src/types";
 import { getDatabase } from "./src/services/database";
 import { getAllPlays } from "./src/services/playService";
 import { ThemeProvider, useThemeMode } from "./src/contexts/ThemeContext";
+import { createScaledTheme } from "./src/utils/createScaledTheme";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -59,6 +60,10 @@ function AppContent() {
   const [error, setError] = useState<string | null>(null);
   const { isDark } = useThemeMode();
 
+
+
+  const theme = useTheme();
+  console.log(theme.fonts);
   // Load fonts globally
   const [fontsLoaded] = useFonts({
     Merriweather: require("./assets/fonts/Merriweather-VariableFont_opsz.ttf"),
@@ -138,8 +143,11 @@ export default function App() {
 }
 
 function ThemedApp() {
-  const { isDark } = useThemeMode();
-  const theme = isDark ? MD3DarkTheme : MD3LightTheme;
+  const { isDark, fontSize } = useThemeMode();
+
+  const theme = useMemo(() => {
+    return createScaledTheme(isDark, fontSize);
+  }, [isDark, fontSize]);
 
   return (
     <PaperProvider theme={theme}>
