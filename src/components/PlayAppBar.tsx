@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View } from "react-native";
-import { Appbar, Text, Menu, Switch, Divider } from "react-native-paper";
+import { Appbar, Text, Menu } from "react-native-paper";
 import { Ionicons } from "@expo/vector-icons";
 import { useThemeMode } from "../contexts/ThemeContext";
 
@@ -87,11 +87,9 @@ export default function PlayAppBar({
         </View>
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>
-          {(onSettings || onDarkModeToggle) && (
-            <View style={{ margin: 4 }}>
-              <SettingsMenu />
-            </View>
-          )}
+          <View style={{ margin: 4 }}>
+            <SettingsMenu />
+          </View>
         </View>
       </Appbar.Header>
     );
@@ -136,11 +134,9 @@ export default function PlayAppBar({
         </View>
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>
-          {(onSettings || onDarkModeToggle) && (
-            <View style={{ margin: 4 }}>
-              <SettingsMenu />
-            </View>
-          )}
+          <View style={{ margin: 4 }}>
+            <SettingsMenu />
+          </View>
         </View>
       </Appbar.Header>
     );
