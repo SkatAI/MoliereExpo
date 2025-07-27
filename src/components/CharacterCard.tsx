@@ -21,7 +21,7 @@ export default function CharacterCard({
         style={{ position: "relative", backgroundColor: "#FFF1E5" }}
       >
         {imageSource && (
-          <View style={{ alignItems: "center", marginBottom: 12 }}>
+          <View style={{ alignItems: "center", marginBottom: 8 }}>
             <Image
               source={imageSource}
               style={{
@@ -34,19 +34,19 @@ export default function CharacterCard({
         )}
         <Text
           variant="titleLarge"
-          style={{ textAlign: "center", marginBottom: 2 }}
+          style={{ textAlign: "center", marginBottom: 0 }}
         >
           {character.name}
         </Text>
         <Text
           variant="bodyLarge"
-          style={{ textAlign: "left", marginBottom: 2 }}
+          style={{ textAlign: "center", marginBottom: 8 }}
         >
           {character.bio}
         </Text>
         <Text
           variant="bodyMedium"
-          style={{ textAlign: "left", marginBottom: 8 }}
+          style={{ textAlign: "left", marginTop: 4, marginBottom: 8 }}
         >
           {character.long_bio}
         </Text>
