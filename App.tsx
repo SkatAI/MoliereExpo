@@ -60,8 +60,6 @@ function AppContent() {
   const [error, setError] = useState<string | null>(null);
   const { isDark } = useThemeMode();
 
-
-
   const theme = useTheme();
   console.log(theme.fonts);
   // Load fonts globally
