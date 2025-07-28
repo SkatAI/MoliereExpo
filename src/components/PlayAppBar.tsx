@@ -55,9 +55,9 @@ export default function PlayAppBar({
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "center",
-          paddingVertical: 12,
-          paddingHorizontal: 16,
-          gap: 12,
+          paddingVertical: 8,
+          paddingHorizontal: 12,
+          gap: 8,
         }}
       >
         <Ionicons
@@ -72,6 +72,7 @@ export default function PlayAppBar({
             toggleTheme();
             setMenuVisible(false);
           }}
+          style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
         />
         <Ionicons
           name="sunny"
@@ -86,9 +87,9 @@ export default function PlayAppBar({
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "center",
-          paddingVertical: 12,
-          paddingHorizontal: 16,
-          gap: 12,
+          paddingVertical: 8,
+          paddingHorizontal: 12,
+          gap: 8,
         }}
       >
         <MaterialIcons
@@ -105,6 +106,7 @@ export default function PlayAppBar({
             toggleFontSize();
             setMenuVisible(false);
           }}
+          style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
         />
         <MaterialIcons
           name="format-size"
