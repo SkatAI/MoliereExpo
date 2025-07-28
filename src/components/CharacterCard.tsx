@@ -17,9 +17,7 @@ export default function CharacterCard({
 
   return (
     <Card style={{ marginBottom: 32 }}>
-      <Card.Content
-        style={{ position: "relative" }}
-      >
+      <Card.Content style={{ position: "relative" }}>
         {imageSource && (
           <View style={{ alignItems: "center", marginBottom: 8 }}>
             <Image
