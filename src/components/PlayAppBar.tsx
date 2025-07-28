@@ -81,16 +81,40 @@ export default function PlayAppBar({
         />
       </View>
       <Divider />
-      <Menu.Item
-        leadingIcon={() => (
-          <MaterialIcons name="format-size" size={20} color="#666" />
-        )}
-        title={`Font: ${fontSize === "medium" ? "Large" : "Medium"}`}
-        onPress={() => {
-          toggleFontSize();
-          setMenuVisible(false);
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          paddingVertical: 12,
+          paddingHorizontal: 16,
+          gap: 12,
         }}
-      />
+      >
+        <MaterialIcons
+          name="format-size"
+          size={fontSize === "medium" ? 20 : 16}
+          color={
+            fontSize === "medium" ? theme.colors.primary : theme.colors.outline
+          }
+          style={{ opacity: fontSize === "medium" ? 1 : 0.4 }}
+        />
+        <Switch
+          value={fontSize === "large"}
+          onValueChange={() => {
+            toggleFontSize();
+            setMenuVisible(false);
+          }}
+        />
+        <MaterialIcons
+          name="format-size"
+          size={fontSize === "large" ? 24 : 18}
+          color={
+            fontSize === "large" ? theme.colors.primary : theme.colors.outline
+          }
+          style={{ opacity: fontSize === "large" ? 1 : 0.4 }}
+        />
+      </View>
     </Menu>
   );
   if (variant === "simple") {
