@@ -129,18 +129,12 @@ export default function PlayAppBar({
         style={{
           flexDirection: "row",
           alignItems: "center",
-          justifyContent: "center",
+          justifyContent: "space-between",
           paddingVertical: 8,
-          paddingHorizontal: 12,
-          gap: 8,
+          paddingHorizontal: 16,
         }}
       >
-        <MaterialIcons
-          name="book"
-          size={isDyslexicFont ? 14 : 16}
-          color={isDyslexicFont ? theme.colors.outline : theme.colors.primary}
-          style={{ opacity: isDyslexicFont ? 0.4 : 1 }}
-        />
+        <Text variant="bodyMedium">Dyslexic</Text>
         <Switch
           value={isDyslexicFont}
           onValueChange={() => {
@@ -148,12 +142,6 @@ export default function PlayAppBar({
             setMenuVisible(false);
           }}
           style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
-        />
-        <MaterialIcons
-          name="book"
-          size={isDyslexicFont ? 20 : 16}
-          color={isDyslexicFont ? theme.colors.primary : theme.colors.outline}
-          style={{ opacity: isDyslexicFont ? 1 : 0.4 }}
         />
       </View>
     </Menu>
