@@ -154,8 +154,6 @@ const styles = StyleSheet.create({
   scrollContainer: {
     paddingRight: 16,
     paddingLeft: 0,
-    // borderWidth: 1,
-    // borderColor: "#ccc",
   },
   characterItem: {
     marginHorizontal: 8,
