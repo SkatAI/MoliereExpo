@@ -85,7 +85,7 @@ export default function PlayAppBar({
         leadingIcon={() => (
           <MaterialIcons name="format-size" size={20} color="#666" />
         )}
-        title={`Font: ${fontSize === "medium" ? "Medium" : "Large"}`}
+        title={`Font: ${fontSize === "medium" ? "Large" : "Medium"}`}
         onPress={() => {
           toggleFontSize();
           setMenuVisible(false);
