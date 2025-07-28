@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View } from "react-native";
-import { Appbar, Text, Menu, Divider } from "react-native-paper";
+import { Appbar, Text, Menu, Divider, useTheme } from "react-native-paper";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useThemeMode } from "../contexts/ThemeContext";
 
@@ -29,6 +29,7 @@ export default function PlayAppBar({
 }: PlayAppBarProps) {
   const [menuVisible, setMenuVisible] = useState(false);
   const { isDark, toggleTheme, fontSize, toggleFontSize } = useThemeMode();
+  const theme = useTheme();
 
   const SettingsMenu = () => (
     <Menu
@@ -44,13 +45,22 @@ export default function PlayAppBar({
     >
       <Menu.Item
         leadingIcon={() => (
-          <Ionicons
-            name={isDark ? "sunny" : "moon"}
-            size={20}
-            color={isDark ? "#FFA000" : "#1976D2"}
-          />
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <Ionicons
+              name="sunny"
+              size={isDark ? 16 : 24}
+              color={isDark ? theme.colors.outline : (theme.colors as any).sunIcon}
+              style={{ opacity: isDark ? 0.4 : 1 }}
+            />
+            <Ionicons
+              name="moon"
+              size={isDark ? 24 : 16}
+              color={isDark ? (theme.colors as any).moonIcon : theme.colors.outline}
+              style={{ opacity: isDark ? 1 : 0.4 }}
+            />
+          </View>
         )}
-        title={isDark ? "Light Mode" : "Dark Mode"}
+        title=""
         onPress={() => {
           toggleTheme();
           setMenuVisible(false);

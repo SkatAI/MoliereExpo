@@ -113,5 +113,11 @@ export function createScaledTheme(
   return {
     ...baseTheme,
     fonts: fontConfig,
+    colors: {
+      ...baseTheme.colors,
+      // Custom colors for theme toggle icons
+      sunIcon: "#FFA000",
+      moonIcon: "#1976D2",
+    },
   };
 }
