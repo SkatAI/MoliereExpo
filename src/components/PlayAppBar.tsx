@@ -35,7 +35,14 @@ export default function PlayAppBar({
   onLayout,
 }: PlayAppBarProps) {
   const [menuVisible, setMenuVisible] = useState(false);
-  const { isDark, toggleTheme, fontSize, toggleFontSize } = useThemeMode();
+  const {
+    isDark,
+    toggleTheme,
+    fontSize,
+    toggleFontSize,
+    isDyslexicFont,
+    toggleDyslexicFont,
+  } = useThemeMode();
   const theme = useTheme();
 
   const SettingsMenu = () => (
@@ -115,6 +122,38 @@ export default function PlayAppBar({
             fontSize === "large" ? theme.colors.primary : theme.colors.outline
           }
           style={{ opacity: fontSize === "large" ? 1 : 0.4 }}
+        />
+      </View>
+      <Divider />
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          paddingVertical: 8,
+          paddingHorizontal: 12,
+          gap: 8,
+        }}
+      >
+        <MaterialIcons
+          name="book"
+          size={isDyslexicFont ? 14 : 16}
+          color={isDyslexicFont ? theme.colors.outline : theme.colors.primary}
+          style={{ opacity: isDyslexicFont ? 0.4 : 1 }}
+        />
+        <Switch
+          value={isDyslexicFont}
+          onValueChange={() => {
+            toggleDyslexicFont();
+            setMenuVisible(false);
+          }}
+          style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
+        />
+        <MaterialIcons
+          name="book"
+          size={isDyslexicFont ? 20 : 16}
+          color={isDyslexicFont ? theme.colors.primary : theme.colors.outline}
+          style={{ opacity: isDyslexicFont ? 1 : 0.4 }}
         />
       </View>
     </Menu>

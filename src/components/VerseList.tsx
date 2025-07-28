@@ -79,7 +79,6 @@ const VerseList: React.FC<VerseListProps> = React.memo(
             <Text
               variant="bodyMedium"
               style={{
-                fontFamily: "Inter",
                 textAlign: "left",
                 lineHeight: 20,
               }}
@@ -96,7 +95,6 @@ const VerseList: React.FC<VerseListProps> = React.memo(
                 handleTextLayout(verse.id || index, event)
               }
               style={{
-                fontFamily: "Merriweather",
                 textAlign: "left",
                 opacity: 0,
                 lineHeight: 20,
@@ -124,7 +122,6 @@ const VerseList: React.FC<VerseListProps> = React.memo(
                     : 2
                 }
                 style={{
-                  fontFamily: "Merriweather",
                   textAlign: "left",
                   opacity: 0.7,
                   lineHeight: 20,

@@ -67,8 +67,6 @@ function AppContent() {
     "OpenDyslexic-Italic": require("./assets/fonts/OpenDyslexic-Italic.otf"),
   });
 
-
-
   useEffect(() => {
     initializeApp();
   }, []);
@@ -142,11 +140,11 @@ export default function App() {
 }
 
 function ThemedApp() {
-  const { isDark, fontSize } = useThemeMode();
+  const { isDark, fontSize, isDyslexicFont } = useThemeMode();
 
   const theme = useMemo(() => {
-    return createScaledTheme(isDark, fontSize);
-  }, [isDark, fontSize]);
+    return createScaledTheme(isDark, fontSize, isDyslexicFont);
+  }, [isDark, fontSize, isDyslexicFont]);
 
   return (
     <PaperProvider theme={theme}>
