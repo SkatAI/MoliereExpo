@@ -6,7 +6,8 @@ import React, {
   useEffect,
 } from "react";
 import { View, Animated } from "react-native";
-import { PanGestureHandler, State } from "react-native-gesture-handler";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
+import { runOnJS } from "react-native-reanimated";
 import {
   Surface,
   Text,
@@ -196,30 +197,35 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   ]);
 
   // Handle swipe gestures for scene navigation
-  const onSwipeHandlerStateChange = useCallback(
-    (event: any) => {
-      const { translationX, velocityX, state } = event.nativeEvent;
+  const panGesture = useMemo(
+    () =>
+      Gesture.Pan()
+        .activeOffsetX([-10, 10])
+        .failOffsetY([-50, 50])
+        .onEnd((event) => {
+          "worklet";
+          const { translationX, velocityX } = event;
+          const swipeThreshold = 80;
+          const velocityThreshold = 300;
 
-      if (state === State.END) {
-        const swipeThreshold = 80;
-        const velocityThreshold = 300;
-
-        // Right swipe (previous scene)
-        if (
-          (translationX > swipeThreshold || velocityX > velocityThreshold) &&
-          !isFirstScene
-        ) {
-          handlePrevious();
-        }
-        // Left swipe (next scene)
-        else if (
-          (translationX < -swipeThreshold || velocityX < -velocityThreshold) &&
-          !isLastScene
-        ) {
-          handleNext();
-        }
-      }
-    },
+          // Right swipe (previous scene)
+          if (
+            (translationX > swipeThreshold || velocityX > velocityThreshold) &&
+            !isFirstScene
+          ) {
+            // Use runOnJS for React state updates
+            runOnJS(handlePrevious)();
+          }
+          // Left swipe (next scene)
+          else if (
+            (translationX < -swipeThreshold ||
+              velocityX < -velocityThreshold) &&
+            !isLastScene
+          ) {
+            // Use runOnJS for React state updates
+            runOnJS(handleNext)();
+          }
+        }),
     [handlePrevious, handleNext, isFirstScene, isLastScene],
   );
 
@@ -260,11 +266,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       />
 
       {selectedAct && currentActScenes.length > 0 ? (
-        <PanGestureHandler
-          onHandlerStateChange={onSwipeHandlerStateChange}
-          activeOffsetX={[-10, 10]}
-          failOffsetY={[-50, 50]}
-        >
+        <GestureDetector gesture={panGesture}>
           <Animated.ScrollView
             style={{
               flex: 1,
@@ -306,7 +308,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               </>
             )}
           </Animated.ScrollView>
-        </PanGestureHandler>
+        </GestureDetector>
       ) : (
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
