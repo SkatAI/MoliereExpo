@@ -62,7 +62,12 @@ function AppContent() {
   const [fontsLoaded] = useFonts({
     Merriweather: require("./assets/fonts/Merriweather-VariableFont_opsz.ttf"),
     Inter: require("./assets/fonts/Inter-VariableFont_opsz.ttf"),
+    "OpenDyslexic-Regular": require("./assets/fonts/OpenDyslexic-Regular.otf"),
+    "OpenDyslexic-Bold": require("./assets/fonts/OpenDyslexic-Bold.otf"),
+    "OpenDyslexic-Italic": require("./assets/fonts/OpenDyslexic-Italic.otf"),
   });
+
+
 
   useEffect(() => {
     initializeApp();
