@@ -89,15 +89,32 @@ export const useSceneData = (playKey: string) => {
   }, [loadScenes]);
 
   const handleActChange = useCallback(
-    (actNumber: number) => {
+    async (actNumber: number) => {
       setSelectedAct(actNumber);
       setSelectedScene(0);
       setVerses([]);
 
+      // Load verses for the first scene of the new act
+      try {
+        const actScenes = scenes.filter((scene) => scene.act === actNumber);
+        if (actScenes.length > 0) {
+          const firstScene = actScenes[0];
+          const sceneVerses = await getSceneVerses(
+            playKey,
+            firstScene.act,
+            firstScene.scene,
+          );
+          setVerses(sceneVerses);
+        }
+      } catch (error) {
+        console.error("Error loading verses for new act:", error);
+        setVerses([]);
+      }
+
       // Save reading position
       saveReadingPosition(playKey, { act: actNumber, scene: 0 });
     },
-    [playKey],
+    [playKey, scenes],
   );
 
   const handleSceneChange = useCallback(
