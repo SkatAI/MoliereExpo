@@ -54,7 +54,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     null,
   );
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
-  const snapPoints = useMemo(() => ["50%"], []);
+  const snapPoints = useMemo(() => ["40%"], []);
 
   // Handle character press
   const handleCharacterPress = useCallback(

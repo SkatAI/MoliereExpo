@@ -34,33 +34,25 @@ const CharacterBottomSheet = forwardRef<BottomSheet, CharacterBottomSheetProps>(
           backgroundColor: theme.colors.onSurfaceVariant,
         }}
       >
-        <BottomSheetView
+        <BottomSheetScrollView
           style={{
             flex: 1,
-            paddingHorizontal: theme.spacing?.medium || 16,
-            paddingTop: -8,
             backgroundColor: theme.colors.surface,
           }}
+          contentContainerStyle={{
+            paddingHorizontal: 16,
+            paddingTop: 8,
+            paddingBottom: 16,
+          }}
+          showsVerticalScrollIndicator={true}
         >
-          <BottomSheetScrollView
-            style={{
-              flex: 1,
-              backgroundColor: theme.colors.surface,
-            }}
-            showsVerticalScrollIndicator={true}
-            contentContainerStyle={{
-              flexGrow: 1,
-              paddingBottom: theme.spacing?.medium || 16,
-            }}
-          >
-            {selectedCharacter && (
-              <CharacterCard
-                character={selectedCharacter}
-                onClose={handleClosePress}
-              />
-            )}
-          </BottomSheetScrollView>
-        </BottomSheetView>
+          {selectedCharacter && (
+            <CharacterCard
+              character={selectedCharacter}
+              onClose={handleClosePress}
+            />
+          )}
+        </BottomSheetScrollView>
       </BottomSheet>
     );
   },
