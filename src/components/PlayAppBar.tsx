@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View } from "react-native";
-import { Appbar, Text, Menu, Divider, useTheme } from "react-native-paper";
+import { Appbar, Text, Menu, Divider, useTheme, Switch, TouchableRipple } from "react-native-paper";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useThemeMode } from "../contexts/ThemeContext";
 
@@ -43,29 +43,38 @@ export default function PlayAppBar({
         />
       }
     >
-      <Menu.Item
-        leadingIcon={() => (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            <Ionicons
-              name="sunny"
-              size={isDark ? 20 : 24}
-              color={(theme.colors as any).sunIcon}
-              style={{ opacity: isDark ? 0.4 : 1 }}
-            />
-            <Ionicons
-              name="moon"
-              size={isDark ? 24 : 20}
-              color={(theme.colors as any).moonIcon}
-              style={{ opacity: isDark ? 1 : 0.4 }}
-            />
-          </View>
-        )}
-        title=""
+      <TouchableRipple
         onPress={() => {
           toggleTheme();
           setMenuVisible(false);
         }}
-      />
+      >
+        <View style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          paddingVertical: 12,
+          paddingHorizontal: 16,
+          gap: 12
+        }}>
+          <Ionicons
+            name="moon"
+            size={20}
+            color={(theme.colors as any).moonIcon}
+            style={{ opacity: isDark ? 1 : 0.4 }}
+          />
+          <Switch
+            value={!isDark}
+            onValueChange={toggleTheme}
+          />
+          <Ionicons
+            name="sunny"
+            size={20}
+            color={(theme.colors as any).sunIcon}
+            style={{ opacity: isDark ? 0.4 : 1 }}
+          />
+        </View>
+      </TouchableRipple>
       <Divider />
       <Menu.Item
         leadingIcon={() => (
