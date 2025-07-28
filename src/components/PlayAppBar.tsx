@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import { View } from "react-native";
-import { Appbar, Text, Menu, Divider, useTheme, Switch, TouchableRipple } from "react-native-paper";
+import {
+  Appbar,
+  Text,
+  Menu,
+  Divider,
+  useTheme,
+  Switch,
+} from "react-native-paper";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useThemeMode } from "../contexts/ThemeContext";
 
@@ -43,38 +50,36 @@ export default function PlayAppBar({
         />
       }
     >
-      <TouchableRipple
-        onPress={() => {
-          toggleTheme();
-          setMenuVisible(false);
-        }}
-      >
-        <View style={{
+      <View
+        style={{
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "center",
           paddingVertical: 12,
           paddingHorizontal: 16,
-          gap: 12
-        }}>
-          <Ionicons
-            name="moon"
-            size={20}
-            color={(theme.colors as any).moonIcon}
-            style={{ opacity: isDark ? 1 : 0.4 }}
-          />
-          <Switch
-            value={!isDark}
-            onValueChange={toggleTheme}
-          />
-          <Ionicons
-            name="sunny"
-            size={20}
-            color={(theme.colors as any).sunIcon}
-            style={{ opacity: isDark ? 0.4 : 1 }}
-          />
-        </View>
-      </TouchableRipple>
+          gap: 12,
+        }}
+      >
+        <Ionicons
+          name="moon"
+          size={20}
+          color={(theme.colors as any).moonIcon}
+          style={{ opacity: isDark ? 1 : 0.4 }}
+        />
+        <Switch
+          value={!isDark}
+          onValueChange={() => {
+            toggleTheme();
+            setMenuVisible(false);
+          }}
+        />
+        <Ionicons
+          name="sunny"
+          size={20}
+          color={(theme.colors as any).sunIcon}
+          style={{ opacity: isDark ? 0.4 : 1 }}
+        />
+      </View>
       <Divider />
       <Menu.Item
         leadingIcon={() => (

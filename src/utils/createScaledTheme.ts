@@ -1,16 +1,20 @@
-import {
-  MD3LightTheme,
-  MD3DarkTheme,
-  configureFonts,
-  MD3Theme,
-} from "react-native-paper";
+import { MD3LightTheme, MD3DarkTheme, MD3Theme } from "react-native-paper";
 
 type FontSize = "medium" | "large";
+
+interface CustomColors {
+  sunIcon: string;
+  moonIcon: string;
+}
+
+interface ExtendedMD3Theme extends MD3Theme {
+  colors: MD3Theme["colors"] & CustomColors;
+}
 
 export function createScaledTheme(
   isDark: boolean,
   fontSize: FontSize,
-): MD3Theme {
+): ExtendedMD3Theme {
   const baseTheme = isDark ? MD3DarkTheme : MD3LightTheme;
   const fontScale = fontSize === "large" ? 1.25 : 1.0;
 

@@ -19,8 +19,6 @@ interface CharacterAvatarsProps {
 
 const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
   ({ playKey, verses, onCharacterPress }) => {
-    const theme = useTheme();
-
     // Memoize unique character slugs to prevent recalculation on every render
     const uniqueCharacterSlugs = useMemo(() => {
       return Array.from(
