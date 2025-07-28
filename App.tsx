@@ -8,8 +8,6 @@ import {
   Text,
   ActivityIndicator,
   useTheme,
-  MD3LightTheme,
-  MD3DarkTheme,
 } from "react-native-paper";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
@@ -60,8 +58,6 @@ function AppContent() {
   const [error, setError] = useState<string | null>(null);
   const { isDark } = useThemeMode();
 
-  const theme = useTheme();
-  console.log(theme.fonts);
   // Load fonts globally
   const [fontsLoaded] = useFonts({
     Merriweather: require("./assets/fonts/Merriweather-VariableFont_opsz.ttf"),

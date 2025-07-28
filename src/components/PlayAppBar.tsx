@@ -48,14 +48,14 @@ export default function PlayAppBar({
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             <Ionicons
               name="sunny"
-              size={isDark ? 16 : 24}
-              color={isDark ? theme.colors.outline : (theme.colors as any).sunIcon}
+              size={isDark ? 20 : 24}
+              color={(theme.colors as any).sunIcon}
               style={{ opacity: isDark ? 0.4 : 1 }}
             />
             <Ionicons
               name="moon"
-              size={isDark ? 24 : 16}
-              color={isDark ? (theme.colors as any).moonIcon : theme.colors.outline}
+              size={isDark ? 24 : 20}
+              color={(theme.colors as any).moonIcon}
               style={{ opacity: isDark ? 1 : 0.4 }}
             />
           </View>
