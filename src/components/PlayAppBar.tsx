@@ -150,7 +150,7 @@ export default function PlayAppBar({
   if (variant === "simple") {
     return (
       <Appbar.Header onLayout={onLayout}>
-        {onBack && <Appbar.BackAction onPress={onBack} />}
+        {onBack && <Appbar.BackAction onPress={onBack} size={20} />}
         <View style={{ flex: 1, paddingHorizontal: 16 }}>
           <AutoScalingText variant="titleLarge">{title}</AutoScalingText>
         </View>

@@ -84,9 +84,6 @@ export default function CharactersPage({
           <>
             {graphImageSource && (
               <>
-                <Text variant="headlineMedium" style={{ marginBottom: 12 }}>
-                  Graphique des personnages
-                </Text>
                 <TouchableOpacity
                   onPress={openGraphModal}
                   activeOpacity={0.8}
