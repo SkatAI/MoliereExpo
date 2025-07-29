@@ -5,7 +5,7 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { View, Animated } from "react-native";
+import { View, Animated, ScrollView } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { runOnJS } from "react-native-reanimated";
 import {
@@ -50,7 +50,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
   // Bottom sheet state
   const bottomSheetRef = useRef<BottomSheet>(null);
-  const scrollViewRef = useRef<Animated.ScrollView>(null);
+  const scrollViewRef = useRef<ScrollView>(null);
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(
     null,
   );
