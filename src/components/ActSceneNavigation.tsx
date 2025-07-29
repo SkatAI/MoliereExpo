@@ -199,7 +199,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
           setContentWidth(contentWidth);
         }}
       >
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: title === "acte" ? "flex-end" : "flex-start" }}>
           {displayNumbers.map((number) => (
             <TouchableOpacity
               key={number}
@@ -223,7 +223,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
                       : theme.colors.onSurfaceVariant,
                   borderBottomWidth: selectedValue === number ? 2 : 0,
                   borderBottomColor: theme.colors.primary,
-                  opacity: getNumberOpacity(number),
+                  opacity: 1,
                 }}
               >
                 {formatNumber(number)}
@@ -293,7 +293,6 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           style={{
             width: screenWidth * 0.42,
             paddingLeft: 16,
-            paddingRight: 8,
           }}
         >
           <NavScroll
@@ -304,16 +303,14 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           />
         </View>
 
-        {/* Slash Divider */}
+        {/* Theater Masks Divider */}
         <Text
           style={{
-            fontSize: 18,
-            color: theme.colors.onSurfaceVariant,
+            fontSize: 16,
             marginHorizontal: 12,
-            opacity: 0.3,
           }}
         >
-          /
+          🎭
         </Text>
 
         {/* Scenes Section - Rest of the width */}
