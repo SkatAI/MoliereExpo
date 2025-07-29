@@ -25,7 +25,6 @@ import CharacterBottomSheet from "../components/CharacterBottomSheet";
 import PlayAppBar from "../components/PlayAppBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { useSceneData } from "../hooks/useSceneData";
-import { useHideableNavigationBar } from "../hooks/useHideableNavigationBar";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList from "../components/VerseList";
@@ -99,13 +98,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     handleSceneChange,
   } = useSceneData(play.play_key);
 
-  const {
-    appBarHeight,
-    translateY,
-    handleScroll,
-    onAppBarLayout,
-    onNavLayout,
-  } = useHideableNavigationBar();
+  const [appBarHeight, setAppBarHeight] = useState(48);
+
+  const onAppBarLayout = useCallback((e: any) => {
+    setAppBarHeight(e.nativeEvent.layout.height);
+  }, []);
 
   // Cleanup for BottomSheet ref and async operations
   useEffect(() => {
@@ -284,8 +281,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               paddingBottom: 32,
             }}
             showsVerticalScrollIndicator={true}
-            onScroll={handleScroll}
-            scrollEventThrottle={16}
           >
             {currentActScenes[selectedScene] && (
               <>
@@ -327,19 +322,13 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         </View>
       )}
 
-      <Animated.View
-        onLayout={onNavLayout}
+      <View
         style={{
           position: "absolute",
           top: appBarHeight + insets.top,
           left: 0,
           right: 0,
           zIndex: 100,
-          transform: [
-            {
-              translateY: translateY,
-            },
-          ],
         }}
       >
         <ActSceneNavigation
@@ -356,7 +345,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           }}
           color={theme.colors.primary}
         />
-      </Animated.View>
+      </View>
 
       <BottomBar
         value="read"
