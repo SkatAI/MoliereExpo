@@ -50,6 +50,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
   // Bottom sheet state
   const bottomSheetRef = useRef<BottomSheet>(null);
+  const scrollViewRef = useRef<Animated.ScrollView>(null);
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(
     null,
   );
@@ -80,6 +81,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   // Handle bottom sheet state change
   const handleBottomSheetChange = useCallback((index: number) => {
     setIsBottomSheetOpen(index !== -1);
+  }, []);
+
+  // Handle scroll to top when changing scenes
+  const scrollToTop = useCallback(() => {
+    scrollViewRef.current?.scrollTo({ y: 0, animated: true });
   }, []);
 
   const {
@@ -268,6 +274,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       {selectedAct && currentActScenes.length > 0 ? (
         <GestureDetector gesture={panGesture}>
           <Animated.ScrollView
+            ref={scrollViewRef}
             style={{
               flex: 1,
               marginTop: 48,
@@ -304,6 +311,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                   selectedScene={selectedScene}
                   onActChange={handleActChange}
                   onSceneChange={handleSceneChange}
+                  onScrollToTop={scrollToTop}
                 />
               </>
             )}

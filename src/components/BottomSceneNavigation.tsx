@@ -9,6 +9,7 @@ interface BottomSceneNavigationProps {
   selectedScene: number;
   onActChange: (act: number) => void;
   onSceneChange: (sceneIndex: number) => void;
+  onScrollToTop?: () => void;
 }
 
 const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
@@ -17,6 +18,7 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
   selectedScene,
   onActChange,
   onSceneChange,
+  onScrollToTop,
 }) => {
   const theme = useTheme();
 
@@ -53,6 +55,10 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
         (s) => s.scene === prevScene.scene,
       );
       onSceneChange(sceneIndex);
+      // Scroll to top after scene change
+      setTimeout(() => {
+        onScrollToTop?.();
+      }, 100);
     }
   };
 
@@ -71,6 +77,10 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
         (s) => s.scene === nextScene.scene,
       );
       onSceneChange(sceneIndex);
+      // Scroll to top after scene change
+      setTimeout(() => {
+        onScrollToTop?.();
+      }, 100);
     }
   };
 
