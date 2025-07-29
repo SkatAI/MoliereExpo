@@ -187,7 +187,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
   return (
     <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
       <Text
-        variant="titleMedium"
+        variant="titleSmall"
         style={{ marginBottom: 8, marginTop: 8, marginRight: 4 }}
       >
         {title === "acte" ? "Acte" : "Scène"} :
@@ -210,11 +210,18 @@ const NavScroll: React.FC<NavScrollProps> = ({
             <TouchableOpacity
               key={number}
               onPress={() => onChange(number)}
-              style={{ marginHorizontal: 4 }}
+              style={{
+                marginHorizontal: 6,
+                minHeight: 44,
+                paddingVertical: 8,
+                paddingHorizontal: 6,
+                justifyContent: "center",
+                alignItems: "center",
+              }}
             >
               <Text
                 style={{
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: selectedValue === number ? "bold" : "normal",
                   color:
                     selectedValue === number
@@ -289,7 +296,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
     >
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         <View style={{ width: 16 }} />
-        <View style={{ width: screenWidth * 0.35, paddingRight: 8 }}>
+        <View style={{ width: screenWidth * 0.42, paddingRight: 8 }}>
           <NavScroll
             title="acte"
             numbers={getActNumbers()}
