@@ -2,8 +2,8 @@
   "expo": {
     "name": "moliere.love",
     "slug": "moliere-love",
-    "version": "1.0.0",
     "orientation": "default",
+    "version": "1.0.0",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
@@ -15,8 +15,21 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.anonymous.moliere-love",
+      "requireFullScreen": false,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "UISupportedInterfaceOrientations": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationLandscapeLeft", 
+          "UIInterfaceOrientationLandscapeRight"
+        ],
+        "UIRequiresFullScreen": false,
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationPortrait",
+          "UIInterfaceOrientationPortraitUpsideDown", 
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ]
       }
     },
     "android": {

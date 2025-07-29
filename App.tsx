@@ -1,6 +1,7 @@
 import "react-native-gesture-handler";
 import React, { useEffect, useState, useMemo } from "react";
 import { StatusBar } from "expo-status-bar";
+import { Dimensions } from "react-native";
 import { useFonts } from "expo-font";
 import {
   PaperProvider,
@@ -57,6 +58,30 @@ function AppContent() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { isDark } = useThemeMode();
+
+  // Add orientation change detection
+  useEffect(() => {
+    const subscription = Dimensions.addEventListener('change', ({ window, screen }) => {
+      const isLandscape = window.width > window.height;
+      console.log('🔄 Orientation change detected:', {
+        isLandscape,
+        windowSize: `${window.width}x${window.height}`,
+        screenSize: `${screen.width}x${screen.height}`,
+        timestamp: new Date().toISOString()
+      });
+    });
+
+    // Log initial orientation
+    const { width, height } = Dimensions.get('window');
+    const isLandscape = width > height;
+    console.log('📱 Initial orientation:', {
+      isLandscape,
+      windowSize: `${width}x${height}`,
+      timestamp: new Date().toISOString()
+    });
+
+    return () => subscription?.remove();
+  }, []);
 
   // Load fonts globally
   const [fontsLoaded] = useFonts({
