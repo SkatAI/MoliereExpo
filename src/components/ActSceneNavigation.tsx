@@ -304,15 +304,17 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           />
         </View>
 
-        {/* Vertical Divider */}
-        <View
+        {/* Slash Divider */}
+        <Text
           style={{
-            width: 1,
-            height: 24,
-            backgroundColor: theme.colors.outline,
+            fontSize: 18,
+            color: theme.colors.onSurfaceVariant,
             marginHorizontal: 12,
+            opacity: 0.3,
           }}
-        />
+        >
+          /
+        </Text>
 
         {/* Scenes Section - Rest of the width */}
         {selectedAct && currentActScenes.length > 0 && (
