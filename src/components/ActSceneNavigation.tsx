@@ -186,7 +186,6 @@ const NavScroll: React.FC<NavScrollProps> = ({
 
   return (
     <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
-
       <ScrollView
         ref={scrollViewRef}
         horizontal
@@ -199,7 +198,13 @@ const NavScroll: React.FC<NavScrollProps> = ({
           setContentWidth(contentWidth);
         }}
       >
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: title === "acte" ? "flex-end" : "flex-start" }}>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: title === "acte" ? "flex-end" : "center",
+            justifyContent: title === "acte" ? "flex-end" : "flex-start",
+          }}
+        >
           {displayNumbers.map((number) => (
             <TouchableOpacity
               key={number}
@@ -291,7 +296,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         <View
           style={{
-            width: screenWidth * 0.42,
+            width: screenWidth * 0.4,
             paddingLeft: 16,
           }}
         >
@@ -307,7 +312,8 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
         <Text
           style={{
             fontSize: 16,
-            marginHorizontal: 12,
+            marginHorizontal: 16,
+            opacity: 0.6,
           }}
         >
           🎭
