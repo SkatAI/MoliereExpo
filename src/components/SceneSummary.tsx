@@ -68,7 +68,7 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 5 }) => {
       </View>
 
       <Text
-        variant="bodySmall"
+        variant="bodyMedium"
         numberOfLines={shouldShowToggle && !isExpanded ? maxLines : undefined}
       >
         {scene.summary}

@@ -80,7 +80,6 @@ const VerseList: React.FC<VerseListProps> = React.memo(
               variant="bodyMedium"
               style={{
                 textAlign: "left",
-                lineHeight: 20,
               }}
             >
               {verse.modern}
