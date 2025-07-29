@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { ScrollView, View, Image } from "react-native";
+import { ScrollView, View, Image, TouchableOpacity } from "react-native";
 import { Surface, Text, ActivityIndicator, Divider } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play, Character } from "../types";
 import BottomBar from "../components/BottomBar";
 import CharacterCard from "../components/CharacterCard";
 import PlayAppBar from "../components/PlayAppBar";
+import ZoomableImage from "../components/ZoomableImage";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayCharacters } from "../services/playService";
 import {
@@ -30,6 +31,7 @@ export default function CharactersPage({
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showGraphModal, setShowGraphModal] = useState(false);
 
   const loadCharacters = useCallback(async () => {
     try {
@@ -54,6 +56,14 @@ export default function CharactersPage({
   const otherCharacters = characters.filter((char) => !char.featured);
   const graphImageSource = getPlayGraphImageSource(play.play_key.toLowerCase());
 
+  const openGraphModal = useCallback(() => {
+    setShowGraphModal(true);
+  }, []);
+
+  const closeGraphModal = useCallback(() => {
+    setShowGraphModal(false);
+  }, []);
+
   return (
     <Surface style={{ flex: 1 }}>
       <PlayAppBar
@@ -74,16 +84,24 @@ export default function CharactersPage({
           <>
             {graphImageSource && (
               <>
-                <Image
-                  source={graphImageSource}
-                  style={{
-                    width: "100%",
-                    height: 256,
-                    borderRadius: 8,
-                    marginBottom: 24,
-                  }}
-                  resizeMode="contain"
-                />
+                <Text variant="headlineMedium" style={{ marginBottom: 12 }}>
+                  Graphique des personnages
+                </Text>
+                <TouchableOpacity
+                  onPress={openGraphModal}
+                  activeOpacity={0.8}
+                  style={{ marginBottom: 24 }}
+                >
+                  <Image
+                    source={graphImageSource}
+                    style={{
+                      width: "100%",
+                      height: 256,
+                      borderRadius: 8,
+                    }}
+                    resizeMode="contain"
+                  />
+                </TouchableOpacity>
               </>
             )}
 
@@ -184,6 +202,14 @@ export default function CharactersPage({
         onValueChange={handleTabChange}
         onHomePress={handleHomePress}
       />
+
+      {graphImageSource && (
+        <ZoomableImage
+          imageSource={graphImageSource}
+          visible={showGraphModal}
+          onRequestClose={closeGraphModal}
+        />
+      )}
     </Surface>
   );
 }

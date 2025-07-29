@@ -6,7 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
 } from "react-native";
-import { Text, Surface, useTheme } from "react-native-paper";
+import { Text, Surface } from "react-native-paper";
 import { getCharacterImageSource } from "../assets/imageMap";
 import { Character, Verse } from "../types";
 import { getCharactersBySlugs } from "../services/playService";
