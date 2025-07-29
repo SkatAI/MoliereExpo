@@ -186,12 +186,6 @@ const NavScroll: React.FC<NavScrollProps> = ({
 
   return (
     <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
-      <Text
-        variant="titleSmall"
-        style={{ marginBottom: 8, marginTop: 8, marginRight: 4 }}
-      >
-        {title === "acte" ? "Acte" : "Scène"} :
-      </Text>
 
       <ScrollView
         ref={scrollViewRef}
@@ -221,7 +215,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
             >
               <Text
                 style={{
-                  fontSize: 18,
+                  fontSize: title === "acte" ? 18 : 16,
                   fontWeight: selectedValue === number ? "bold" : "normal",
                   color:
                     selectedValue === number
@@ -295,8 +289,13 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center" }}>
-        <View style={{ width: 16 }} />
-        <View style={{ width: screenWidth * 0.42, paddingRight: 8 }}>
+        <View
+          style={{
+            width: screenWidth * 0.42,
+            paddingLeft: 16,
+            paddingRight: 8,
+          }}
+        >
           <NavScroll
             title="acte"
             numbers={getActNumbers()}
@@ -305,7 +304,15 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           />
         </View>
 
-        <View style={{ width: 16 }} />
+        {/* Vertical Divider */}
+        <View
+          style={{
+            width: 1,
+            height: 24,
+            backgroundColor: theme.colors.outline,
+            marginHorizontal: 12,
+          }}
+        />
 
         {/* Scenes Section - Rest of the width */}
         {selectedAct && currentActScenes.length > 0 && (
