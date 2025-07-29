@@ -70,18 +70,11 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
     const renderItem = useCallback(
       ({ item }: { item: Character }) => {
         const imageSource = getCharacterImageSource(item.slug);
-        const isFeatured = item.featured;
 
         const content = (
           <Surface style={styles.surface} elevation={0}>
             {imageSource && (
-              <View
-                style={
-                  isFeatured
-                    ? [styles.avatarContainer, styles.featuredContainer]
-                    : styles.avatarContainer
-                }
-              >
+              <View style={styles.avatarContainer}>
                 <Image source={imageSource} style={styles.avatar} />
               </View>
             )}
@@ -97,22 +90,18 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
           </Surface>
         );
 
-        if (isFeatured) {
-          return (
-            <TouchableOpacity
-              onPress={() => onCharacterPress?.(item)}
-              activeOpacity={0.7}
-              style={styles.touchable}
-              accessibilityRole="button"
-              accessibilityLabel={`Voir la fiche de ${item.name}`}
-              accessibilityHint="Appuyer pour voir plus d'informations sur ce personnage"
-            >
-              {content}
-            </TouchableOpacity>
-          );
-        }
-
-        return <View style={styles.touchable}>{content}</View>;
+        return (
+          <TouchableOpacity
+            onPress={() => onCharacterPress?.(item)}
+            activeOpacity={0.7}
+            style={styles.touchable}
+            accessibilityRole="button"
+            accessibilityLabel={`Voir la fiche de ${item.name}`}
+            accessibilityHint="Appuyer pour voir plus d'informations sur ce personnage"
+          >
+            {content}
+          </TouchableOpacity>
+        );
       },
       [onCharacterPress],
     );
@@ -174,16 +163,6 @@ const styles = StyleSheet.create({
   avatar: {
     width: 48,
     height: 48,
-  },
-  featuredContainer: {
-    elevation: 4,
-    shadowColor: "#000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
   },
   characterName: {
     textAlign: "center",
