@@ -73,6 +73,11 @@ export const imageMap: Record<string, any> = {
   fsc_play_large: require("../../assets/fsc_play_large.webp"),
   lmi_play_large: require("../../assets/lmi_play_large.webp"),
   mml_play_large: require("../../assets/mml_play_large.webp"),
+  avr_graph_medium: require("../../assets/graphs/avr_graph_medium.webp"),
+  djp_graph_medium: require("../../assets/graphs/djp_graph_medium.webp"),
+  fsc_graph_medium: require("../../assets/graphs/fsc_graph_medium.webp"),
+  lmi_graph_medium: require("../../assets/graphs/lmi_graph_medium.webp"),
+  mml_graph_medium: require("../../assets/graphs/mml_graph_medium.webp"),
 };
 
 export function getCharacterImageSource(charSlug: string) {
@@ -81,4 +86,8 @@ export function getCharacterImageSource(charSlug: string) {
 
 export function getPlayImageSource(playKey: string) {
   return imageMap[`${playKey}_play_large`] || null;
+}
+
+export function getPlayGraphImageSource(playKey: string) {
+  return imageMap[`${playKey}_graph_medium`] || null;
 }

@@ -8,7 +8,10 @@ import CharacterCard from "../components/CharacterCard";
 import PlayAppBar from "../components/PlayAppBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayCharacters } from "../services/playService";
-import { getCharacterImageSource } from "../assets/imageMap";
+import {
+  getCharacterImageSource,
+  getPlayGraphImageSource,
+} from "../assets/imageMap";
 
 type RootStackParamList = {
   Home: undefined;
@@ -49,6 +52,7 @@ export default function CharactersPage({
     (char) => char.featured && !char.principal,
   );
   const otherCharacters = characters.filter((char) => !char.featured);
+  const graphImageSource = getPlayGraphImageSource(play.play_key.toLowerCase());
 
   return (
     <Surface style={{ flex: 1 }}>
@@ -68,6 +72,21 @@ export default function CharactersPage({
           <ActivityIndicator size="large" style={{ marginTop: 32 }} />
         ) : (
           <>
+            {graphImageSource && (
+              <>
+                <Image
+                  source={graphImageSource}
+                  style={{
+                    width: "100%",
+                    height: 256,
+                    borderRadius: 8,
+                    marginBottom: 24,
+                  }}
+                  resizeMode="contain"
+                />
+              </>
+            )}
+
             {principalCharacter && (
               <>
                 <Text variant="headlineMedium" style={{ marginBottom: 12 }}>
