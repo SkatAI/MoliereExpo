@@ -81,7 +81,8 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
         justifyContent: "center",
         alignItems: "center",
         marginVertical: 16,
-        gap: 16,
+        gap: 12,
+        paddingHorizontal: 16,
       }}
     >
       {!isFirstScene && (
@@ -90,12 +91,18 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
           onPress={handlePrevious}
           style={{
             borderColor: theme.colors.primary,
+            flex: 1,
+            maxWidth: 150,
           }}
           labelStyle={{
             color: theme.colors.primary,
+            fontSize: 14,
+          }}
+          contentStyle={{
+            paddingVertical: 4,
           }}
         >
-          Scène précédente
+          Précédente
         </Button>
       )}
 
@@ -105,9 +112,17 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
           onPress={handleNext}
           style={{
             backgroundColor: theme.colors.primary,
+            flex: 1,
+            maxWidth: 150,
+          }}
+          labelStyle={{
+            fontSize: 14,
+          }}
+          contentStyle={{
+            paddingVertical: 4,
           }}
         >
-          Scène suivante
+          Suivante
         </Button>
       )}
     </View>
