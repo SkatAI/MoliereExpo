@@ -36,10 +36,6 @@ const NavScroll: React.FC<NavScrollProps> = ({
     setIsOverflowing(overflow);
   }, [contentWidth, containerWidth, title, numbers]);
 
-  const currentIndex = selectedValue ? numbers.indexOf(selectedValue) : -1;
-  const isLeftDisabled = currentIndex <= 0;
-  const isRightDisabled = currentIndex >= numbers.length - 1;
-
   const getScrollPositionForIndex = useCallback(
     (index: number) => {
       if (containerWidth === 0 || contentWidth === 0) return 0;
@@ -59,32 +55,6 @@ const NavScroll: React.FC<NavScrollProps> = ({
     },
     [containerWidth, contentWidth, numbers.length],
   );
-
-  const handleLeftPress = () => {
-    if (!isLeftDisabled && currentIndex > 0) {
-      const prevValue = numbers[currentIndex - 1];
-      onChange(prevValue);
-
-      const scrollX = getScrollPositionForIndex(currentIndex - 1);
-      scrollViewRef.current?.scrollTo({
-        x: scrollX,
-        animated: true,
-      });
-    }
-  };
-
-  const handleRightPress = () => {
-    if (!isRightDisabled && currentIndex < numbers.length - 1) {
-      const nextValue = numbers[currentIndex + 1];
-      onChange(nextValue);
-
-      const scrollX = getScrollPositionForIndex(currentIndex + 1);
-      scrollViewRef.current?.scrollTo({
-        x: scrollX,
-        animated: true,
-      });
-    }
-  };
 
   // Show all numbers in ScrollView to enable scrolling
   const displayNumbers = numbers;

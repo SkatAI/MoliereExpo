@@ -10,6 +10,7 @@ import {
 } from "react-native-paper";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useThemeMode } from "../contexts/ThemeContext";
+import AutoScalingText from "./AutoScalingText";
 
 interface PlayAppBarProps {
   title: string;
@@ -150,7 +151,9 @@ export default function PlayAppBar({
     return (
       <Appbar.Header onLayout={onLayout}>
         {onBack && <Appbar.BackAction onPress={onBack} />}
-        <Appbar.Content title={title} />
+        <View style={{ flex: 1, paddingHorizontal: 16 }}>
+          <AutoScalingText variant="titleLarge">{title}</AutoScalingText>
+        </View>
         <SettingsMenu />
       </Appbar.Header>
     );
@@ -169,8 +172,8 @@ export default function PlayAppBar({
             flex: 2,
           }}
         >
-          <View style={{ paddingHorizontal: 8 }}>
-            <Text variant="titleLarge">{title}</Text>
+          <View style={{ paddingHorizontal: 8, flex: 1 }}>
+            <AutoScalingText variant="titleLarge">{title}</AutoScalingText>
           </View>
         </View>
 
@@ -207,8 +210,8 @@ export default function PlayAppBar({
             />
           )} */}
 
-          <View style={{ paddingHorizontal: 8 }}>
-            <Text variant="titleLarge">{title}</Text>
+          <View style={{ paddingHorizontal: 8, flex: 1 }}>
+            <AutoScalingText variant="titleLarge">{title}</AutoScalingText>
           </View>
 
           {/* KEEP this commented code */}
