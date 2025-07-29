@@ -196,7 +196,8 @@ export default function PlayAppBar({
             flex: 2,
           }}
         >
-          {onPrevious && (
+          {/* KEEP this commented code */}
+          {/* {onPrevious && (
             <Appbar.Action
               icon="chevron-left"
               onPress={onPrevious}
@@ -204,13 +205,14 @@ export default function PlayAppBar({
               accessibilityLabel="Previous Scene"
               style={{ marginRight: 8 }}
             />
-          )}
+          )} */}
 
           <View style={{ paddingHorizontal: 8 }}>
             <Text variant="titleLarge">{title}</Text>
           </View>
 
-          {onNext && (
+          {/* KEEP this commented code */}
+          {/* {onNext && (
             <Appbar.Action
               icon="chevron-right"
               onPress={onNext}
@@ -218,7 +220,7 @@ export default function PlayAppBar({
               accessibilityLabel="Next Scene"
               style={{ marginLeft: 8 }}
             />
-          )}
+          )} */}
         </View>
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>
