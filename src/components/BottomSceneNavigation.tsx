@@ -101,7 +101,6 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
           onPress={handlePrevious}
           style={{
             borderColor: theme.colors.primary,
-            flex: 1,
             maxWidth: 150,
           }}
           labelStyle={{
@@ -122,7 +121,6 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
           onPress={handleNext}
           style={{
             backgroundColor: theme.colors.primary,
-            flex: 1,
             maxWidth: 150,
           }}
           labelStyle={{
