@@ -5,9 +5,7 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { View, Animated, ScrollView } from "react-native";
-import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import { runOnJS } from "react-native-reanimated";
+import { View, ScrollView } from "react-native";
 import {
   Surface,
   Text,
@@ -28,7 +26,7 @@ import { useSceneData } from "../hooks/useSceneData";
 import { useSceneNavigation } from "../hooks/useSceneNavigation";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
-import VerseList from "../components/VerseList";
+import VerseList, { VerseListRef } from "../components/VerseList";
 import BottomSceneNavigation from "../components/BottomSceneNavigation";
 import SceneSummary from "../components/SceneSummary";
 
@@ -46,6 +44,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const { play } = route.params;
   const targetAct = (route.params as any)?.targetAct;
   const targetScene = (route.params as any)?.targetScene;
+  const targetVerse = (route.params as any)?.targetVerse;
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const insets = useSafeAreaInsets();
   const theme = useTheme();
@@ -53,6 +52,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   // Bottom sheet state
   const bottomSheetRef = useRef<BottomSheet>(null);
   const scrollViewRef = useRef<ScrollView>(null);
+  const verseListRef = useRef<VerseListRef>(null);
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(
     null,
   );
@@ -111,6 +111,10 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   );
 
   const [appBarHeight, setAppBarHeight] = useState(48);
+  const [hasNavigatedToVerse, setHasNavigatedToVerse] = useState(false);
+  const [highlightedVerseId, setHighlightedVerseId] = useState<
+    number | undefined
+  >();
 
   const onAppBarLayout = useCallback((e: any) => {
     setAppBarHeight(e.nativeEvent.layout.height);
@@ -127,44 +131,42 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
   // Handle deep navigation from verse references
   useEffect(() => {
-    if (targetAct && targetScene && sceneNav && !loading) {
+    if (
+      targetAct &&
+      targetScene &&
+      sceneNav &&
+      !loading &&
+      !hasNavigatedToVerse
+    ) {
       // Navigate to the specified act and scene
       sceneNav.goToScene(targetAct, targetScene);
+      setHasNavigatedToVerse(true);
+
+      // If we have a target verse, scroll to it after scene loads
+      if (targetVerse) {
+        // Wait for scene to load and render, then scroll to verse
+        setTimeout(() => {
+          verseListRef.current?.scrollToVerse(targetVerse);
+          setHighlightedVerseId(targetVerse);
+
+          // Remove highlight after 5 seconds
+          setTimeout(() => {
+            setHighlightedVerseId(undefined);
+          }, 5000);
+        }, 500);
+      }
     }
-  }, [targetAct, targetScene, sceneNav, loading]);
+  }, [
+    targetAct,
+    targetScene,
+    targetVerse,
+    sceneNav,
+    loading,
+    hasNavigatedToVerse,
+  ]);
 
-  // Handle swipe gestures for scene navigation
-  const panGesture = useMemo(
-    () =>
-      Gesture.Pan()
-        .activeOffsetX([-10, 10])
-        .failOffsetY([-50, 50])
-        .onEnd((event) => {
-          "worklet";
-          const { translationX, velocityX } = event;
-          const swipeThreshold = 80;
-          const velocityThreshold = 300;
-
-          // Right swipe (previous scene)
-          if (
-            (translationX > swipeThreshold || velocityX > velocityThreshold) &&
-            !sceneNav.isFirstScene
-          ) {
-            // Use runOnJS for React state updates
-            runOnJS(sceneNav.goToPrevious)();
-          }
-          // Left swipe (next scene)
-          else if (
-            (translationX < -swipeThreshold ||
-              velocityX < -velocityThreshold) &&
-            !sceneNav.isLastScene
-          ) {
-            // Use runOnJS for React state updates
-            runOnJS(sceneNav.goToNext)();
-          }
-        }),
-    [sceneNav],
-  );
+  // Swipe gestures temporarily disabled to fix scroll issues
+  // TODO: Re-implement swipe navigation without blocking scroll
 
   if (loading) {
     return (
@@ -203,47 +205,51 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       />
 
       {selectedAct && currentActScenes.length > 0 ? (
-        <GestureDetector gesture={panGesture}>
-          <Animated.ScrollView
-            ref={scrollViewRef}
-            style={{
-              flex: 1,
-              marginTop: 48,
-            }}
-            contentContainerStyle={{
-              padding: 16,
-              paddingBottom: 32,
-            }}
-            showsVerticalScrollIndicator={true}
-          >
-            {currentActScenes[selectedScene] && (
-              <>
-                {verses.length > 0 && (
-                  <View style={{ marginBottom: 0 }}>
-                    <CharacterAvatars
-                      playKey={play.play_key}
-                      verses={verses}
-                      onCharacterPress={handleCharacterPress}
-                    />
-                  </View>
-                )}
+        <ScrollView
+          ref={scrollViewRef}
+          style={{
+            flex: 1,
+            marginTop: 48,
+          }}
+          contentContainerStyle={{
+            padding: 16,
+            paddingBottom: 32,
+          }}
+          showsVerticalScrollIndicator={true}
+        >
+          {currentActScenes[selectedScene] && (
+            <>
+              {verses.length > 0 && (
+                <View style={{ marginBottom: 0 }}>
+                  <CharacterAvatars
+                    playKey={play.play_key}
+                    verses={verses}
+                    onCharacterPress={handleCharacterPress}
+                  />
+                </View>
+              )}
 
-                <SceneSummary scene={currentActScenes[selectedScene]} />
+              <SceneSummary scene={currentActScenes[selectedScene]} />
 
-                <Divider style={{ marginBottom: 16 }} />
+              <Divider style={{ marginBottom: 16 }} />
 
-                <VerseList loading={false} verses={verses} />
+              <VerseList
+                ref={verseListRef}
+                loading={false}
+                verses={verses}
+                highlightedVerseId={highlightedVerseId}
+                parentScrollViewRef={scrollViewRef}
+              />
 
-                <BottomSceneNavigation
-                  onPrevious={sceneNav.goToPrevious}
-                  onNext={sceneNav.goToNext}
-                  isFirstScene={sceneNav.isFirstScene}
-                  isLastScene={sceneNav.isLastScene}
-                />
-              </>
-            )}
-          </Animated.ScrollView>
-        </GestureDetector>
+              <BottomSceneNavigation
+                onPrevious={sceneNav.goToPrevious}
+                onNext={sceneNav.goToNext}
+                isFirstScene={sceneNav.isFirstScene}
+                isLastScene={sceneNav.isLastScene}
+              />
+            </>
+          )}
+        </ScrollView>
       ) : (
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}

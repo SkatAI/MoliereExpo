@@ -11,6 +11,7 @@ type RootStackParamList = {
     play: Play;
     targetAct?: number;
     targetScene?: number;
+    targetVerse?: number;
   };
 };
 
@@ -32,12 +33,13 @@ export default function ClickableText({
 
   const segments = splitTextWithVerseReferences(text);
 
-  const handleVerseClick = (act: number, scene: number) => {
-    // Navigate to Scenes screen with target act and scene
+  const handleVerseClick = (act: number, scene: number, verse: number) => {
+    // Navigate to Scenes screen with target act, scene, and verse
     navigation.navigate("Scenes", {
       play,
       targetAct: act,
       targetScene: scene,
+      targetVerse: verse,
     });
   };
 
@@ -63,7 +65,11 @@ export default function ClickableText({
                 textDecorationLine: "underline",
               }}
               onPress={() =>
-                handleVerseClick(segment.reference.act, segment.reference.scene)
+                handleVerseClick(
+                  segment.reference.act,
+                  segment.reference.scene,
+                  segment.reference.verse,
+                )
               }
             >
               {segment.text}
