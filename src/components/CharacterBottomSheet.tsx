@@ -1,18 +1,19 @@
 import React, { forwardRef, useCallback } from "react";
 import BottomSheet, { BottomSheetScrollView } from "@gorhom/bottom-sheet";
 import { useTheme } from "react-native-paper";
-import { Character } from "../types";
+import { Character, Play } from "../types";
 import CharacterCard from "./CharacterCard";
 
 interface CharacterBottomSheetProps {
   snapPoints: string[];
   selectedCharacter: Character | null;
+  play?: Play;
   onClose: () => void;
   onChange: (index: number) => void;
 }
 
 const CharacterBottomSheet = forwardRef<BottomSheet, CharacterBottomSheetProps>(
-  ({ snapPoints, selectedCharacter, onClose, onChange }, ref) => {
+  ({ snapPoints, selectedCharacter, play, onClose, onChange }, ref) => {
     const theme = useTheme();
 
     const handleClosePress = useCallback(() => {
@@ -46,6 +47,7 @@ const CharacterBottomSheet = forwardRef<BottomSheet, CharacterBottomSheetProps>(
           {selectedCharacter && (
             <CharacterCard
               character={selectedCharacter}
+              play={play}
               onClose={handleClosePress}
             />
           )}

@@ -1,16 +1,19 @@
 import React from "react";
 import { View, Image } from "react-native";
 import { Card, Text } from "react-native-paper";
-import { Character } from "../types";
+import { Character, Play } from "../types";
 import { getCharacterImageSource } from "../assets/imageMap";
+import ClickableText from "./ClickableText";
 
 interface CharacterCardProps {
   character: Character;
+  play?: Play;
   onClose?: () => void;
 }
 
 export default function CharacterCard({
   character,
+  play,
   onClose,
 }: CharacterCardProps) {
   const imageSource = getCharacterImageSource(character.slug);
@@ -42,12 +45,21 @@ export default function CharacterCard({
         >
           {character.bio}
         </Text>
-        <Text
-          variant="bodyMedium"
-          style={{ textAlign: "left", marginTop: 4, marginBottom: 8 }}
-        >
-          {character.long_bio}
-        </Text>
+        {play ? (
+          <ClickableText
+            text={character.long_bio}
+            play={play}
+            variant="bodyMedium"
+            style={{ textAlign: "left", marginTop: 4, marginBottom: 8 }}
+          />
+        ) : (
+          <Text
+            variant="bodyMedium"
+            style={{ textAlign: "left", marginTop: 4, marginBottom: 8 }}
+          >
+            {character.long_bio}
+          </Text>
+        )}
       </Card.Content>
     </Card>
   );

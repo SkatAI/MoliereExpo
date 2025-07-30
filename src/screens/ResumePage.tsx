@@ -5,6 +5,7 @@ import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import BottomBar from "../components/BottomBar";
 import PlayAppBar from "../components/PlayAppBar";
+import ClickableText from "../components/ClickableText";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayImageSource } from "../assets/imageMap";
 
@@ -47,15 +48,15 @@ export default function ResumePage({ navigation, route }: ResumePageProps) {
             }}
           />
         )}
-        <Text
+        <ClickableText
+          text={play.detailed_summary || "Résumé non disponible"}
+          play={play}
+          variant="bodyMedium"
           style={{
             paddingHorizontal: 16,
             paddingTop: 16,
           }}
-          variant="bodyMedium"
-        >
-          {play.detailed_summary || "Résumé non disponible"}
-        </Text>
+        />
       </ScrollView>
 
       <BottomBar

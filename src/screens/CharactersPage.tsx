@@ -5,6 +5,7 @@ import { StackScreenProps } from "@react-navigation/stack";
 import { Play, Character } from "../types";
 import BottomBar from "../components/BottomBar";
 import CharacterCard from "../components/CharacterCard";
+import ClickableText from "../components/ClickableText";
 import PlayAppBar from "../components/PlayAppBar";
 import ZoomableImage from "../components/ZoomableImage";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
@@ -107,7 +108,7 @@ export default function CharactersPage({
                 <Text variant="headlineMedium" style={{ marginBottom: 12 }}>
                   Le personnage principal
                 </Text>
-                <CharacterCard character={principalCharacter} />
+                <CharacterCard character={principalCharacter} play={play} />
               </>
             )}
 
@@ -123,7 +124,11 @@ export default function CharactersPage({
                   Les principaux personnages
                 </Text>
                 {featuredCharacters.map((character) => (
-                  <CharacterCard key={character.id} character={character} />
+                  <CharacterCard
+                    key={character.id}
+                    character={character}
+                    play={play}
+                  />
                 ))}
               </>
             )}
@@ -167,12 +172,12 @@ export default function CharactersPage({
                           >
                             {character.name || ""}
                           </Text>
-                          <Text
+                          <ClickableText
+                            text={character.long_bio || ""}
+                            play={play}
                             variant="bodyMedium"
                             style={{ textAlign: "left" }}
-                          >
-                            {character.long_bio || ""}
-                          </Text>
+                          />
                         </View>
                       </View>
                       {index < otherCharacters.length - 1 && <Divider />}

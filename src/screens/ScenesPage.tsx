@@ -44,6 +44,8 @@ type ScenesPageProps = StackScreenProps<RootStackParamList, "Scenes">;
 
 export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const { play } = route.params;
+  const targetAct = (route.params as any)?.targetAct;
+  const targetScene = (route.params as any)?.targetScene;
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const insets = useSafeAreaInsets();
   const theme = useTheme();
@@ -122,6 +124,14 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       currentBottomSheet?.close();
     };
   }, []);
+
+  // Handle deep navigation from verse references
+  useEffect(() => {
+    if (targetAct && targetScene && sceneNav && !loading) {
+      // Navigate to the specified act and scene
+      sceneNav.goToScene(targetAct, targetScene);
+    }
+  }, [targetAct, targetScene, sceneNav, loading]);
 
   // Handle swipe gestures for scene navigation
   const panGesture = useMemo(
@@ -282,6 +292,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         ref={bottomSheetRef}
         snapPoints={snapPoints}
         selectedCharacter={selectedCharacter}
+        play={play}
         onClose={handleCloseBottomSheet}
         onChange={handleBottomSheetChange}
       />
