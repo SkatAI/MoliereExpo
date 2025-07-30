@@ -111,7 +111,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   );
 
   const [appBarHeight, setAppBarHeight] = useState(48);
-  const [hasNavigatedToVerse, setHasNavigatedToVerse] = useState(false);
+  const [lastNavigationKey, setLastNavigationKey] = useState<string>("");
   const [highlightedVerseId, setHighlightedVerseId] = useState<
     number | undefined
   >();
@@ -129,40 +129,58 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     };
   }, []);
 
-  // Handle deep navigation from verse references
+  // Generate unique key for this navigation
+  const currentNavigationKey = `${targetAct || ""}-${targetScene || ""}-${targetVerse || ""}`;
+
+  // Handle scene navigation (act/scene)
   useEffect(() => {
     if (
       targetAct &&
       targetScene &&
       sceneNav &&
       !loading &&
-      !hasNavigatedToVerse
+      currentNavigationKey !== lastNavigationKey
     ) {
       // Navigate to the specified act and scene
       sceneNav.goToScene(targetAct, targetScene);
-      setHasNavigatedToVerse(true);
-
-      // If we have a target verse, scroll to it after scene loads
-      if (targetVerse) {
-        // Wait for scene to load and render, then scroll to verse
-        setTimeout(() => {
-          verseListRef.current?.scrollToVerse(targetVerse);
-          setHighlightedVerseId(targetVerse);
-
-          // Remove highlight after 5 seconds
-          setTimeout(() => {
-            setHighlightedVerseId(undefined);
-          }, 5000);
-        }, 500);
-      }
+      setLastNavigationKey(currentNavigationKey);
     }
   }, [
     targetAct,
     targetScene,
-    targetVerse,
     sceneNav,
     loading,
-    hasNavigatedToVerse,
+    currentNavigationKey,
+    lastNavigationKey,
+  ]);
+
+  // Handle verse scrolling (separate effect)
+  useEffect(() => {
+    if (
+      targetVerse &&
+      verses.length > 0 &&
+      currentNavigationKey !== lastNavigationKey &&
+      targetAct &&
+      targetScene
+    ) {
+      // Wait for verses to render, then scroll to verse
+      setTimeout(() => {
+        verseListRef.current?.scrollToVerse(targetVerse);
+        setHighlightedVerseId(targetVerse);
+
+        // Remove highlight after 5 seconds
+        setTimeout(() => {
+          setHighlightedVerseId(undefined);
+        }, 5000);
+      }, 100);
+    }
+  }, [
+    targetVerse,
+    verses.length,
+    currentNavigationKey,
+    lastNavigationKey,
+    targetAct,
+    targetScene,
   ]);
 
   // Swipe gestures temporarily disabled to fix scroll issues
