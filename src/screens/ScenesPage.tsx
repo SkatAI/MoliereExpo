@@ -6,6 +6,7 @@ import React, {
   useEffect,
 } from "react";
 import { View, ScrollView } from "react-native";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import {
   Surface,
   Text,
@@ -183,8 +184,34 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     targetScene,
   ]);
 
-  // Swipe gestures temporarily disabled to fix scroll issues
-  // TODO: Re-implement swipe navigation without blocking scroll
+  // Pan gesture for swipe navigation (only horizontal)
+  const panGesture = useMemo(() => {
+    return Gesture.Pan()
+      .onEnd((event) => {
+        const { translationX, velocityX } = event;
+        const threshold = 50;
+        const velocityThreshold = 500;
+
+        // Only trigger on significant horizontal movement
+        if (
+          Math.abs(translationX) > threshold ||
+          Math.abs(velocityX) > velocityThreshold
+        ) {
+          if (translationX > 0 || velocityX > 0) {
+            // Swipe right - go to previous scene
+            if (!sceneNav.isFirstScene) {
+              sceneNav.goToPrevious();
+            }
+          } else {
+            // Swipe left - go to next scene
+            if (!sceneNav.isLastScene) {
+              sceneNav.goToNext();
+            }
+          }
+        }
+      })
+      .runOnJS(true);
+  }, [sceneNav]);
 
   if (loading) {
     return (
@@ -223,51 +250,53 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       />
 
       {selectedAct && currentActScenes.length > 0 ? (
-        <ScrollView
-          ref={scrollViewRef}
-          style={{
-            flex: 1,
-            marginTop: 48,
-          }}
-          contentContainerStyle={{
-            padding: 16,
-            paddingBottom: 32,
-          }}
-          showsVerticalScrollIndicator={true}
-        >
-          {currentActScenes[selectedScene] && (
-            <>
-              {verses.length > 0 && (
-                <View style={{ marginBottom: 0 }}>
-                  <CharacterAvatars
-                    playKey={play.play_key}
-                    verses={verses}
-                    onCharacterPress={handleCharacterPress}
-                  />
-                </View>
-              )}
+        <GestureDetector gesture={panGesture}>
+          <ScrollView
+            ref={scrollViewRef}
+            style={{
+              flex: 1,
+              marginTop: 48,
+            }}
+            contentContainerStyle={{
+              padding: 16,
+              paddingBottom: 32,
+            }}
+            showsVerticalScrollIndicator={true}
+          >
+            {currentActScenes[selectedScene] && (
+              <>
+                {verses.length > 0 && (
+                  <View style={{ marginBottom: 0 }}>
+                    <CharacterAvatars
+                      playKey={play.play_key}
+                      verses={verses}
+                      onCharacterPress={handleCharacterPress}
+                    />
+                  </View>
+                )}
 
-              <SceneSummary scene={currentActScenes[selectedScene]} />
+                <SceneSummary scene={currentActScenes[selectedScene]} />
 
-              <Divider style={{ marginBottom: 16 }} />
+                <Divider style={{ marginBottom: 16 }} />
 
-              <VerseList
-                ref={verseListRef}
-                loading={false}
-                verses={verses}
-                highlightedVerseId={highlightedVerseId}
-                parentScrollViewRef={scrollViewRef}
-              />
+                <VerseList
+                  ref={verseListRef}
+                  loading={false}
+                  verses={verses}
+                  highlightedVerseId={highlightedVerseId}
+                  parentScrollViewRef={scrollViewRef}
+                />
 
-              <BottomSceneNavigation
-                onPrevious={sceneNav.goToPrevious}
-                onNext={sceneNav.goToNext}
-                isFirstScene={sceneNav.isFirstScene}
-                isLastScene={sceneNav.isLastScene}
-              />
-            </>
-          )}
-        </ScrollView>
+                <BottomSceneNavigation
+                  onPrevious={sceneNav.goToPrevious}
+                  onNext={sceneNav.goToNext}
+                  isFirstScene={sceneNav.isFirstScene}
+                  isLastScene={sceneNav.isLastScene}
+                />
+              </>
+            )}
+          </ScrollView>
+        </GestureDetector>
       ) : (
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
