@@ -25,6 +25,7 @@ import CharacterBottomSheet from "../components/CharacterBottomSheet";
 import PlayAppBar from "../components/PlayAppBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { useSceneData } from "../hooks/useSceneData";
+import { useSceneNavigation } from "../hooks/useSceneNavigation";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList from "../components/VerseList";
@@ -98,6 +99,15 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     handleSceneChange,
   } = useSceneData(play.play_key);
 
+  const sceneNav = useSceneNavigation(
+    scenes,
+    selectedAct,
+    selectedScene,
+    handleActChange,
+    handleSceneChange,
+    scrollToTop,
+  );
+
   const [appBarHeight, setAppBarHeight] = useState(48);
 
   const onAppBarLayout = useCallback((e: any) => {
@@ -112,92 +122,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       currentBottomSheet?.close();
     };
   }, []);
-
-  // Get current scene in the context of all scenes in the play (memoized)
-  const getCurrentGlobalSceneIndex = useMemo(() => {
-    if (!selectedAct) return -1;
-
-    let globalIndex = 0;
-    for (const scene of scenes) {
-      if (scene.act === selectedAct && scene.scene === selectedScene + 1) {
-        return globalIndex;
-      }
-      globalIndex++;
-    }
-    return -1;
-  }, [scenes, selectedAct, selectedScene]);
-
-  const currentGlobalIndex = getCurrentGlobalSceneIndex;
-  const isFirstScene = currentGlobalIndex <= 0;
-  const isLastScene = currentGlobalIndex >= scenes.length - 1;
-
-  // Calculate progress for scene-by-scene reading
-  const progress =
-    scenes.length > 0 ? (currentGlobalIndex + 1) / scenes.length : 0;
-
-  // Memoize filtered scenes to avoid repeated computation
-  const scenesByAct = useMemo(() => {
-    const grouped = new Map();
-    scenes.forEach((scene) => {
-      if (!grouped.has(scene.act)) {
-        grouped.set(scene.act, []);
-      }
-      grouped.get(scene.act).push(scene);
-    });
-    return grouped;
-  }, [scenes]);
-
-  const handlePrevious = useCallback(() => {
-    if (isFirstScene) return;
-
-    const prevScene = scenes[currentGlobalIndex - 1];
-    if (prevScene) {
-      // If different act, change act first
-      if (prevScene.act !== selectedAct) {
-        handleActChange(prevScene.act);
-      }
-      // Find the scene index within that act using memoized scenes
-      const actScenes = scenesByAct.get(prevScene.act) || [];
-      const sceneIndex = actScenes.findIndex(
-        (s: any) => s.scene === prevScene.scene,
-      );
-      handleSceneChange(sceneIndex);
-    }
-  }, [
-    isFirstScene,
-    scenes,
-    currentGlobalIndex,
-    selectedAct,
-    handleActChange,
-    handleSceneChange,
-    scenesByAct,
-  ]);
-
-  const handleNext = useCallback(() => {
-    if (isLastScene) return;
-
-    const nextScene = scenes[currentGlobalIndex + 1];
-    if (nextScene) {
-      // If different act, change act first
-      if (nextScene.act !== selectedAct) {
-        handleActChange(nextScene.act);
-      }
-      // Find the scene index within that act using memoized scenes
-      const actScenes = scenesByAct.get(nextScene.act) || [];
-      const sceneIndex = actScenes.findIndex(
-        (s: any) => s.scene === nextScene.scene,
-      );
-      handleSceneChange(sceneIndex);
-    }
-  }, [
-    isLastScene,
-    scenes,
-    currentGlobalIndex,
-    selectedAct,
-    handleActChange,
-    handleSceneChange,
-    scenesByAct,
-  ]);
 
   // Handle swipe gestures for scene navigation
   const panGesture = useMemo(
@@ -214,22 +138,22 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           // Right swipe (previous scene)
           if (
             (translationX > swipeThreshold || velocityX > velocityThreshold) &&
-            !isFirstScene
+            !sceneNav.isFirstScene
           ) {
             // Use runOnJS for React state updates
-            runOnJS(handlePrevious)();
+            runOnJS(sceneNav.goToPrevious)();
           }
           // Left swipe (next scene)
           else if (
             (translationX < -swipeThreshold ||
               velocityX < -velocityThreshold) &&
-            !isLastScene
+            !sceneNav.isLastScene
           ) {
             // Use runOnJS for React state updates
-            runOnJS(handleNext)();
+            runOnJS(sceneNav.goToNext)();
           }
         }),
-    [handlePrevious, handleNext, isFirstScene, isLastScene],
+    [sceneNav],
   );
 
   if (loading) {
@@ -261,11 +185,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         title={play.title}
         variant="navigation"
         onLayout={onAppBarLayout}
-        onPrevious={handlePrevious}
-        onNext={handleNext}
+        onPrevious={sceneNav.goToPrevious}
+        onNext={sceneNav.goToNext}
         onSettings={() => {}}
-        isPreviousDisabled={isFirstScene}
-        isNextDisabled={isLastScene}
+        isPreviousDisabled={sceneNav.isFirstScene}
+        isNextDisabled={sceneNav.isLastScene}
       />
 
       {selectedAct && currentActScenes.length > 0 ? (
@@ -301,12 +225,10 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                 <VerseList loading={false} verses={verses} />
 
                 <BottomSceneNavigation
-                  scenes={scenes}
-                  selectedAct={selectedAct}
-                  selectedScene={selectedScene}
-                  onActChange={handleActChange}
-                  onSceneChange={handleSceneChange}
-                  onScrollToTop={scrollToTop}
+                  onPrevious={sceneNav.goToPrevious}
+                  onNext={sceneNav.goToNext}
+                  isFirstScene={sceneNav.isFirstScene}
+                  isLastScene={sceneNav.isLastScene}
                 />
               </>
             )}
@@ -335,11 +257,13 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           scenes={scenes}
           selectedAct={selectedAct}
           selectedScene={selectedScene}
-          onActChange={handleActChange}
-          onSceneChange={handleSceneChange}
+          onActChange={(act) => sceneNav.goToScene(act)}
+          onSceneChange={(sceneIndex) =>
+            sceneNav.goToSceneIndex(selectedAct!, sceneIndex)
+          }
         />
         <ProgressBar
-          progress={progress}
+          progress={sceneNav.progress}
           style={{
             backgroundColor: theme.colors.surfaceVariant,
           }}

@@ -1,88 +1,21 @@
 import React from "react";
 import { View } from "react-native";
 import { Button, useTheme } from "react-native-paper";
-import { Scene } from "../types";
 
 interface BottomSceneNavigationProps {
-  scenes: Scene[];
-  selectedAct: number | null;
-  selectedScene: number;
-  onActChange: (act: number) => void;
-  onSceneChange: (sceneIndex: number) => void;
-  onScrollToTop?: () => void;
+  onPrevious: () => void;
+  onNext: () => void;
+  isFirstScene: boolean;
+  isLastScene: boolean;
 }
 
 const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
-  scenes,
-  selectedAct,
-  selectedScene,
-  onActChange,
-  onSceneChange,
-  onScrollToTop,
+  onPrevious,
+  onNext,
+  isFirstScene,
+  isLastScene,
 }) => {
   const theme = useTheme();
-
-  // Get current scene in the context of all scenes in the play
-  const getCurrentGlobalSceneIndex = () => {
-    if (!selectedAct) return -1;
-
-    let globalIndex = 0;
-    for (const scene of scenes) {
-      if (scene.act === selectedAct && scene.scene === selectedScene + 1) {
-        return globalIndex;
-      }
-      globalIndex++;
-    }
-    return -1;
-  };
-
-  const currentGlobalIndex = getCurrentGlobalSceneIndex();
-  const isFirstScene = currentGlobalIndex <= 0;
-  const isLastScene = currentGlobalIndex >= scenes.length - 1;
-
-  const handlePrevious = () => {
-    if (isFirstScene) return;
-
-    const prevScene = scenes[currentGlobalIndex - 1];
-    if (prevScene) {
-      // If different act, change act first
-      if (prevScene.act !== selectedAct) {
-        onActChange(prevScene.act);
-      }
-      // Find the scene index within that act
-      const actScenes = scenes.filter((s) => s.act === prevScene.act);
-      const sceneIndex = actScenes.findIndex(
-        (s) => s.scene === prevScene.scene,
-      );
-      onSceneChange(sceneIndex);
-      // Scroll to top after scene change
-      setTimeout(() => {
-        onScrollToTop?.();
-      }, 100);
-    }
-  };
-
-  const handleNext = () => {
-    if (isLastScene) return;
-
-    const nextScene = scenes[currentGlobalIndex + 1];
-    if (nextScene) {
-      // If different act, change act first
-      if (nextScene.act !== selectedAct) {
-        onActChange(nextScene.act);
-      }
-      // Find the scene index within that act
-      const actScenes = scenes.filter((s) => s.act === nextScene.act);
-      const sceneIndex = actScenes.findIndex(
-        (s) => s.scene === nextScene.scene,
-      );
-      onSceneChange(sceneIndex);
-      // Scroll to top after scene change
-      setTimeout(() => {
-        onScrollToTop?.();
-      }, 100);
-    }
-  };
 
   return (
     <View
@@ -98,7 +31,7 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
       {!isFirstScene && (
         <Button
           mode="outlined"
-          onPress={handlePrevious}
+          onPress={onPrevious}
           style={{
             borderColor: theme.colors.primary,
             maxWidth: 150,
@@ -118,7 +51,7 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
       {!isLastScene && (
         <Button
           mode="contained"
-          onPress={handleNext}
+          onPress={onNext}
           style={{
             backgroundColor: theme.colors.primary,
             maxWidth: 150,
