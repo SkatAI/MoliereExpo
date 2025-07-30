@@ -51,6 +51,7 @@ export default function CharacterCard({
             play={play}
             variant="bodyMedium"
             style={{ textAlign: "left", marginTop: 4, marginBottom: 8 }}
+            onNavigate={onClose}
           />
         ) : (
           <Text

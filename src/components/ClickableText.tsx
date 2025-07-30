@@ -20,6 +20,7 @@ interface ClickableTextProps {
   play: Play;
   variant?: "headlineSmall" | "titleLarge" | "bodyLarge" | "bodyMedium";
   style?: any;
+  onNavigate?: () => void;
 }
 
 export default function ClickableText({
@@ -27,6 +28,7 @@ export default function ClickableText({
   play,
   variant = "bodyMedium",
   style,
+  onNavigate,
 }: ClickableTextProps) {
   const theme = useTheme();
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -34,6 +36,9 @@ export default function ClickableText({
   const segments = splitTextWithVerseReferences(text);
 
   const handleVerseClick = (act: number, scene: number, verse: number) => {
+    // Call onNavigate callback if provided (e.g., to close bottom sheet)
+    onNavigate?.();
+
     // Navigate to Scenes screen with target act, scene, and verse
     navigation.navigate("Scenes", {
       play,
