@@ -52,7 +52,7 @@ export default function ResumePage({ navigation, route }: ResumePageProps) {
             paddingHorizontal: 16,
             paddingTop: 16,
           }}
-          variant="bodyLarge"
+          variant="bodyMedium"
         >
           {play.detailed_summary || "Résumé non disponible"}
         </Text>

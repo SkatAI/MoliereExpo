@@ -37,6 +37,7 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 5 }) => {
     titleText: {
       flex: 1,
       paddingBottom: 4,
+      color: theme.colors.primary,
     },
     toggleButton: {
       margin: 0,
