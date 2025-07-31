@@ -13,7 +13,7 @@ interface VerseListProps {
   verses: Verse[];
   loading: boolean;
   highlightedVerseId?: number;
-  parentScrollViewRef?: React.RefObject<ScrollView>;
+  parentScrollViewRef?: React.RefObject<ScrollView | null>;
 }
 
 export interface VerseListRef {

@@ -50,7 +50,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
 
-
   console.log("targetAct", targetAct);
   console.log("targetScene", targetScene);
   console.log("targetVerse", targetVerse);

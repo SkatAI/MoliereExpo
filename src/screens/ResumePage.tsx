@@ -1,6 +1,6 @@
 import React from "react";
 import { ScrollView, Image, Dimensions } from "react-native";
-import { Surface, Text } from "react-native-paper";
+import { Surface } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import BottomBar from "../components/BottomBar";

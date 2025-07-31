@@ -1,5 +1,4 @@
 import React from "react";
-import { View, TouchableOpacity } from "react-native";
 import { Text, useTheme } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -71,9 +70,9 @@ export default function ClickableText({
               }}
               onPress={() =>
                 handleVerseClick(
-                  segment.reference.act,
-                  segment.reference.scene,
-                  segment.reference.verse,
+                  segment.reference!.act,
+                  segment.reference!.scene,
+                  segment.reference!.verse,
                 )
               }
             >
