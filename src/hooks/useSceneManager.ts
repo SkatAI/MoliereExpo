@@ -53,6 +53,67 @@ export function useSceneManager(
     currentSceneKeyRef.current = currentSceneKey;
   }, [currentSceneKey]);
 
+  // Navigate to specific scene
+  const navigateToScene = useCallback(
+    async (act: number, scene: number) => {
+      const newKey = `${act}-${scene}`;
+      console.log(
+        "🎭 [navigateToScene] Called with act:",
+        act,
+        "scene:",
+        scene,
+      );
+      console.log(
+        "🎭 [navigateToScene] Current key:",
+        currentSceneKeyRef.current,
+        "New key:",
+        newKey,
+      );
+
+      if (newKey === currentSceneKeyRef.current) {
+        console.log("🎭 [navigateToScene] Same scene, skipping navigation");
+        return;
+      }
+
+      // Verify scene exists using ref to avoid dependency
+      const sceneExists = scenesRef.current.some(
+        (s) => s.act === act && s.scene === scene,
+      );
+      console.log(
+        "🎭 [navigateToScene] Scene exists:",
+        sceneExists,
+        "Total scenes:",
+        scenesRef.current.length,
+      );
+
+      if (!sceneExists) {
+        console.warn(
+          `🎭 [navigateToScene] Scene ${act}-${scene} does not exist`,
+        );
+        return;
+      }
+
+      console.log("🎭 [navigateToScene] Setting new currentSceneKey:", newKey);
+      setCurrentSceneKey(newKey);
+      setVerses([]); // Clear verses while loading new ones
+
+      // Save reading position (convert to 0-based index for backward compatibility)
+      const actScenes = scenesRef.current.filter((s) => s.act === act);
+      const sceneIndex = actScenes.findIndex((s) => s.scene === scene);
+      console.log(
+        "🎭 [navigateToScene] Saving position - act:",
+        act,
+        "sceneIndex:",
+        sceneIndex,
+      );
+
+      if (sceneIndex >= 0) {
+        await saveReadingPosition(playKey, { act, scene: sceneIndex });
+      }
+    },
+    [playKey],
+  );
+
   // Handle changes in deeplink options
   useEffect(() => {
     const hasOptionsChanged =
@@ -293,67 +354,6 @@ export function useSceneManager(
 
     loadVerses();
   }, [playKey, currentAct, currentSceneNumber, getAbortController]);
-
-  // Navigate to specific scene
-  const navigateToScene = useCallback(
-    async (act: number, scene: number) => {
-      const newKey = `${act}-${scene}`;
-      console.log(
-        "🎭 [navigateToScene] Called with act:",
-        act,
-        "scene:",
-        scene,
-      );
-      console.log(
-        "🎭 [navigateToScene] Current key:",
-        currentSceneKeyRef.current,
-        "New key:",
-        newKey,
-      );
-
-      if (newKey === currentSceneKeyRef.current) {
-        console.log("🎭 [navigateToScene] Same scene, skipping navigation");
-        return;
-      }
-
-      // Verify scene exists using ref to avoid dependency
-      const sceneExists = scenesRef.current.some(
-        (s) => s.act === act && s.scene === scene,
-      );
-      console.log(
-        "🎭 [navigateToScene] Scene exists:",
-        sceneExists,
-        "Total scenes:",
-        scenesRef.current.length,
-      );
-
-      if (!sceneExists) {
-        console.warn(
-          `🎭 [navigateToScene] Scene ${act}-${scene} does not exist`,
-        );
-        return;
-      }
-
-      console.log("🎭 [navigateToScene] Setting new currentSceneKey:", newKey);
-      setCurrentSceneKey(newKey);
-      setVerses([]); // Clear verses while loading new ones
-
-      // Save reading position (convert to 0-based index for backward compatibility)
-      const actScenes = scenesRef.current.filter((s) => s.act === act);
-      const sceneIndex = actScenes.findIndex((s) => s.scene === scene);
-      console.log(
-        "🎭 [navigateToScene] Saving position - act:",
-        act,
-        "sceneIndex:",
-        sceneIndex,
-      );
-
-      if (sceneIndex >= 0) {
-        await saveReadingPosition(playKey, { act, scene: sceneIndex });
-      }
-    },
-    [playKey],
-  );
 
   // Navigate to previous scene
   const navigateToPrevious = useCallback(() => {
