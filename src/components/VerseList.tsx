@@ -8,6 +8,8 @@ import { View, TouchableOpacity, ScrollView } from "react-native";
 import { ActivityIndicator, Text, useTheme } from "react-native-paper";
 import { Verse } from "../types";
 import { useLimitedSet } from "../hooks/useLimitedState";
+import { getFontFamily } from "@/utils/fontConfig";
+import { useThemeMode } from "../contexts/ThemeContext";
 
 interface VerseListProps {
   verses: Verse[];
@@ -23,7 +25,8 @@ export interface VerseListRef {
 const VerseList = forwardRef<VerseListRef, VerseListProps>(
   ({ verses, loading, highlightedVerseId, parentScrollViewRef }, ref) => {
     const theme = useTheme();
-
+    const { isDyslexicFont } = useThemeMode();
+    const originalNumberLines = 1;
     // Use limited state hooks to prevent memory leaks
     const expandedVerses = useLimitedSet<string>(100);
     const multiLineVerses = useLimitedSet<string>(100);
@@ -65,7 +68,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
       (verseId: string | number, event: any) => {
         const id = verseId.toString();
         const { lines } = event.nativeEvent;
-        if (lines.length > 2) {
+        if (lines.length > originalNumberLines) {
           multiLineVerses.add(id);
         } else {
           multiLineVerses.remove(id);
@@ -155,9 +158,12 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                   left: 0,
                   right: 0,
                   zIndex: -1,
+                  fontFamily: isDyslexicFont
+                    ? "OpenDyslexic-Italic"
+                    : "Merriweather",
                 }}
               >
-                {verse.original}
+                {`${verse.original}`}
               </Text>
 
               <TouchableOpacity
@@ -172,15 +178,19 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                   numberOfLines={
                     expandedVerses.has((verse.id || index).toString())
                       ? undefined
-                      : 2
+                      : originalNumberLines
                   }
                   style={{
                     textAlign: "left",
-                    opacity: 0.7,
+                    opacity: 0.5,
                     lineHeight: 20,
+                    color: theme.colors.tertiary,
+                    fontFamily: isDyslexicFont
+                      ? "OpenDyslexic-Italic"
+                      : "Merriweather",
                   }}
                 >
-                  {verse.original}
+                  {`        ${verse.original}`}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -195,6 +205,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
         highlightedVerseId,
         handleTextLayout,
         toggleExpanded,
+        isDyslexicFont,
       ],
     );
 

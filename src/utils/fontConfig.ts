@@ -13,9 +13,9 @@ interface FontConfig {
 export const fontConfig: FontConfig = {
   standard: {
     regular: "Inter",
-    italic: "Merriweather", // Using Merriweather for emphasis/italic text
+    italic: "Merriweather-Italic",
     bold: "Inter",
-    boldItalic: "Merriweather",
+    boldItalic: "Merriweather-Italic",
   },
   dyslexic: {
     regular: "OpenDyslexic-Regular",

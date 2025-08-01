@@ -22,7 +22,6 @@ export function createScaledTheme(
 
   // Get font families based on dyslexic font setting
   const regularFont = getFontFamily(isDyslexicFont, "regular");
-  const italicFont = getFontFamily(isDyslexicFont, "italic");
 
   // Create scaled font configuration
   const fontConfig = {
@@ -97,19 +96,19 @@ export function createScaledTheme(
     },
     bodyLarge: {
       ...baseTheme.fonts.bodyLarge,
-      fontFamily: italicFont,
+      fontFamily: regularFont,
       fontSize: Math.round(baseTheme.fonts.bodyLarge.fontSize * fontScale),
       lineHeight: Math.round(baseTheme.fonts.bodyLarge.lineHeight * fontScale),
     },
     bodyMedium: {
       ...baseTheme.fonts.bodyMedium,
-      fontFamily: italicFont,
+      fontFamily: regularFont,
       fontSize: Math.round(baseTheme.fonts.bodyMedium.fontSize * fontScale),
       lineHeight: Math.round(baseTheme.fonts.bodyMedium.lineHeight * fontScale),
     },
     bodySmall: {
       ...baseTheme.fonts.bodySmall,
-      fontFamily: italicFont,
+      fontFamily: regularFont,
       fontSize: Math.round(baseTheme.fonts.bodySmall.fontSize * fontScale),
       lineHeight: Math.round(baseTheme.fonts.bodySmall.lineHeight * fontScale),
     },

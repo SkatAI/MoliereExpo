@@ -85,6 +85,7 @@ function AppContent() {
   // Load fonts globally
   const [fontsLoaded] = useFonts({
     Merriweather: require("./assets/fonts/Merriweather-VariableFont_opsz.ttf"),
+    "Merriweather-Italic": require("./assets/fonts/Merriweather-Italic-VariableFont_opsz.ttf"),
     Inter: require("./assets/fonts/Inter-VariableFont_opsz.ttf"),
     "OpenDyslexic-Regular": require("./assets/fonts/OpenDyslexic-Regular.otf"),
     "OpenDyslexic-Bold": require("./assets/fonts/OpenDyslexic-Bold.otf"),
