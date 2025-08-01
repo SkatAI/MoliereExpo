@@ -137,47 +137,69 @@ const NavScroll: React.FC<NavScrollProps> = ({
 
 interface ActSceneNavigationProps {
   scenes: Scene[];
-  selectedAct: number | null;
-  selectedScene: number;
-  onActChange: (act: number) => void;
-  onSceneChange: (sceneIndex: number) => void;
+  currentScene: Scene | null;
+  onSceneChange: (act: number, scene: number) => void;
 }
 
 const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
   scenes,
-  selectedAct,
-  selectedScene,
-  onActChange,
+  currentScene,
   onSceneChange,
 }) => {
+  console.log("🎯 [ActSceneNavigation] Component rendered");
+  console.log("🎯 [ActSceneNavigation] Props:", {
+    scenesCount: scenes.length,
+    currentScene: currentScene
+      ? `Act ${currentScene.act} Scene ${currentScene.scene}`
+      : "null",
+  });
+
   const theme = useTheme();
   const screenWidth = Dimensions.get("window").width;
 
-  const getActNumbers = () => {
+  // Get unique act numbers
+  const actNumbers = React.useMemo(() => {
     return Array.from(new Set(scenes.map((scene) => scene.act))).sort(
       (a, b) => a - b,
     );
-  };
+  }, [scenes]);
 
-  const currentActScenes = selectedAct
-    ? scenes.filter((scene) => scene.act === selectedAct)
-    : [];
+  // Get scenes for current act
+  const currentActScenes = React.useMemo(() => {
+    if (!currentScene) return [];
+    return scenes
+      .filter((scene) => scene.act === currentScene.act)
+      .map((scene) => scene.scene)
+      .sort((a, b) => a - b);
+  }, [scenes, currentScene]);
 
-  const getSceneNumbers = () => {
-    return currentActScenes.map((scene) => scene.scene);
-  };
-
-  const handleSceneChange = (sceneNumber: number) => {
-    const sceneIndex = currentActScenes.findIndex(
-      (scene) => scene.scene === sceneNumber,
-    );
-    if (sceneIndex !== -1) {
-      onSceneChange(sceneIndex);
+  const handleActChange = (act: number) => {
+    console.log("🎯 [ActSceneNavigation] handleActChange called - act:", act);
+    // When changing act, go to first scene of that act
+    const firstSceneOfAct = scenes.find((scene) => scene.act === act);
+    if (firstSceneOfAct) {
+      console.log(
+        "🎯 [ActSceneNavigation] Found first scene of act:",
+        firstSceneOfAct.scene,
+      );
+      onSceneChange(act, firstSceneOfAct.scene);
     }
   };
 
-  const getSelectedSceneNumber = () => {
-    return currentActScenes[selectedScene]?.scene || null;
+  const handleSceneChange = (sceneNumber: number) => {
+    console.log(
+      "🎯 [ActSceneNavigation] handleSceneChange called - scene:",
+      sceneNumber,
+    );
+    if (currentScene) {
+      console.log(
+        "🎯 [ActSceneNavigation] Calling onSceneChange with act:",
+        currentScene.act,
+        "scene:",
+        sceneNumber,
+      );
+      onSceneChange(currentScene.act, sceneNumber);
+    }
   };
 
   return (
@@ -196,9 +218,9 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
         >
           <NavScroll
             title="acte"
-            numbers={getActNumbers()}
-            selectedValue={selectedAct}
-            onChange={onActChange}
+            numbers={actNumbers}
+            selectedValue={currentScene?.act || null}
+            onChange={handleActChange}
           />
         </View>
 
@@ -214,12 +236,12 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
         </Text>
 
         {/* Scenes Section - Rest of the width */}
-        {selectedAct && currentActScenes.length > 0 && (
+        {currentScene && currentActScenes.length > 0 && (
           <View style={{ flex: 1 }}>
             <NavScroll
               title="scene"
-              numbers={getSceneNumbers()}
-              selectedValue={getSelectedSceneNumber()}
+              numbers={currentActScenes}
+              selectedValue={currentScene.scene}
               onChange={handleSceneChange}
             />
           </View>

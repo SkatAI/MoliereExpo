@@ -13,9 +13,10 @@ export const saveReadingPosition = async (
 ): Promise<void> => {
   try {
     const key = `${READING_POSITION_PREFIX}${playKey}`;
+    console.log("💾 [storageService] Saving reading position:", key, position);
     await AsyncStorage.setItem(key, JSON.stringify(position));
   } catch (error) {
-    console.error("Error saving reading position:", error);
+    console.error("💾 [storageService] Error saving reading position:", error);
   }
 };
 
@@ -24,13 +25,17 @@ export const getReadingPosition = async (
 ): Promise<ReadingPosition | null> => {
   try {
     const key = `${READING_POSITION_PREFIX}${playKey}`;
+    console.log("💾 [storageService] Getting reading position for:", key);
     const value = await AsyncStorage.getItem(key);
     if (value) {
-      return JSON.parse(value);
+      const position = JSON.parse(value);
+      console.log("💾 [storageService] Found saved position:", position);
+      return position;
     }
+    console.log("💾 [storageService] No saved position found");
     return null;
   } catch (error) {
-    console.error("Error loading reading position:", error);
+    console.error("💾 [storageService] Error loading reading position:", error);
     return null;
   }
 };
@@ -41,5 +46,14 @@ export const clearReadingPosition = async (playKey: string): Promise<void> => {
     await AsyncStorage.removeItem(key);
   } catch (error) {
     console.error("Error clearing reading position:", error);
+  }
+};
+
+export const clearAllStoredData = async (): Promise<void> => {
+  try {
+    await AsyncStorage.clear();
+    console.log("All stored data cleared successfully");
+  } catch (error) {
+    console.error("Error clearing all stored data:", error);
   }
 };

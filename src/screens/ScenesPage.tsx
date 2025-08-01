@@ -23,8 +23,7 @@ import BottomBar from "../components/BottomBar";
 import CharacterBottomSheet from "../components/CharacterBottomSheet";
 import PlayAppBar from "../components/PlayAppBar";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
-import { useSceneData } from "../hooks/useSceneData";
-import { useSceneNavigation } from "../hooks/useSceneNavigation";
+import { useSceneManager } from "../hooks/useSceneManager";
 import ActSceneNavigation from "../components/ActSceneNavigation";
 import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList, { VerseListRef } from "../components/VerseList";
@@ -46,13 +45,18 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const targetAct = (route.params as any)?.targetAct;
   const targetScene = (route.params as any)?.targetScene;
   const targetVerse = (route.params as any)?.targetVerse;
+
+  console.log("📖 [ScenesPage] Component mounted/rendered");
+  console.log("📖 [ScenesPage] Route params:", {
+    playKey: play.play_key,
+    targetAct,
+    targetScene,
+    targetVerse,
+  });
+
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const insets = useSafeAreaInsets();
   const theme = useTheme();
-
-  console.log("targetAct", targetAct);
-  console.log("targetScene", targetScene);
-  console.log("targetVerse", targetVerse);
 
   // Bottom sheet state
   const bottomSheetRef = useRef<BottomSheet>(null);
@@ -64,16 +68,49 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
   const snapPoints = useMemo(() => ["40%"], []);
 
+  // Use the new scene manager hook
+  console.log("📖 [ScenesPage] Calling useSceneManager");
+  const {
+    scenes,
+    currentScene,
+    verses,
+    loading,
+    isFirstScene,
+    isLastScene,
+    progress,
+    navigateToScene,
+    navigateToPrevious,
+    navigateToNext,
+  } = useSceneManager(play.play_key);
+
+  console.log("📖 [ScenesPage] useSceneManager returned:", {
+    scenesCount: scenes.length,
+    currentScene: currentScene
+      ? `Act ${currentScene.act} Scene ${currentScene.scene}`
+      : "null",
+    versesCount: verses.length,
+    loading,
+    isFirstScene,
+    isLastScene,
+    progress,
+  });
+
+  const [appBarHeight, setAppBarHeight] = useState(48);
+  const [highlightedVerseId, setHighlightedVerseId] = useState<
+    number | undefined
+  >();
+  const [hasNavigated, setHasNavigated] = useState(false);
+  const navigationKeyRef = useRef<string>("");
+  const isMountedRef = useRef(true);
+
   // Handle character press
   const handleCharacterPress = useCallback(
     (character: Character) => {
       if (selectedCharacter?.slug === character.slug && isBottomSheetOpen) {
-        // Same character clicked while sheet is open - close it
         bottomSheetRef.current?.close();
       } else {
-        // Different character or sheet is closed - open with new character
         setSelectedCharacter(character);
-        bottomSheetRef.current?.snapToIndex(0); // Open to first snap point (s50%)
+        bottomSheetRef.current?.snapToIndex(0);
       }
     },
     [selectedCharacter, isBottomSheetOpen],
@@ -95,100 +132,97 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     scrollViewRef.current?.scrollTo({ y: 0, animated: true });
   }, []);
 
-  const {
-    scenes,
-    verses,
-    loading,
-    selectedAct,
-    selectedScene,
-    currentActScenes,
-    handleActChange,
-    handleSceneChange,
-  } = useSceneData(play.play_key);
-
-  const sceneNav = useSceneNavigation(
-    scenes,
-    selectedAct,
-    selectedScene,
-    handleActChange,
-    handleSceneChange,
-    scrollToTop,
-  );
-
-  const [appBarHeight, setAppBarHeight] = useState(48);
-  const [lastNavigationKey, setLastNavigationKey] = useState<string>("");
-  const [highlightedVerseId, setHighlightedVerseId] = useState<
-    number | undefined
-  >();
-
   const onAppBarLayout = useCallback((e: any) => {
     setAppBarHeight(e.nativeEvent.layout.height);
   }, []);
 
-  // Cleanup for BottomSheet ref and async operations
+  // Cleanup for BottomSheet ref and unmount tracking
   useEffect(() => {
+    isMountedRef.current = true;
     const currentBottomSheet = bottomSheetRef.current;
     return () => {
-      // Close bottom sheet on unmount
+      isMountedRef.current = false;
       currentBottomSheet?.close();
     };
   }, []);
 
-  // Generate unique key for this navigation
-  const currentNavigationKey = `${targetAct || ""}-${targetScene || ""}-${targetVerse || ""}`;
-
-  // Handle scene navigation (act/scene)
+  // Handle navigation from route params
   useEffect(() => {
+    const navigationKey = `${targetAct}-${targetScene}`;
+    console.log("📖 [ScenesPage] Navigation useEffect triggered");
+    console.log("📖 [ScenesPage] Navigation key:", navigationKey);
+    console.log("📖 [ScenesPage] Current ref key:", navigationKeyRef.current);
+    console.log("📖 [ScenesPage] Loading:", loading);
+    console.log("📖 [ScenesPage] Is mounted:", isMountedRef.current);
+
     if (
       targetAct &&
       targetScene &&
-      sceneNav &&
       !loading &&
-      currentNavigationKey !== lastNavigationKey
+      navigationKey !== navigationKeyRef.current &&
+      isMountedRef.current &&
+      scenes.length > 0
     ) {
-      // Navigate to the specified act and scene
-      sceneNav.goToScene(targetAct, targetScene);
-      setLastNavigationKey(currentNavigationKey);
+      console.log("📖 [ScenesPage] Conditions met, navigating to scene");
+      navigationKeyRef.current = navigationKey;
+      navigateToScene(targetAct, targetScene).then(() => {
+        if (isMountedRef.current) {
+          console.log("📖 [ScenesPage] Navigation complete, scrolling to top");
+          scrollToTop();
+          setHasNavigated(true);
+        }
+      });
+    } else {
+      console.log("📖 [ScenesPage] Skipping navigation - conditions not met");
+      if (!loading && scenes.length === 0) {
+        console.log("📖 [ScenesPage] No scenes loaded yet");
+      }
     }
-  }, [
-    targetAct,
-    targetScene,
-    sceneNav,
-    loading,
-    currentNavigationKey,
-    lastNavigationKey,
-  ]);
+  }, [targetAct, targetScene, loading, scenes.length, navigateToScene, scrollToTop]);
 
-  // Handle verse scrolling (separate effect)
+  // Handle verse scrolling separately
   useEffect(() => {
-    if (
-      targetVerse &&
-      verses.length > 0 &&
-      currentNavigationKey !== lastNavigationKey &&
-      targetAct &&
-      targetScene
-    ) {
-      // Wait for verses to render, then scroll to verse
+    console.log("📖 [ScenesPage] Verse scrolling useEffect triggered");
+    console.log(
+      "📖 [ScenesPage] targetVerse:",
+      targetVerse,
+      "verses.length:",
+      verses.length,
+      "hasNavigated:",
+      hasNavigated,
+    );
+
+    if (targetVerse && verses.length > 0 && hasNavigated) {
+      console.log("📖 [ScenesPage] Scrolling to verse:", targetVerse);
       setTimeout(() => {
         verseListRef.current?.scrollToVerse(targetVerse);
         setHighlightedVerseId(targetVerse);
 
         // Remove highlight after 5 seconds
         setTimeout(() => {
+          console.log("📖 [ScenesPage] Removing verse highlight");
           setHighlightedVerseId(undefined);
         }, 5000);
       }, 100);
     }
-  }, [
-    targetVerse,
-    verses.length,
-    currentNavigationKey,
-    lastNavigationKey,
-    targetAct,
-    targetScene,
-  ]);
+  }, [targetVerse, verses.length, hasNavigated]);
 
-  // Pan gesture for swipe navigation (only horizontal)
+  // Handle scene navigation with scroll
+  const handleSceneNavigation = useCallback(
+    async (act: number, scene: number) => {
+      console.log(
+        "📖 [ScenesPage] handleSceneNavigation called - act:",
+        act,
+        "scene:",
+        scene,
+      );
+      await navigateToScene(act, scene);
+      scrollToTop();
+    },
+    [navigateToScene, scrollToTop],
+  );
+
+  // Pan gesture for swipe navigation
   const panGesture = useMemo(() => {
     return Gesture.Pan()
       .onEnd((event) => {
@@ -196,26 +230,31 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         const threshold = 50;
         const velocityThreshold = 500;
 
-        // Only trigger on significant horizontal movement
         if (
           Math.abs(translationX) > threshold ||
           Math.abs(velocityX) > velocityThreshold
         ) {
           if (translationX > 0 || velocityX > 0) {
-            // Swipe right - go to previous scene
-            if (!sceneNav.isFirstScene) {
-              sceneNav.goToPrevious();
+            if (!isFirstScene) {
+              navigateToPrevious();
+              scrollToTop();
             }
           } else {
-            // Swipe left - go to next scene
-            if (!sceneNav.isLastScene) {
-              sceneNav.goToNext();
+            if (!isLastScene) {
+              navigateToNext();
+              scrollToTop();
             }
           }
         }
       })
       .runOnJS(true);
-  }, [sceneNav]);
+  }, [
+    isFirstScene,
+    isLastScene,
+    navigateToPrevious,
+    navigateToNext,
+    scrollToTop,
+  ]);
 
   if (loading) {
     return (
@@ -246,14 +285,14 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         title={play.title}
         variant="navigation"
         onLayout={onAppBarLayout}
-        onPrevious={sceneNav.goToPrevious}
-        onNext={sceneNav.goToNext}
+        onPrevious={navigateToPrevious}
+        onNext={navigateToNext}
         onSettings={() => {}}
-        isPreviousDisabled={sceneNav.isFirstScene}
-        isNextDisabled={sceneNav.isLastScene}
+        isPreviousDisabled={isFirstScene}
+        isNextDisabled={isLastScene}
       />
 
-      {selectedAct && currentActScenes.length > 0 ? (
+      {currentScene ? (
         <GestureDetector gesture={panGesture}>
           <ScrollView
             ref={scrollViewRef}
@@ -267,38 +306,34 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             }}
             showsVerticalScrollIndicator={true}
           >
-            {currentActScenes[selectedScene] && (
-              <>
-                {verses.length > 0 && (
-                  <View style={{ marginBottom: 0 }}>
-                    <CharacterAvatars
-                      playKey={play.play_key}
-                      verses={verses}
-                      onCharacterPress={handleCharacterPress}
-                    />
-                  </View>
-                )}
-
-                <SceneSummary scene={currentActScenes[selectedScene]} />
-
-                <Divider style={{ marginBottom: 16 }} />
-
-                <VerseList
-                  ref={verseListRef}
-                  loading={false}
+            {verses.length > 0 && (
+              <View style={{ marginBottom: 0 }}>
+                <CharacterAvatars
+                  playKey={play.play_key}
                   verses={verses}
-                  highlightedVerseId={highlightedVerseId}
-                  parentScrollViewRef={scrollViewRef}
+                  onCharacterPress={handleCharacterPress}
                 />
-
-                <BottomSceneNavigation
-                  onPrevious={sceneNav.goToPrevious}
-                  onNext={sceneNav.goToNext}
-                  isFirstScene={sceneNav.isFirstScene}
-                  isLastScene={sceneNav.isLastScene}
-                />
-              </>
+              </View>
             )}
+
+            <SceneSummary scene={currentScene} />
+
+            <Divider style={{ marginBottom: 16 }} />
+
+            <VerseList
+              ref={verseListRef}
+              loading={false}
+              verses={verses}
+              highlightedVerseId={highlightedVerseId}
+              parentScrollViewRef={scrollViewRef}
+            />
+
+            <BottomSceneNavigation
+              onPrevious={navigateToPrevious}
+              onNext={navigateToNext}
+              isFirstScene={isFirstScene}
+              isLastScene={isLastScene}
+            />
           </ScrollView>
         </GestureDetector>
       ) : (
@@ -322,15 +357,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       >
         <ActSceneNavigation
           scenes={scenes}
-          selectedAct={selectedAct}
-          selectedScene={selectedScene}
-          onActChange={(act) => sceneNav.goToScene(act)}
-          onSceneChange={(sceneIndex) =>
-            sceneNav.goToSceneIndex(selectedAct!, sceneIndex)
-          }
+          currentScene={currentScene}
+          onSceneChange={handleSceneNavigation}
         />
         <ProgressBar
-          progress={sceneNav.progress}
+          progress={progress}
           style={{
             backgroundColor: theme.colors.surfaceVariant,
           }}
@@ -344,7 +375,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         onHomePress={handleHomePress}
       />
 
-      {/* Character Bottom Sheet */}
       <CharacterBottomSheet
         ref={bottomSheetRef}
         snapPoints={snapPoints}

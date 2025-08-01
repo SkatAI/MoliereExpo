@@ -1,45 +1,39 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useRef } from "react";
 
 /**
  * Custom hook for managing AbortController to prevent memory leaks
  * from async operations that complete after component unmount
  */
 export const useAbortController = () => {
-  const abortControllerRef = useRef<AbortController | null>(null);
+  const abortControllersRef = useRef<Set<AbortController>>(new Set());
 
-  useEffect(() => {
-    // Create new AbortController on mount
-    abortControllerRef.current = new AbortController();
-
-    // Cleanup on unmount
-    return () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-    };
+  // Function to create a new AbortController for an effect
+  const getAbortController = useCallback(() => {
+    const controller = new AbortController();
+    abortControllersRef.current.add(controller);
+    
+    // Remove from set when aborted
+    controller.signal.addEventListener('abort', () => {
+      abortControllersRef.current.delete(controller);
+    });
+    
+    return controller;
   }, []);
 
-  // Function to get a fresh AbortController for new operations
-  const getAbortController = () => {
-    if (
-      !abortControllerRef.current ||
-      abortControllerRef.current.signal.aborted
-    ) {
-      abortControllerRef.current = new AbortController();
-    }
-    return abortControllerRef.current;
-  };
+  // Function to abort all current operations
+  const abortAll = useCallback(() => {
+    abortControllersRef.current.forEach(controller => {
+      if (!controller.signal.aborted) {
+        controller.abort();
+      }
+    });
+    abortControllersRef.current.clear();
+  }, []);
 
-  // Function to abort current operations
-  const abort = () => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
-  };
-
+  // Return consistent API
   return {
-    signal: abortControllerRef.current?.signal,
-    abort,
+    signal: undefined, // Removed as it's not used properly
+    abort: abortAll,
     getAbortController,
   };
 };
