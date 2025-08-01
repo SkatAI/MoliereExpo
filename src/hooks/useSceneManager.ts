@@ -316,7 +316,7 @@ export function useSceneManager(playKey: string): SceneManagerResult {
     }
   }, [scenes, currentIndex, navigateToScene]);
 
-  return {
+  return useMemo(() => ({
     scenes,
     currentScene,
     verses,
@@ -327,5 +327,16 @@ export function useSceneManager(playKey: string): SceneManagerResult {
     navigateToScene,
     navigateToPrevious,
     navigateToNext,
-  };
+  }), [
+    scenes,
+    currentScene,
+    verses,
+    loading,
+    isFirstScene,
+    isLastScene,
+    progress,
+    navigateToScene,
+    navigateToPrevious,
+    navigateToNext,
+  ]);
 }

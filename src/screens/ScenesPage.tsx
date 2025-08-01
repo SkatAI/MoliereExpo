@@ -41,12 +41,13 @@ type RootStackParamList = {
 type ScenesPageProps = StackScreenProps<RootStackParamList, "Scenes">;
 
 export default function ScenesPage({ navigation, route }: ScenesPageProps) {
+  const componentId = useRef(Math.random().toString(36).substr(2, 9));
   const { play } = route.params;
   const targetAct = (route.params as any)?.targetAct;
   const targetScene = (route.params as any)?.targetScene;
   const targetVerse = (route.params as any)?.targetVerse;
 
-  console.log("📖 [ScenesPage] Component mounted/rendered");
+  console.log("📖 [ScenesPage] Component mounted/rendered - ID:", componentId.current);
   console.log("📖 [ScenesPage] Route params:", {
     playKey: play.play_key,
     targetAct,

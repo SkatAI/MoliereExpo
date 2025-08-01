@@ -13,11 +13,17 @@ type RootStackParamList = {
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 export function usePlayNavigation(play?: Play) {
+  console.log("🧭 [usePlayNavigation] Hook initialized with play:", play?.play_key);
   const navigation = useNavigation<NavigationProp>();
 
   const handleTabChange = (value: string) => {
-    if (!play) return;
+    console.log("🧭 [usePlayNavigation] handleTabChange called with:", value);
+    if (!play) {
+      console.log("🧭 [usePlayNavigation] No play provided, returning");
+      return;
+    }
 
+    console.log("🧭 [usePlayNavigation] Navigating to:", value, "for play:", play.play_key);
     switch (value) {
       case "presentation":
         navigation.navigate("Play", { play });
@@ -35,10 +41,12 @@ export function usePlayNavigation(play?: Play) {
   };
 
   const handleHomePress = () => {
+    console.log("🧭 [usePlayNavigation] handleHomePress called");
     navigation.navigate("Home");
   };
 
   const handlePlayPress = (selectedPlay: Play) => {
+    console.log("🧭 [usePlayNavigation] handlePlayPress called for play:", selectedPlay.play_key);
     navigation.navigate("Scenes", { play: selectedPlay });
   };
 

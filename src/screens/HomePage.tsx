@@ -24,10 +24,12 @@ type RootStackParamList = {
 type HomePageProps = StackScreenProps<RootStackParamList, "Home">;
 
 export default function HomePage({ navigation, route }: HomePageProps) {
+  console.log("🏠 [HomePage] Component rendered");
   const [plays, setPlays] = useState<Play[]>([]);
   const [loading, setLoading] = useState(true);
   const [showSnackbar, setShowSnackbar] = useState(false);
   const { handlePlayPress } = usePlayNavigation();
+  console.log("🏠 [HomePage] State:", { playsCount: plays.length, loading, showSnackbar });
 
   useEffect(() => {
     const loadPlays = async () => {

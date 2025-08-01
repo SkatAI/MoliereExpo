@@ -54,10 +54,12 @@ function ErrorScreen({ error }: { error: string }) {
 }
 
 function AppContent() {
+  console.log("🏠 [App] AppContent component rendered");
   const [plays, setPlays] = useState<Play[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { isDark } = useThemeMode();
+  console.log("🏠 [App] State:", { isLoading, hasError: !!error, playsCount: plays.length, isDark });
 
   // Add orientation change detection
   useEffect(() => {
@@ -85,25 +87,31 @@ function AppContent() {
   });
 
   useEffect(() => {
+    console.log("🏠 [App] useEffect - initializeApp triggered");
     initializeApp();
   }, []);
 
   const initializeApp = async () => {
+    console.log("🏠 [App] initializeApp started");
     try {
       setIsLoading(true);
       setError(null);
 
       // Initialize database
+      console.log("🏠 [App] Initializing database");
       await getDatabase();
-      console.log("Database initialized");
+      console.log("🏠 [App] Database initialized");
 
       // Load plays
+      console.log("🏠 [App] Loading plays");
       const existingPlays = await getAllPlays();
+      console.log("🏠 [App] Loaded", existingPlays.length, "plays");
       setPlays(existingPlays);
 
+      console.log("🏠 [App] App initialization complete");
       setIsLoading(false);
     } catch (err) {
-      console.error("App initialization error:", err);
+      console.error("🏠 [App] App initialization error:", err);
       setError(err instanceof Error ? err.message : "Unknown error");
       setIsLoading(false);
     }
@@ -127,8 +135,13 @@ function AppContent() {
     );
   }
 
+  console.log("🏠 [App] Rendering NavigationContainer");
   return (
-    <NavigationContainer>
+    <NavigationContainer
+      onStateChange={(state) => {
+        console.log("🧭 [Navigation] State changed:", state?.routes?.[state.index]?.name);
+      }}
+    >
       <Stack.Navigator
         initialRouteName="Home"
         screenOptions={{ headerShown: false }}
@@ -149,6 +162,7 @@ function AppContent() {
 }
 
 export default function App() {
+  console.log("🏠 [App] Root App component rendered");
   return (
     <ThemeProvider>
       <ThemedApp />
