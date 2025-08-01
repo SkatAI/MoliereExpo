@@ -1,13 +1,20 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { ScrollView, View, Image, TouchableOpacity } from "react-native";
-import { Surface, Text, ActivityIndicator, Divider } from "react-native-paper";
+import { ScrollView, View, TouchableOpacity, Modal } from "react-native";
+import {
+  Surface,
+  Text,
+  ActivityIndicator,
+  Divider,
+  IconButton,
+  useTheme,
+} from "react-native-paper";
+import { Image } from "expo-image";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play, Character } from "../types";
 import BottomBar from "../components/BottomBar";
 import CharacterCard from "../components/CharacterCard";
 import ClickableText from "../components/ClickableText";
 import PlayAppBar from "../components/PlayAppBar";
-import ZoomableImage from "../components/ZoomableImage";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayCharacters } from "../services/playService";
 import {
@@ -29,6 +36,7 @@ export default function CharactersPage({
   route,
 }: CharactersPageProps) {
   const { play } = route.params;
+  const theme = useTheme();
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const [characters, setCharacters] = useState<Character[]>([]);
   const [loading, setLoading] = useState(true);
@@ -97,7 +105,7 @@ export default function CharactersPage({
                       height: 256,
                       borderRadius: 8,
                     }}
-                    resizeMode="contain"
+                    contentFit="contain"
                   />
                 </TouchableOpacity>
               </>
@@ -163,6 +171,7 @@ export default function CharactersPage({
                               borderRadius: 32,
                               marginRight: 16,
                             }}
+                            contentFit="cover"
                           />
                         )}
                         <View style={{ flex: 1 }}>
@@ -206,11 +215,46 @@ export default function CharactersPage({
       />
 
       {graphImageSource && (
-        <ZoomableImage
-          imageSource={graphImageSource}
+        <Modal
           visible={showGraphModal}
+          transparent={true}
+          animationType="fade"
           onRequestClose={closeGraphModal}
-        />
+        >
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={closeGraphModal}
+            style={{
+              flex: 1,
+              backgroundColor: theme.colors.background,
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <IconButton
+              icon="close"
+              iconColor={theme.colors.onSurface}
+              size={28}
+              onPress={closeGraphModal}
+              style={{
+                position: "absolute",
+                top: 60,
+                right: 16,
+                zIndex: 10,
+                backgroundColor: theme.colors.surface,
+                elevation: 4,
+              }}
+            />
+            <Image
+              source={graphImageSource}
+              style={{
+                width: "100%",
+                height: "100%",
+              }}
+              contentFit="contain"
+            />
+          </TouchableOpacity>
+        </Modal>
       )}
     </Surface>
   );
