@@ -29,7 +29,11 @@ export default function HomePage({ navigation, route }: HomePageProps) {
   const [loading, setLoading] = useState(true);
   const [showSnackbar, setShowSnackbar] = useState(false);
   const { handlePlayPress } = usePlayNavigation();
-  console.log("🏠 [HomePage] State:", { playsCount: plays.length, loading, showSnackbar });
+  console.log("🏠 [HomePage] State:", {
+    playsCount: plays.length,
+    loading,
+    showSnackbar,
+  });
 
   useEffect(() => {
     const loadPlays = async () => {

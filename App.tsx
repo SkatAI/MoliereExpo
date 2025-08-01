@@ -59,7 +59,12 @@ function AppContent() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { isDark } = useThemeMode();
-  console.log("🏠 [App] State:", { isLoading, hasError: !!error, playsCount: plays.length, isDark });
+  console.log("🏠 [App] State:", {
+    isLoading,
+    hasError: !!error,
+    playsCount: plays.length,
+    isDark,
+  });
 
   // Add orientation change detection
   useEffect(() => {
@@ -139,7 +144,10 @@ function AppContent() {
   return (
     <NavigationContainer
       onStateChange={(state) => {
-        console.log("🧭 [Navigation] State changed:", state?.routes?.[state.index]?.name);
+        console.log(
+          "🧭 [Navigation] State changed:",
+          state?.routes?.[state.index]?.name,
+        );
       }}
     >
       <Stack.Navigator

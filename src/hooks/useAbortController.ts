@@ -11,18 +11,18 @@ export const useAbortController = () => {
   const getAbortController = useCallback(() => {
     const controller = new AbortController();
     abortControllersRef.current.add(controller);
-    
+
     // Remove from set when aborted
-    controller.signal.addEventListener('abort', () => {
+    controller.signal.addEventListener("abort", () => {
       abortControllersRef.current.delete(controller);
     });
-    
+
     return controller;
   }, []);
 
   // Function to abort all current operations
   const abortAll = useCallback(() => {
-    abortControllersRef.current.forEach(controller => {
+    abortControllersRef.current.forEach((controller) => {
       if (!controller.signal.aborted) {
         controller.abort();
       }

@@ -47,7 +47,10 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const targetScene = (route.params as any)?.targetScene;
   const targetVerse = (route.params as any)?.targetVerse;
 
-  console.log("📖 [ScenesPage] Component mounted/rendered - ID:", componentId.current);
+  console.log(
+    "📖 [ScenesPage] Component mounted/rendered - ID:",
+    componentId.current,
+  );
   console.log("📖 [ScenesPage] Route params:", {
     playKey: play.play_key,
     targetAct,
@@ -82,7 +85,10 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     navigateToScene,
     navigateToPrevious,
     navigateToNext,
-  } = useSceneManager(play.play_key);
+  } = useSceneManager(play.play_key, {
+    initialAct: targetAct,
+    initialScene: targetScene,
+  });
 
   console.log("📖 [ScenesPage] useSceneManager returned:", {
     scenesCount: scenes.length,
@@ -147,39 +153,14 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     };
   }, []);
 
-  // Handle navigation from route params
+  // Set hasNavigated when verses are loaded (for deeplink scrolling)
   useEffect(() => {
-    const navigationKey = `${targetAct}-${targetScene}`;
-    console.log("📖 [ScenesPage] Navigation useEffect triggered");
-    console.log("📖 [ScenesPage] Navigation key:", navigationKey);
-    console.log("📖 [ScenesPage] Current ref key:", navigationKeyRef.current);
-    console.log("📖 [ScenesPage] Loading:", loading);
-    console.log("📖 [ScenesPage] Is mounted:", isMountedRef.current);
-
-    if (
-      targetAct &&
-      targetScene &&
-      !loading &&
-      navigationKey !== navigationKeyRef.current &&
-      isMountedRef.current &&
-      scenes.length > 0
-    ) {
-      console.log("📖 [ScenesPage] Conditions met, navigating to scene");
-      navigationKeyRef.current = navigationKey;
-      navigateToScene(targetAct, targetScene).then(() => {
-        if (isMountedRef.current) {
-          console.log("📖 [ScenesPage] Navigation complete, scrolling to top");
-          scrollToTop();
-          setHasNavigated(true);
-        }
-      });
-    } else {
-      console.log("📖 [ScenesPage] Skipping navigation - conditions not met");
-      if (!loading && scenes.length === 0) {
-        console.log("📖 [ScenesPage] No scenes loaded yet");
-      }
+    if (!loading && verses.length > 0 && targetAct && targetScene) {
+      console.log("📖 [ScenesPage] Verses loaded for deeplink navigation");
+      setHasNavigated(true);
+      scrollToTop();
     }
-  }, [targetAct, targetScene, loading, scenes.length, navigateToScene, scrollToTop]);
+  }, [loading, verses.length, targetAct, targetScene, scrollToTop]);
 
   // Handle verse scrolling separately
   useEffect(() => {

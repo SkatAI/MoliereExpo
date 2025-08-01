@@ -35,11 +35,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     themeMode === "system"
       ? systemColorScheme === "dark"
       : themeMode === "dark";
-  
-  console.log("🎨 [ThemeProvider] State:", { themeMode, fontSize, isDyslexicFont, isDark, systemColorScheme });
+
+  console.log("🎨 [ThemeProvider] State:", {
+    themeMode,
+    fontSize,
+    isDyslexicFont,
+    isDark,
+    systemColorScheme,
+  });
 
   useEffect(() => {
-    console.log("🎨 [ThemeProvider] useEffect - loadSettingsFromStorage triggered");
+    console.log(
+      "🎨 [ThemeProvider] useEffect - loadSettingsFromStorage triggered",
+    );
     loadSettingsFromStorage();
   }, []);
 
@@ -51,8 +59,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         AsyncStorage.getItem(FONT_SIZE_STORAGE_KEY),
         AsyncStorage.getItem(DYSLEXIC_FONT_STORAGE_KEY),
       ]);
-      
-      console.log("🎨 [ThemeProvider] Loaded settings:", { savedTheme, savedFontSize, savedDyslexicFont });
+
+      console.log("🎨 [ThemeProvider] Loaded settings:", {
+        savedTheme,
+        savedFontSize,
+        savedDyslexicFont,
+      });
 
       if (savedTheme && ["system", "light", "dark"].includes(savedTheme)) {
         console.log("🎨 [ThemeProvider] Setting theme to:", savedTheme);
@@ -65,13 +77,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (savedDyslexicFont !== null) {
-        console.log("🎨 [ThemeProvider] Setting dyslexic font to:", savedDyslexicFont);
+        console.log(
+          "🎨 [ThemeProvider] Setting dyslexic font to:",
+          savedDyslexicFont,
+        );
         setDyslexicFontState(savedDyslexicFont === "true");
       }
-      
+
       console.log("🎨 [ThemeProvider] loadSettingsFromStorage complete");
     } catch (error) {
-      console.warn("🎨 [ThemeProvider] Failed to load settings from storage:", error);
+      console.warn(
+        "🎨 [ThemeProvider] Failed to load settings from storage:",
+        error,
+      );
     }
   };
 

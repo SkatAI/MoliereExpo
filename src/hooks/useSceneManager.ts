@@ -20,7 +20,15 @@ interface SceneManagerResult {
   navigateToNext: () => void;
 }
 
-export function useSceneManager(playKey: string): SceneManagerResult {
+interface SceneManagerOptions {
+  initialAct?: number;
+  initialScene?: number;
+}
+
+export function useSceneManager(
+  playKey: string,
+  options?: SceneManagerOptions,
+): SceneManagerResult {
   console.log("🎭 [useSceneManager] Hook initialized with playKey:", playKey);
 
   const { abort, getAbortController } = useAbortController();
@@ -30,6 +38,7 @@ export function useSceneManager(playKey: string): SceneManagerResult {
   const [verses, setVerses] = useState<Verse[]>([]);
   const scenesRef = useRef<Scene[]>([]);
   const currentSceneKeyRef = useRef<string>("");
+  const lastOptionsRef = useRef<SceneManagerOptions | undefined>(undefined);
 
   console.log("🎭 [useSceneManager] Current state:", {
     loading,
@@ -37,11 +46,45 @@ export function useSceneManager(playKey: string): SceneManagerResult {
     scenesCount: scenes.length,
     versesCount: verses.length,
   });
+  console.log("🎭 [useSceneManager] Options:", options);
 
   // Keep ref in sync with state
   useEffect(() => {
     currentSceneKeyRef.current = currentSceneKey;
   }, [currentSceneKey]);
+
+  // Handle changes in deeplink options
+  useEffect(() => {
+    const hasOptionsChanged =
+      options?.initialAct !== lastOptionsRef.current?.initialAct ||
+      options?.initialScene !== lastOptionsRef.current?.initialScene;
+
+    console.log("🎭 [useSceneManager] Options change effect triggered");
+    console.log("🎭 [useSceneManager] Has options changed:", hasOptionsChanged);
+    console.log("🎭 [useSceneManager] Current options:", options);
+    console.log("🎭 [useSceneManager] Last options:", lastOptionsRef.current);
+
+    if (
+      hasOptionsChanged &&
+      options?.initialAct &&
+      options?.initialScene &&
+      scenes.length > 0
+    ) {
+      const targetKey = `${options.initialAct}-${options.initialScene}`;
+      console.log(
+        "🎭 [useSceneManager] Navigating to new deeplink scene:",
+        targetKey,
+      );
+      navigateToScene(options.initialAct, options.initialScene);
+    }
+
+    lastOptionsRef.current = options;
+  }, [
+    options?.initialAct,
+    options?.initialScene,
+    scenes.length,
+    navigateToScene,
+  ]);
 
   // Parse current scene key to get act and scene numbers
   const { currentAct, currentSceneNumber } = useMemo(() => {
@@ -105,51 +148,77 @@ export function useSceneManager(playKey: string): SceneManagerResult {
         scenesRef.current = playScenes;
 
         if (playScenes.length > 0) {
-          // Load saved position or default to first scene
-          const savedPosition = await getReadingPosition(playKey);
-          console.log("🎭 [useSceneManager] Saved position:", savedPosition);
           let initialAct = 1;
           let initialScene = 1;
 
-          if (savedPosition) {
-            console.log(
-              "🎭 [useSceneManager] Using saved position - act:",
-              savedPosition.act,
-              "scene index:",
-              savedPosition.scene,
+          // Priority 1: Use provided initial scene parameters (for deeplinks)
+          if (options?.initialAct && options?.initialScene) {
+            const sceneExists = playScenes.some(
+              (s) =>
+                s.act === options.initialAct &&
+                s.scene === options.initialScene,
             );
-            // savedPosition.scene is a 0-based index from old implementation
-            const actScenes = playScenes.filter(
-              (s) => s.act === savedPosition.act,
-            );
-            console.log(
-              "🎭 [useSceneManager] Found",
-              actScenes.length,
-              "scenes in act",
-              savedPosition.act,
-            );
-            if (actScenes.length > savedPosition.scene) {
-              const targetScene = actScenes[savedPosition.scene];
-              initialAct = targetScene.act;
-              initialScene = targetScene.scene;
+            if (sceneExists) {
+              initialAct = options.initialAct;
+              initialScene = options.initialScene;
               console.log(
-                "🎭 [useSceneManager] Resolved to act:",
+                "🎭 [useSceneManager] Using provided initial scene - act:",
+                initialAct,
+                "scene:",
+                initialScene,
+              );
+            } else {
+              console.warn(
+                "🎭 [useSceneManager] Provided initial scene doesn't exist, falling back to saved position",
+              );
+            }
+          }
+
+          // Priority 2: Use saved position if no initial scene provided or invalid
+          if (initialAct === 1 && initialScene === 1) {
+            const savedPosition = await getReadingPosition(playKey);
+            console.log("🎭 [useSceneManager] Saved position:", savedPosition);
+
+            if (savedPosition) {
+              console.log(
+                "🎭 [useSceneManager] Using saved position - act:",
+                savedPosition.act,
+                "scene index:",
+                savedPosition.scene,
+              );
+              // savedPosition.scene is a 0-based index from old implementation
+              const actScenes = playScenes.filter(
+                (s) => s.act === savedPosition.act,
+              );
+              console.log(
+                "🎭 [useSceneManager] Found",
+                actScenes.length,
+                "scenes in act",
+                savedPosition.act,
+              );
+              if (actScenes.length > savedPosition.scene) {
+                const targetScene = actScenes[savedPosition.scene];
+                initialAct = targetScene.act;
+                initialScene = targetScene.scene;
+                console.log(
+                  "🎭 [useSceneManager] Resolved to act:",
+                  initialAct,
+                  "scene:",
+                  initialScene,
+                );
+              }
+            } else {
+              // Priority 3: Default to first scene
+              const firstScene = playScenes[0];
+              initialAct = firstScene.act;
+              initialScene = firstScene.scene;
+              console.log(
+                "🎭 [useSceneManager] No saved position, defaulting to first scene - act:",
                 initialAct,
                 "scene:",
                 initialScene,
               );
             }
-          } else {
-            // Default to first scene
-            const firstScene = playScenes[0];
-            initialAct = firstScene.act;
-            initialScene = firstScene.scene;
-            console.log(
-              "🎭 [useSceneManager] No saved position, defaulting to first scene - act:",
-              initialAct,
-              "scene:",
-              initialScene,
-            );
           }
 
           const newKey = `${initialAct}-${initialScene}`;
@@ -316,27 +385,30 @@ export function useSceneManager(playKey: string): SceneManagerResult {
     }
   }, [scenes, currentIndex, navigateToScene]);
 
-  return useMemo(() => ({
-    scenes,
-    currentScene,
-    verses,
-    loading,
-    isFirstScene,
-    isLastScene,
-    progress,
-    navigateToScene,
-    navigateToPrevious,
-    navigateToNext,
-  }), [
-    scenes,
-    currentScene,
-    verses,
-    loading,
-    isFirstScene,
-    isLastScene,
-    progress,
-    navigateToScene,
-    navigateToPrevious,
-    navigateToNext,
-  ]);
+  return useMemo(
+    () => ({
+      scenes,
+      currentScene,
+      verses,
+      loading,
+      isFirstScene,
+      isLastScene,
+      progress,
+      navigateToScene,
+      navigateToPrevious,
+      navigateToNext,
+    }),
+    [
+      scenes,
+      currentScene,
+      verses,
+      loading,
+      isFirstScene,
+      isLastScene,
+      progress,
+      navigateToScene,
+      navigateToPrevious,
+      navigateToNext,
+    ],
+  );
 }
