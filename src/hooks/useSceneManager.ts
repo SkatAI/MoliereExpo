@@ -298,6 +298,7 @@ export function useSceneManager(
       console.log("🎭 [useSceneManager] Cleaning up scene loading effect");
       abort();
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playKey, getAbortController, abort]);
 
   // Load verses when scene changes
