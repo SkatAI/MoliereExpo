@@ -150,7 +150,13 @@ export default function PlayAppBar({
   if (variant === "simple") {
     return (
       <Appbar.Header onLayout={onLayout}>
-        {onBack && <Appbar.BackAction onPress={onBack} size={20} />}
+        {onBack && (
+          <Appbar.Action
+            icon="chevron-left-circle-outline"
+            onPress={onBack}
+            size={20}
+          />
+        )}
         <View style={{ flex: 1, paddingHorizontal: 16 }}>
           <AutoScalingText variant="titleLarge">{title}</AutoScalingText>
         </View>
@@ -189,6 +195,14 @@ export default function PlayAppBar({
   if (variant === "navigation") {
     return (
       <Appbar.Header onLayout={onLayout} style={{ zIndex: 200, maxHeight: 48 }}>
+        {onBack && (
+          <Appbar.Action
+            icon="chevron-left-circle-outline"
+            onPress={onBack}
+            size={20}
+          />
+        )}
+        {/* {onBack && <Appbar.BackAction onPress={onBack} size={20} />} */}
         <View style={{ flex: 1 }} />
 
         <View
@@ -199,31 +213,9 @@ export default function PlayAppBar({
             flex: 2,
           }}
         >
-          {/* KEEP this commented code */}
-          {/* {onPrevious && (
-            <Appbar.Action
-              icon="chevron-left"
-              onPress={onPrevious}
-              disabled={isPreviousDisabled}
-              accessibilityLabel="Previous Scene"
-              style={{ marginRight: 8 }}
-            />
-          )} */}
-
           <View style={{ paddingHorizontal: 8, flex: 1 }}>
             <AutoScalingText variant="titleLarge">{title}</AutoScalingText>
           </View>
-
-          {/* KEEP this commented code */}
-          {/* {onNext && (
-            <Appbar.Action
-              icon="chevron-right"
-              onPress={onNext}
-              disabled={isNextDisabled}
-              accessibilityLabel="Next Scene"
-              style={{ marginLeft: 8 }}
-            />
-          )} */}
         </View>
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>

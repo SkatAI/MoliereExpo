@@ -244,6 +244,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         <PlayAppBar
           title={play.title}
           variant="loading"
+          onBack={() => navigation.goBack()}
           onLayout={onAppBarLayout}
           onSettings={() => {}}
         />
@@ -266,6 +267,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
       <PlayAppBar
         title={play.title}
         variant="navigation"
+        onBack={() => navigation.goBack()}
         onLayout={onAppBarLayout}
         onPrevious={navigateToPrevious}
         onNext={navigateToNext}

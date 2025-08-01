@@ -8,7 +8,6 @@ import { View, TouchableOpacity, ScrollView } from "react-native";
 import { ActivityIndicator, Text, useTheme } from "react-native-paper";
 import { Verse } from "../types";
 import { useLimitedSet } from "../hooks/useLimitedState";
-import { getFontFamily } from "@/utils/fontConfig";
 import { useThemeMode } from "../contexts/ThemeContext";
 
 interface VerseListProps {
@@ -182,7 +181,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                   }
                   style={{
                     textAlign: "left",
-                    opacity: 0.5,
+                    opacity: 0.7,
                     lineHeight: 20,
                     color: theme.colors.tertiary,
                     fontFamily: isDyslexicFont
@@ -201,6 +200,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
         expandedVerses,
         multiLineVerses,
         theme.colors.primary,
+        theme.colors.tertiary,
         theme.colors.primaryContainer,
         highlightedVerseId,
         handleTextLayout,
