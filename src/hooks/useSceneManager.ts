@@ -360,8 +360,6 @@ export function useSceneManager(
     console.log(
       "🎭 [navigateToPrevious] Called. currentIndex:",
       currentIndex,
-      "isFirstScene:",
-      isFirstScene,
     );
     if (currentIndex <= 0) return;
     const prevScene = scenes[currentIndex - 1];
@@ -375,8 +373,6 @@ export function useSceneManager(
     console.log(
       "🎭 [navigateToNext] Called. currentIndex:",
       currentIndex,
-      "isLastScene:",
-      isLastScene,
     );
     if (currentIndex < 0 || currentIndex >= scenes.length - 1) return;
     const nextScene = scenes[currentIndex + 1];
