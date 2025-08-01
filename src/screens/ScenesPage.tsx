@@ -107,7 +107,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     number | undefined
   >();
   const [hasNavigated, setHasNavigated] = useState(false);
-  const navigationKeyRef = useRef<string>("");
+  // const navigationKeyRef = useRef<string>("");
   const isMountedRef = useRef(true);
 
   // Handle character press
