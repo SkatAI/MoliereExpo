@@ -140,12 +140,7 @@ export function useSceneManager(
     }
 
     lastOptionsRef.current = options;
-  }, [
-    options?.initialAct,
-    options?.initialScene,
-    scenes.length,
-    navigateToScene,
-  ]);
+  }, [options, scenes.length, navigateToScene]);
 
   // Parse current scene key to get act and scene numbers
   const { currentAct, currentSceneNumber } = useMemo(() => {
@@ -357,10 +352,7 @@ export function useSceneManager(
 
   // Navigate to previous scene
   const navigateToPrevious = useCallback(() => {
-    console.log(
-      "🎭 [navigateToPrevious] Called. currentIndex:",
-      currentIndex,
-    );
+    console.log("🎭 [navigateToPrevious] Called. currentIndex:", currentIndex);
     if (currentIndex <= 0) return;
     const prevScene = scenes[currentIndex - 1];
     if (prevScene) {
@@ -370,10 +362,7 @@ export function useSceneManager(
 
   // Navigate to next scene
   const navigateToNext = useCallback(() => {
-    console.log(
-      "🎭 [navigateToNext] Called. currentIndex:",
-      currentIndex,
-    );
+    console.log("🎭 [navigateToNext] Called. currentIndex:", currentIndex);
     if (currentIndex < 0 || currentIndex >= scenes.length - 1) return;
     const nextScene = scenes[currentIndex + 1];
     if (nextScene) {
