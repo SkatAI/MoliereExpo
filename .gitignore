@@ -89,9 +89,10 @@ yarn-error.log*
 *.sqlite3
 
 # But keep your seed database
-!assets/database/moliere_plays.db
+!assets/moliere.db
 
 /wip
 NEXT.md
 assets/icons/theater-icons.svg
 logs/
+.claude

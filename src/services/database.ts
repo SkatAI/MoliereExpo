@@ -20,7 +20,7 @@ export const getDatabase = async (): Promise<SQLite.SQLiteDatabase> => {
     );
 
     // Load the bundled database asset
-    const asset = Asset.fromModule(require("../../moliere.db"));
+    const asset = Asset.fromModule(require("../../assets/moliere.db"));
     await asset.downloadAsync();
 
     // Copy to documents directory (overwrite if exists)
