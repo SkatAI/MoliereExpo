@@ -42,23 +42,7 @@
     "web": {
       "favicon": "./assets/images/favicon.png"
     },
-    "plugins": [
-      "expo-sqlite",
-      [
-        "expo-font",
-        {
-          "fonts": [
-            "./assets/fonts/Inter-VariableFont_opsz.ttf",
-            "./assets/fonts/Merriweather-VariableFont_opsz.ttf",
-            "./assets/fonts/Merriweather-Italic-VariableFont_opsz.ttf",
-            "./assets/fonts/OpenDyslexic-Regular.otf",
-            "./assets/fonts/OpenDyslexic-Italic.otf",
-            "./assets/fonts/OpenDyslexic-Bold.otf",
-            "./assets/fonts/OpenDyslexic-Bold-Italic.otf"
-          ]
-        }
-      ]
-    ],
+    "plugins": ["expo-sqlite"],
     "assetBundlePatterns": ["moliere.db"],
     "extra": {
       "eas": {
