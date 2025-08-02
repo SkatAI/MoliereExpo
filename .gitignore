@@ -60,6 +60,9 @@ node_modules/
 # Build artifacts
 *.tgz
 *.tar.gz
+*.ipa
+*.apk
+*.aab
 
 # IDE
 .vscode/
@@ -93,6 +96,6 @@ yarn-error.log*
 
 /wip
 NEXT.md
-assets/icons/theater-icons.svg
 logs/
 .claude
+how_to.md
