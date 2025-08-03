@@ -94,9 +94,15 @@ export default function BottomBar({
                 onPress={() => onValueChange(button.value)}
               >
                 <Ionicons
-                  name={isActive ? button.iconFilled : button.iconOutline}
+                  name={
+                    (isActive ? button.iconFilled : button.iconOutline) as any
+                  }
                   size={20}
-                  color={isActive ? theme.colors.primary : theme.colors.onSurfaceVariant}
+                  color={
+                    isActive
+                      ? theme.colors.primary
+                      : theme.colors.onSurfaceVariant
+                  }
                 />
               </TouchableOpacity>
             );
