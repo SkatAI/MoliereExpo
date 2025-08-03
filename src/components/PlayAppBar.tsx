@@ -218,19 +218,6 @@ export default function PlayAppBar({
           <View
             style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
           >
-            {onToggleTextMode && (
-              <TouchableOpacity
-                onPress={onToggleTextMode}
-                accessibilityLabel={getTextModeLabel()}
-                style={{ padding: 8 }}
-              >
-                <MaterialIcons
-                  name={getTextModeIcon()}
-                  size={20}
-                  color={theme.colors.onSurface}
-                />
-              </TouchableOpacity>
-            )}
             {onToggleAllOriginal && textDisplayMode === "both" && (
               <TouchableOpacity
                 onPress={onToggleAllOriginal}
@@ -252,6 +239,20 @@ export default function PlayAppBar({
                 />
               </TouchableOpacity>
             )}
+            {onToggleTextMode && (
+              <TouchableOpacity
+                onPress={onToggleTextMode}
+                accessibilityLabel={getTextModeLabel()}
+                style={{ padding: 8 }}
+              >
+                <MaterialIcons
+                  name={getTextModeIcon()}
+                  size={20}
+                  color={theme.colors.onSurface}
+                />
+              </TouchableOpacity>
+            )}
+
             <SettingsMenu />
           </View>
         </View>
@@ -289,19 +290,6 @@ export default function PlayAppBar({
           <View
             style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
           >
-            {onToggleTextMode && (
-              <TouchableOpacity
-                onPress={onToggleTextMode}
-                accessibilityLabel={getTextModeLabel()}
-                style={{ padding: 8 }}
-              >
-                <MaterialIcons
-                  name={getTextModeIcon()}
-                  size={20}
-                  color={theme.colors.onSurface}
-                />
-              </TouchableOpacity>
-            )}
             {onToggleAllOriginal && textDisplayMode === "both" && (
               <TouchableOpacity
                 onPress={onToggleAllOriginal}
@@ -318,6 +306,19 @@ export default function PlayAppBar({
                       ? "chevron-collapse-outline"
                       : "chevron-expand-outline"
                   }
+                  size={20}
+                  color={theme.colors.onSurface}
+                />
+              </TouchableOpacity>
+            )}
+            {onToggleTextMode && (
+              <TouchableOpacity
+                onPress={onToggleTextMode}
+                accessibilityLabel={getTextModeLabel()}
+                style={{ padding: 8 }}
+              >
+                <MaterialIcons
+                  name={getTextModeIcon()}
                   size={20}
                   color={theme.colors.onSurface}
                 />
