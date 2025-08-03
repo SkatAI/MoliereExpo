@@ -106,6 +106,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     number | undefined
   >();
   const [hasNavigated, setHasNavigated] = useState(false);
+  const [allOriginalExpanded, setAllOriginalExpanded] = useState(false);
   // const navigationKeyRef = useRef<string>("");
   const isMountedRef = useRef(true);
 
@@ -131,6 +132,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   // Handle bottom sheet state change
   const handleBottomSheetChange = useCallback((index: number) => {
     setIsBottomSheetOpen(index !== -1);
+  }, []);
+
+  // Handle toggle all original text
+  const toggleAllOriginalExpanded = useCallback(() => {
+    setAllOriginalExpanded((prev) => !prev);
   }, []);
 
   // Handle scroll to top when changing scenes
@@ -246,6 +252,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           onBack={() => navigation.goBack()}
           onLayout={onAppBarLayout}
           onSettings={() => {}}
+          allOriginalExpanded={allOriginalExpanded}
+          onToggleAllOriginal={toggleAllOriginalExpanded}
         />
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -273,6 +281,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         onSettings={() => {}}
         isPreviousDisabled={isFirstScene}
         isNextDisabled={isLastScene}
+        allOriginalExpanded={allOriginalExpanded}
+        onToggleAllOriginal={toggleAllOriginalExpanded}
       />
 
       {currentScene ? (
@@ -309,6 +319,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
               verses={verses}
               highlightedVerseId={highlightedVerseId}
               parentScrollViewRef={scrollViewRef}
+              allOriginalExpanded={allOriginalExpanded}
+              onToggleAllOriginal={toggleAllOriginalExpanded}
             />
 
             <BottomSceneNavigation

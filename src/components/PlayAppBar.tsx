@@ -22,6 +22,8 @@ interface PlayAppBarProps {
   isPreviousDisabled?: boolean;
   isNextDisabled?: boolean;
   onLayout?: (event: any) => void;
+  allOriginalExpanded?: boolean;
+  onToggleAllOriginal?: () => void;
 }
 
 export default function PlayAppBar({
@@ -34,6 +36,8 @@ export default function PlayAppBar({
   isPreviousDisabled = false,
   isNextDisabled = false,
   onLayout,
+  allOriginalExpanded = false,
+  onToggleAllOriginal,
 }: PlayAppBarProps) {
   const [menuVisible, setMenuVisible] = useState(false);
   const {
@@ -184,7 +188,25 @@ export default function PlayAppBar({
         </View>
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>
-          <View style={{ margin: 4 }}>
+          <View
+            style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
+          >
+            {onToggleAllOriginal && (
+              <Appbar.Action
+                icon={
+                  allOriginalExpanded
+                    ? "chevron-collapse-outline"
+                    : "chevron-expand-outline"
+                }
+                onPress={onToggleAllOriginal}
+                size={20}
+                accessibilityLabel={
+                  allOriginalExpanded
+                    ? "Collapse all original text"
+                    : "Expand all original text"
+                }
+              />
+            )}
             <SettingsMenu />
           </View>
         </View>
@@ -219,7 +241,25 @@ export default function PlayAppBar({
         </View>
 
         <View style={{ flex: 1, alignItems: "flex-end" }}>
-          <View style={{ margin: 4 }}>
+          <View
+            style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
+          >
+            {onToggleAllOriginal && (
+              <Appbar.Action
+                icon={
+                  allOriginalExpanded
+                    ? "chevron-collapse-outline"
+                    : "chevron-expand-outline"
+                }
+                onPress={onToggleAllOriginal}
+                size={20}
+                accessibilityLabel={
+                  allOriginalExpanded
+                    ? "Collapse all original text"
+                    : "Expand all original text"
+                }
+              />
+            )}
             <SettingsMenu />
           </View>
         </View>

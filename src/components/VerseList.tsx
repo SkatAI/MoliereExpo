@@ -15,6 +15,8 @@ interface VerseListProps {
   loading: boolean;
   highlightedVerseId?: number;
   parentScrollViewRef?: React.RefObject<ScrollView | null>;
+  allOriginalExpanded?: boolean;
+  onToggleAllOriginal?: () => void;
 }
 
 export interface VerseListRef {
@@ -22,7 +24,17 @@ export interface VerseListRef {
 }
 
 const VerseList = forwardRef<VerseListRef, VerseListProps>(
-  ({ verses, loading, highlightedVerseId, parentScrollViewRef }, ref) => {
+  (
+    {
+      verses,
+      loading,
+      highlightedVerseId,
+      parentScrollViewRef,
+      allOriginalExpanded = false,
+      onToggleAllOriginal,
+    },
+    ref,
+  ) => {
     const theme = useTheme();
     const { isDyslexicFont } = useThemeMode();
     const originalNumberLines = 1;
@@ -175,6 +187,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                 <Text
                   variant="bodySmall"
                   numberOfLines={
+                    allOriginalExpanded ||
                     expandedVerses.has((verse.id || index).toString())
                       ? undefined
                       : originalNumberLines
@@ -206,6 +219,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
         handleTextLayout,
         toggleExpanded,
         isDyslexicFont,
+        allOriginalExpanded,
       ],
     );
 
