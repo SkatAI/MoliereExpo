@@ -33,46 +33,51 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
       />
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={{ paddingBottom: 32 }}
+        contentContainerStyle={{ paddingBottom: 32, alignItems: "center" }}
         contentInsetAdjustmentBehavior="automatic"
       >
-        {imageSource && (
-          <Image
-            source={imageSource}
-            style={{
-              width: screenWidth,
-              height: screenWidth * 0.8,
-              resizeMode: "cover",
-            }}
-          />
-        )}
-
-        {play.subtitle && (
-          <Text
-            variant="titleSmall"
-            style={{ marginBottom: 16, paddingHorizontal: 16 }}
-          >
-            {play.subtitle}
-          </Text>
-        )}
-
-        <View style={{ paddingHorizontal: 16 }}>
-          {play.summary && (
-            <InfoCard title="En quelques mots" content={play.summary} />
+        <View style={{ maxWidth: 800, width: "100%" }}>
+          {imageSource && (
+            <View style={{ alignItems: "center", marginBottom: 16 }}>
+              <Image
+                source={imageSource}
+                style={{
+                  width: Math.min(600, screenWidth),
+                  height: Math.min(600, screenWidth) * 0.8,
+                  maxWidth: 600,
+                  resizeMode: "cover",
+                }}
+              />
+            </View>
           )}
 
-          {play.detailed_summary && (
-            <InfoCard
-              title="Le résumé complet"
-              content={play.detailed_summary}
-            />
+          {play.subtitle && (
+            <Text
+              variant="titleSmall"
+              style={{ marginBottom: 16, paddingHorizontal: 16 }}
+            >
+              {play.subtitle}
+            </Text>
           )}
 
-          {play.presentation && (
-            <InfoCard title="Le contexte" content={play.presentation} />
-          )}
+          <View style={{ paddingHorizontal: 16 }}>
+            {play.summary && (
+              <InfoCard title="En quelques mots" content={play.summary} />
+            )}
 
-          {play.quote && <InfoCard title="Citation" content={play.quote} />}
+            {play.detailed_summary && (
+              <InfoCard
+                title="Le résumé complet"
+                content={play.detailed_summary}
+              />
+            )}
+
+            {play.presentation && (
+              <InfoCard title="Le contexte" content={play.presentation} />
+            )}
+
+            {play.quote && <InfoCard title="Citation" content={play.quote} />}
+          </View>
         </View>
       </ScrollView>
 

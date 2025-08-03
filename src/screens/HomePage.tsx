@@ -75,25 +75,31 @@ export default function HomePage({ navigation, route }: HomePageProps) {
   }
 
   const renderHeader = () => (
-    <View>
-      <Text
-        variant="headlineMedium"
-        style={{ marginHorizontal: 8, textAlign: "center" }}
-      >
-        ❤️❤️ Molière ❤️❤️
-      </Text>
-      <Text
-        variant="bodyMedium"
-        style={{ marginHorizontal: 8, marginBottom: 16, textAlign: "center" }}
-      >
-        Depuis 400 ans, la langue de Molière a bien évolué. Voici la version
-        moderne des pièces de Molière.
-      </Text>
+    <View style={{ alignItems: "center" }}>
+      <View style={{ maxWidth: 800, width: "100%" }}>
+        <Text
+          variant="headlineMedium"
+          style={{ marginHorizontal: 8, textAlign: "center" }}
+        >
+          ❤️❤️ Molière ❤️❤️
+        </Text>
+        <Text
+          variant="bodyMedium"
+          style={{ marginHorizontal: 8, marginBottom: 16, textAlign: "center" }}
+        >
+          Depuis 400 ans, la langue de Molière a bien évolué. Voici la version
+          moderne des pièces de Molière.
+        </Text>
+      </View>
     </View>
   );
 
   const renderItem = ({ item }: { item: Play }) => (
-    <PlayListItem play={item} onPress={handlePlayPress} />
+    <View style={{ alignItems: "center" }}>
+      <View style={{ maxWidth: 800, width: "100%" }}>
+        <PlayListItem play={item} onPress={handlePlayPress} />
+      </View>
+    </View>
   );
 
   const handleClearData = () => {
@@ -119,21 +125,30 @@ export default function HomePage({ navigation, route }: HomePageProps) {
   };
 
   const renderFooter = () => (
-    <View style={{ paddingVertical: 32, paddingHorizontal: 16 }}>
-      <Button
-        mode="contained"
-        onPress={handleClearData}
-        buttonColor="#d32f2f"
-        textColor="white"
+    <View style={{ alignItems: "center" }}>
+      <View
+        style={{
+          maxWidth: 800,
+          width: "100%",
+          paddingVertical: 32,
+          paddingHorizontal: 16,
+        }}
       >
-        Effacer toutes les données stockées
-      </Button>
-      <Text
-        variant="bodySmall"
-        style={{ marginTop: 8, textAlign: "center", opacity: 0.6 }}
-      >
-        (Debug: Efface les positions de lecture sauvegardées)
-      </Text>
+        <Button
+          mode="contained"
+          onPress={handleClearData}
+          buttonColor="#d32f2f"
+          textColor="white"
+        >
+          Effacer toutes les données stockées
+        </Button>
+        <Text
+          variant="bodySmall"
+          style={{ marginTop: 8, textAlign: "center", opacity: 0.6 }}
+        >
+          (Debug: Efface les positions de lecture sauvegardées)
+        </Text>
+      </View>
     </View>
   );
 

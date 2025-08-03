@@ -296,39 +296,42 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             contentContainerStyle={{
               padding: 16,
               paddingBottom: 32,
+              alignItems: "center",
             }}
             showsVerticalScrollIndicator={true}
           >
-            {verses.length > 0 && (
-              <View style={{ marginBottom: 0 }}>
-                <CharacterAvatars
-                  playKey={play.play_key}
-                  verses={verses}
-                  onCharacterPress={handleCharacterPress}
-                />
-              </View>
-            )}
+            <View style={{ maxWidth: 800, width: "100%" }}>
+              {verses.length > 0 && (
+                <View style={{ marginBottom: 0 }}>
+                  <CharacterAvatars
+                    playKey={play.play_key}
+                    verses={verses}
+                    onCharacterPress={handleCharacterPress}
+                  />
+                </View>
+              )}
 
-            <SceneSummary scene={currentScene} />
+              <SceneSummary scene={currentScene} />
 
-            <Divider style={{ marginBottom: 16 }} />
+              <Divider style={{ marginBottom: 16 }} />
 
-            <VerseList
-              ref={verseListRef}
-              loading={false}
-              verses={verses}
-              highlightedVerseId={highlightedVerseId}
-              parentScrollViewRef={scrollViewRef}
-              allOriginalExpanded={allOriginalExpanded}
-              onToggleAllOriginal={toggleAllOriginalExpanded}
-            />
+              <VerseList
+                ref={verseListRef}
+                loading={false}
+                verses={verses}
+                highlightedVerseId={highlightedVerseId}
+                parentScrollViewRef={scrollViewRef}
+                allOriginalExpanded={allOriginalExpanded}
+                onToggleAllOriginal={toggleAllOriginalExpanded}
+              />
 
-            <BottomSceneNavigation
-              onPrevious={navigateToPrevious}
-              onNext={navigateToNext}
-              isFirstScene={isFirstScene}
-              isLastScene={isLastScene}
-            />
+              <BottomSceneNavigation
+                onPrevious={navigateToPrevious}
+                onNext={navigateToNext}
+                isFirstScene={isFirstScene}
+                isLastScene={isLastScene}
+              />
+            </View>
           </ScrollView>
         </GestureDetector>
       ) : (

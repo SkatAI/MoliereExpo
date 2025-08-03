@@ -83,13 +83,17 @@ export default function CharactersPage({
 
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingBottom: 32,
+          alignItems: "center",
+        }}
         contentInsetAdjustmentBehavior="automatic"
       >
         {loading ? (
           <ActivityIndicator size="large" style={{ marginTop: 32 }} />
         ) : (
-          <>
+          <View style={{ maxWidth: 800, width: "100%" }}>
             {graphImageSource && (
               <>
                 <TouchableOpacity
@@ -101,7 +105,7 @@ export default function CharactersPage({
                     source={graphImageSource}
                     style={{
                       width: "100%",
-                      height: 256,
+                      height: 500,
                       borderRadius: 8,
                     }}
                     contentFit="contain"
@@ -203,7 +207,7 @@ export default function CharactersPage({
                 Aucun personnage disponible
               </Text>
             )}
-          </>
+          </View>
         )}
       </ScrollView>
 
