@@ -18,7 +18,7 @@ import {
 import BottomSheet from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StackScreenProps } from "@react-navigation/stack";
-import { Play, Character } from "../types";
+import { Play, Character, TextDisplayMode } from "../types";
 import BottomBar from "../components/BottomBar";
 import CharacterBottomSheet from "../components/CharacterBottomSheet";
 import PlayAppBar from "../components/PlayAppBar";
@@ -107,6 +107,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   >();
   const [hasNavigated, setHasNavigated] = useState(false);
   const [allOriginalExpanded, setAllOriginalExpanded] = useState(false);
+  const [textDisplayMode, setTextDisplayMode] =
+    useState<TextDisplayMode>("both");
   // const navigationKeyRef = useRef<string>("");
   const isMountedRef = useRef(true);
 
@@ -137,6 +139,20 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   // Handle toggle all original text
   const toggleAllOriginalExpanded = useCallback(() => {
     setAllOriginalExpanded((prev) => !prev);
+  }, []);
+
+  // Handle toggle text display mode
+  const toggleTextDisplayMode = useCallback(() => {
+    setTextDisplayMode((prev) => {
+      switch (prev) {
+        case "both":
+          return "modern";
+        case "modern":
+          return "original";
+        case "original":
+          return "both";
+      }
+    });
   }, []);
 
   // Handle scroll to top when changing scenes
@@ -254,6 +270,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           onSettings={() => {}}
           allOriginalExpanded={allOriginalExpanded}
           onToggleAllOriginal={toggleAllOriginalExpanded}
+          textDisplayMode={textDisplayMode}
+          onToggleTextMode={toggleTextDisplayMode}
         />
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -283,6 +301,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         isNextDisabled={isLastScene}
         allOriginalExpanded={allOriginalExpanded}
         onToggleAllOriginal={toggleAllOriginalExpanded}
+        textDisplayMode={textDisplayMode}
+        onToggleTextMode={toggleTextDisplayMode}
       />
 
       {currentScene ? (
@@ -323,6 +343,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                 parentScrollViewRef={scrollViewRef}
                 allOriginalExpanded={allOriginalExpanded}
                 onToggleAllOriginal={toggleAllOriginalExpanded}
+                textDisplayMode={textDisplayMode}
               />
 
               <BottomSceneNavigation

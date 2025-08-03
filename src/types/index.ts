@@ -49,3 +49,5 @@ export interface ActStructure {
   act_number: number;
   scenes: number[];
 }
+
+export type TextDisplayMode = "both" | "modern" | "original";

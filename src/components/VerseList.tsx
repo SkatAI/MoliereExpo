@@ -6,7 +6,7 @@ import React, {
 } from "react";
 import { View, TouchableOpacity, ScrollView } from "react-native";
 import { ActivityIndicator, Text, useTheme } from "react-native-paper";
-import { Verse } from "../types";
+import { Verse, TextDisplayMode } from "../types";
 import { useLimitedSet } from "../hooks/useLimitedState";
 import { useThemeMode } from "../contexts/ThemeContext";
 
@@ -17,6 +17,7 @@ interface VerseListProps {
   parentScrollViewRef?: React.RefObject<ScrollView | null>;
   allOriginalExpanded?: boolean;
   onToggleAllOriginal?: () => void;
+  textDisplayMode?: TextDisplayMode;
 }
 
 export interface VerseListRef {
@@ -32,6 +33,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
       parentScrollViewRef,
       allOriginalExpanded = false,
       onToggleAllOriginal,
+      textDisplayMode = "both",
     },
     ref,
   ) => {
@@ -136,76 +138,102 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
               </Text>
             </View>
 
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "baseline",
-                marginBottom: 8,
-                marginLeft: 32,
-              }}
-            >
-              <Text
-                variant="bodyMedium"
+            {textDisplayMode !== "original" && (
+              <View
                 style={{
-                  textAlign: "left",
+                  flexDirection: "row",
+                  alignItems: "baseline",
+                  marginBottom: 8,
+                  marginLeft: 32,
                 }}
-              >
-                {verse.modern}
-              </Text>
-            </View>
-
-            <View style={{ marginLeft: 64 }}>
-              {/* Hidden text to measure full length */}
-              <Text
-                variant="bodySmall"
-                onTextLayout={(event) =>
-                  handleTextLayout(verse.id || index, event)
-                }
-                style={{
-                  textAlign: "left",
-                  opacity: 0,
-                  lineHeight: 20,
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  zIndex: -1,
-                  fontFamily: isDyslexicFont
-                    ? "OpenDyslexic-Italic"
-                    : "Merriweather",
-                }}
-              >
-                {`${verse.original}`}
-              </Text>
-
-              <TouchableOpacity
-                onPress={() =>
-                  multiLineVerses.has((verse.id || index).toString()) &&
-                  toggleExpanded(verse.id || index)
-                }
-                disabled={!multiLineVerses.has((verse.id || index).toString())}
               >
                 <Text
-                  variant="bodySmall"
-                  numberOfLines={
-                    allOriginalExpanded ||
-                    expandedVerses.has((verse.id || index).toString())
-                      ? undefined
-                      : originalNumberLines
-                  }
+                  variant="bodyMedium"
                   style={{
                     textAlign: "left",
-                    opacity: 0.7,
-                    lineHeight: 20,
-                    color: theme.colors.tertiary,
-                    fontFamily: isDyslexicFont
-                      ? "OpenDyslexic-Italic"
-                      : "Merriweather",
                   }}
                 >
-                  {`        ${verse.original}`}
+                  {verse.modern}
                 </Text>
-              </TouchableOpacity>
-            </View>
+              </View>
+            )}
+
+            {textDisplayMode !== "modern" && (
+              <View
+                style={{ marginLeft: textDisplayMode === "original" ? 32 : 64 }}
+              >
+                {/* Hidden text to measure full length - only needed for 'both' mode */}
+                {textDisplayMode === "both" && (
+                  <Text
+                    variant="bodySmall"
+                    onTextLayout={(event) =>
+                      handleTextLayout(verse.id || index, event)
+                    }
+                    style={{
+                      textAlign: "left",
+                      opacity: 0,
+                      lineHeight: 20,
+                      position: "absolute",
+                      left: 0,
+                      right: 0,
+                      zIndex: -1,
+                      fontFamily: isDyslexicFont
+                        ? "OpenDyslexic-Italic"
+                        : "Merriweather",
+                    }}
+                  >
+                    {`${verse.original}`}
+                  </Text>
+                )}
+
+                {textDisplayMode === "both" ? (
+                  <TouchableOpacity
+                    onPress={() =>
+                      multiLineVerses.has((verse.id || index).toString()) &&
+                      toggleExpanded(verse.id || index)
+                    }
+                    disabled={
+                      !multiLineVerses.has((verse.id || index).toString())
+                    }
+                  >
+                    <Text
+                      variant="bodySmall"
+                      numberOfLines={
+                        allOriginalExpanded ||
+                        expandedVerses.has((verse.id || index).toString())
+                          ? undefined
+                          : originalNumberLines
+                      }
+                      style={{
+                        textAlign: "left",
+                        opacity: 0.7,
+                        lineHeight: 20,
+                        color: theme.colors.tertiary,
+                        fontFamily: isDyslexicFont
+                          ? "OpenDyslexic-Italic"
+                          : "Merriweather",
+                      }}
+                    >
+                      {`        ${verse.original}`}
+                    </Text>
+                  </TouchableOpacity>
+                ) : (
+                  // Original only mode - no indentation, always expanded
+                  <Text
+                    variant="bodyMedium"
+                    style={{
+                      textAlign: "left",
+                      lineHeight: 24,
+                      fontFamily: isDyslexicFont
+                        ? "OpenDyslexic-Italic"
+                        : "Merriweather",
+                    }}
+                  >
+                    {verse.original}
+                  </Text>
+                )}
+              </View>
+            )}
           </View>
         );
       },
@@ -220,6 +248,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
         toggleExpanded,
         isDyslexicFont,
         allOriginalExpanded,
+        textDisplayMode,
       ],
     );
 

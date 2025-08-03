@@ -11,6 +11,7 @@ import {
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useThemeMode } from "../contexts/ThemeContext";
 import AutoScalingText from "./AutoScalingText";
+import { TextDisplayMode } from "../types";
 
 interface PlayAppBarProps {
   title: string;
@@ -24,6 +25,8 @@ interface PlayAppBarProps {
   onLayout?: (event: any) => void;
   allOriginalExpanded?: boolean;
   onToggleAllOriginal?: () => void;
+  textDisplayMode?: TextDisplayMode;
+  onToggleTextMode?: () => void;
 }
 
 export default function PlayAppBar({
@@ -38,6 +41,8 @@ export default function PlayAppBar({
   onLayout,
   allOriginalExpanded = false,
   onToggleAllOriginal,
+  textDisplayMode = "both",
+  onToggleTextMode,
 }: PlayAppBarProps) {
   const [menuVisible, setMenuVisible] = useState(false);
   const {
@@ -49,6 +54,28 @@ export default function PlayAppBar({
     toggleDyslexicFont,
   } = useThemeMode();
   const theme = useTheme();
+
+  const getTextModeIcon = () => {
+    switch (textDisplayMode) {
+      case "both":
+        return "vertical-align-center";
+      case "modern":
+        return "vertical-align-top";
+      case "original":
+        return "vertical-align-bottom";
+    }
+  };
+
+  const getTextModeLabel = () => {
+    switch (textDisplayMode) {
+      case "both":
+        return "Show both texts";
+      case "modern":
+        return "Show modern text only";
+      case "original":
+        return "Show original text only";
+    }
+  };
 
   const SettingsMenu = () => (
     <Menu
@@ -191,7 +218,20 @@ export default function PlayAppBar({
           <View
             style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
           >
-            {onToggleAllOriginal && (
+            {onToggleTextMode && (
+              <TouchableOpacity
+                onPress={onToggleTextMode}
+                accessibilityLabel={getTextModeLabel()}
+                style={{ padding: 8 }}
+              >
+                <MaterialIcons
+                  name={getTextModeIcon()}
+                  size={20}
+                  color={theme.colors.onSurface}
+                />
+              </TouchableOpacity>
+            )}
+            {onToggleAllOriginal && textDisplayMode === "both" && (
               <TouchableOpacity
                 onPress={onToggleAllOriginal}
                 accessibilityLabel={
@@ -249,7 +289,20 @@ export default function PlayAppBar({
           <View
             style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
           >
-            {onToggleAllOriginal && (
+            {onToggleTextMode && (
+              <TouchableOpacity
+                onPress={onToggleTextMode}
+                accessibilityLabel={getTextModeLabel()}
+                style={{ padding: 8 }}
+              >
+                <MaterialIcons
+                  name={getTextModeIcon()}
+                  size={20}
+                  color={theme.colors.onSurface}
+                />
+              </TouchableOpacity>
+            )}
+            {onToggleAllOriginal && textDisplayMode === "both" && (
               <TouchableOpacity
                 onPress={onToggleAllOriginal}
                 accessibilityLabel={
