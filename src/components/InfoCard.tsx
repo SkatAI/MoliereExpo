@@ -18,7 +18,7 @@ export default function InfoCard({
   return (
     <Card style={{ marginBottom: 16 }}>
       <Card.Content>
-        <Text variant="labelLarge" style={{ marginBottom: 4 }}>
+        <Text variant="titleMedium" style={{ marginBottom: 4 }}>
           {title}
         </Text>
         <TouchableOpacity onPress={() => setIsExpanded((e) => !e)}>

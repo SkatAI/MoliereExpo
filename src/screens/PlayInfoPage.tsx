@@ -6,7 +6,6 @@ import { Play } from "../types";
 import InfoCard from "../components/InfoCard";
 import BottomBar from "../components/BottomBar";
 import PlayAppBar from "../components/PlayAppBar";
-import ClickableText from "../components/ClickableText";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getPlayImageSource } from "../assets/imageMap";
 
@@ -48,19 +47,6 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
           />
         )}
 
-        {play.detailed_summary && (
-          <ClickableText
-            text={play.detailed_summary}
-            play={play}
-            variant="bodyMedium"
-            style={{
-              paddingHorizontal: 16,
-              paddingTop: 16,
-              paddingBottom: 16,
-            }}
-          />
-        )}
-
         {play.subtitle && (
           <Text
             variant="titleSmall"
@@ -73,6 +59,13 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
         <View style={{ paddingHorizontal: 16 }}>
           {play.summary && (
             <InfoCard title="En quelques mots" content={play.summary} />
+          )}
+
+          {play.detailed_summary && (
+            <InfoCard
+              title="Le résumé complet"
+              content={play.detailed_summary}
+            />
           )}
 
           {play.presentation && (
