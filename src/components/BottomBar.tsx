@@ -22,17 +22,20 @@ export default function BottomBar({
     {
       value: "read",
       label: "Texte",
-      icon: "ticket-outline",
+      iconOutline: "ticket-outline",
+      iconFilled: "ticket",
     },
     {
       value: "presentation",
       label: "Fiches",
-      icon: "bulb-outline",
+      iconOutline: "bulb-outline",
+      iconFilled: "bulb",
     },
     {
       value: "characters",
       label: "Personnages",
-      icon: "people-outline",
+      iconOutline: "people-outline",
+      iconFilled: "people",
     },
   ];
 
@@ -91,9 +94,9 @@ export default function BottomBar({
                 onPress={() => onValueChange(button.value)}
               >
                 <Ionicons
-                  name={button.icon as any}
+                  name={isActive ? button.iconFilled : button.iconOutline}
                   size={20}
-                  color={isActive ? "tomato" : "gray"}
+                  color={isActive ? theme.colors.primary : theme.colors.onSurfaceVariant}
                 />
               </TouchableOpacity>
             );
