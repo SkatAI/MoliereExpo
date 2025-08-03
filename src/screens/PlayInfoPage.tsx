@@ -26,7 +26,7 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
   return (
     <Surface style={{ flex: 1 }}>
       <PlayAppBar
-        title={`${play.title} - Informations`}
+        title={`${play.title}`}
         variant="simple"
         onBack={() => navigation.goBack()}
         onSettings={() => {}}
