@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View } from "react-native";
+import { View, TouchableOpacity } from "react-native";
 import {
   Appbar,
   Text,
@@ -192,20 +192,25 @@ export default function PlayAppBar({
             style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
           >
             {onToggleAllOriginal && (
-              <Appbar.Action
-                icon={
-                  allOriginalExpanded
-                    ? "chevron-collapse-outline"
-                    : "chevron-expand-outline"
-                }
+              <TouchableOpacity
                 onPress={onToggleAllOriginal}
-                size={20}
                 accessibilityLabel={
                   allOriginalExpanded
                     ? "Collapse all original text"
                     : "Expand all original text"
                 }
-              />
+                style={{ padding: 8 }}
+              >
+                <Ionicons
+                  name={
+                    allOriginalExpanded
+                      ? "chevron-collapse-outline"
+                      : "chevron-expand-outline"
+                  }
+                  size={20}
+                  color={theme.colors.onSurface}
+                />
+              </TouchableOpacity>
             )}
             <SettingsMenu />
           </View>
@@ -245,20 +250,25 @@ export default function PlayAppBar({
             style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
           >
             {onToggleAllOriginal && (
-              <Appbar.Action
-                icon={
-                  allOriginalExpanded
-                    ? "chevron-collapse-outline"
-                    : "chevron-expand-outline"
-                }
+              <TouchableOpacity
                 onPress={onToggleAllOriginal}
-                size={20}
                 accessibilityLabel={
                   allOriginalExpanded
                     ? "Collapse all original text"
                     : "Expand all original text"
                 }
-              />
+                style={{ padding: 8 }}
+              >
+                <Ionicons
+                  name={
+                    allOriginalExpanded
+                      ? "chevron-collapse-outline"
+                      : "chevron-expand-outline"
+                  }
+                  size={20}
+                  color={theme.colors.onSurface}
+                />
+              </TouchableOpacity>
             )}
             <SettingsMenu />
           </View>
