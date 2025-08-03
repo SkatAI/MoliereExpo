@@ -68,7 +68,7 @@ export default function HomeBottomBar({
             disabled={!hasLastViewed}
           >
             <Ionicons
-              name="time-outline"
+              name="refresh-outline"
               size={20}
               color={
                 hasLastViewed
