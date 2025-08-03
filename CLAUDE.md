@@ -53,54 +53,6 @@ src/
 - Use proper typing for navigation props
 - Type all function parameters and return values
 
-## Development Commands
-
-```bash
-npx expo run:android    # Run on Android
-npx expo run:ios        # Run on iOS
-```
-
-## Code Style Rules
-
-### Component Example
-
-```tsx
-import React from "react";
-import { StyleSheet } from "react-native";
-import { Surface, Text, useTheme } from "react-native-paper";
-
-export default function MyComponent() {
-  const theme = useTheme();
-
-  return (
-    <Surface>
-      <Text variant="headlineMedium">Title</Text>
-    </Surface>
-  );
-}
-```
-
-### Navigation Setup
-
-```tsx
-type RootStackParamList = {
-  Home: undefined;
-  Play: { play: Play };
-};
-
-// In component
-const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-navigation.navigate("Play", { play });
-```
-
-## Dependencies Management
-
-- **Core**: expo, react, react-native, typescript
-- **UI**: react-native-paper, react-native-safe-area-context
-- **Navigation**: @react-navigation/native, @react-navigation/stack, react-native-screens, react-native-gesture-handler
-- **Database**: expo-sqlite, expo-file-system
-- **Dev**: @babel/core, @types/react
-
 ## Banned Practices
 
 - ❌ Hardcoded colors (`#1976d2`)
@@ -141,16 +93,9 @@ After finishing your tasks, always run prettier to format the code.
 npx prettier . --write
 ```
 
-## git
-
-- short commit messages
-- no need to specify Generated with Claude or co-authored by Claude. You are the only developper here.
-
-## memory leaks
+## prevent memory leaks
 
 In order to avoid memory leaks follow these rules
-
-# Memory Leak Prevention Rules
 
 **Always cleanup in useEffect:**
 
@@ -218,3 +163,9 @@ expandedItems.has(id);
 - Growing arrays/objects with no size limit
 - Lists getting slower over time
 - RAM usage increasing during navigation
+
+## General
+
+- ask me clarifying questions before jumping into implementation
+- don't be a sycophant. Critisize my code when relevant.
+- respect DRY, YAGNI, KISS principles. Do not overengineer.

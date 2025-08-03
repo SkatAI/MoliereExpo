@@ -11,8 +11,13 @@ import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getAllPlays } from "../services/playService";
-import { clearAllStoredData } from "../services/storageService";
+import {
+  clearAllStoredData,
+  getNavigationHistory,
+} from "../services/storageService";
 import PlayListItem from "../components/PlayListItem";
+import HomeBottomBar from "../components/HomeBottomBar";
+import { useNavigationHistory } from "../hooks/useNavigationHistory";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -28,11 +33,14 @@ export default function HomePage({ navigation, route }: HomePageProps) {
   const [plays, setPlays] = useState<Play[]>([]);
   const [loading, setLoading] = useState(true);
   const [showSnackbar, setShowSnackbar] = useState(false);
+  const [hasLastViewed, setHasLastViewed] = useState(false);
   const { handlePlayPress } = usePlayNavigation();
+  const { navigateToLastViewed } = useNavigationHistory();
   console.log("🏠 [HomePage] State:", {
     playsCount: plays.length,
     loading,
     showSnackbar,
+    hasLastViewed,
   });
 
   useEffect(() => {
@@ -47,7 +55,13 @@ export default function HomePage({ navigation, route }: HomePageProps) {
       }
     };
 
+    const checkLastViewed = async () => {
+      const history = await getNavigationHistory();
+      setHasLastViewed(!!history);
+    };
+
     loadPlays();
+    checkLastViewed();
   }, []);
 
   if (loading) {
@@ -97,6 +111,7 @@ export default function HomePage({ navigation, route }: HomePageProps) {
           onPress: async () => {
             await clearAllStoredData();
             setShowSnackbar(true);
+            setHasLastViewed(false);
           },
         },
       ],
@@ -131,6 +146,10 @@ export default function HomePage({ navigation, route }: HomePageProps) {
         ListHeaderComponent={renderHeader}
         ListFooterComponent={renderFooter}
         contentInsetAdjustmentBehavior="automatic"
+      />
+      <HomeBottomBar
+        onRestorePress={navigateToLastViewed}
+        hasLastViewed={hasLastViewed}
       />
       <Snackbar
         visible={showSnackbar}

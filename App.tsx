@@ -21,6 +21,10 @@ import { getDatabase } from "./src/services/database";
 import { getAllPlays } from "./src/services/playService";
 import { ThemeProvider, useThemeMode } from "./src/contexts/ThemeContext";
 import { createScaledTheme } from "./src/utils/createScaledTheme";
+import {
+  saveNavigationHistory,
+  NavigationHistory,
+} from "./src/services/storageService";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
@@ -143,10 +147,29 @@ function AppContent() {
   return (
     <NavigationContainer
       onStateChange={(state) => {
-        console.log(
-          "🧭 [Navigation] State changed:",
-          state?.routes?.[state.index]?.name,
-        );
+        if (!state) return;
+
+        const currentRoute = state.routes[state.index];
+        console.log("🧭 [Navigation] State changed:", currentRoute.name);
+
+        // Save navigation history for non-Home screens
+        if (
+          currentRoute.name !== "Home" &&
+          (currentRoute.name === "PlayInfo" ||
+            currentRoute.name === "Characters" ||
+            currentRoute.name === "Scenes")
+        ) {
+          // Only save the play_key, not the entire play object
+          const params = currentRoute.params as any;
+          const history: NavigationHistory = {
+            screen: currentRoute.name,
+            params: {
+              play_key: params?.play?.play_key,
+            },
+            timestamp: Date.now(),
+          };
+          saveNavigationHistory(history);
+        }
       }}
     >
       <Stack.Navigator

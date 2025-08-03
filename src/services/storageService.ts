@@ -57,3 +57,58 @@ export const clearAllStoredData = async (): Promise<void> => {
     console.error("Error clearing all stored data:", error);
   }
 };
+
+export interface NavigationHistory {
+  screen: string;
+  params: any;
+  timestamp: number;
+}
+
+const NAVIGATION_HISTORY_KEY = "navigation_history";
+
+export const saveNavigationHistory = async (
+  history: NavigationHistory,
+): Promise<void> => {
+  try {
+    console.log("💾 [storageService] Saving navigation history:", history);
+    await AsyncStorage.setItem(NAVIGATION_HISTORY_KEY, JSON.stringify(history));
+  } catch (error) {
+    console.error(
+      "💾 [storageService] Error saving navigation history:",
+      error,
+    );
+  }
+};
+
+export const getNavigationHistory =
+  async (): Promise<NavigationHistory | null> => {
+    try {
+      console.log("💾 [storageService] Getting navigation history");
+      const value = await AsyncStorage.getItem(NAVIGATION_HISTORY_KEY);
+      if (value) {
+        const history = JSON.parse(value);
+        console.log("💾 [storageService] Found navigation history:", history);
+        return history;
+      }
+      console.log("💾 [storageService] No navigation history found");
+      return null;
+    } catch (error) {
+      console.error(
+        "💾 [storageService] Error loading navigation history:",
+        error,
+      );
+      return null;
+    }
+  };
+
+export const clearNavigationHistory = async (): Promise<void> => {
+  try {
+    await AsyncStorage.removeItem(NAVIGATION_HISTORY_KEY);
+    console.log("💾 [storageService] Navigation history cleared");
+  } catch (error) {
+    console.error(
+      "💾 [storageService] Error clearing navigation history:",
+      error,
+    );
+  }
+};
