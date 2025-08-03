@@ -4,8 +4,7 @@ import { Play } from "../types";
 
 type RootStackParamList = {
   Home: undefined;
-  Play: { play: Play };
-  Resume: { play: Play };
+  PlayInfo: { play: Play };
   Characters: { play: Play };
   Scenes: { play: Play };
 };
@@ -34,10 +33,7 @@ export function usePlayNavigation(play?: Play) {
     );
     switch (value) {
       case "presentation":
-        navigation.navigate("Play", { play });
-        break;
-      case "summary":
-        navigation.navigate("Resume", { play });
+        navigation.navigate("PlayInfo", { play });
         break;
       case "characters":
         navigation.navigate("Characters", { play });

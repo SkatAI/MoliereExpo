@@ -13,8 +13,7 @@ import {
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import HomePage from "./src/screens/HomePage";
-import PlayPage from "./src/screens/PlayPage";
-import ResumePage from "./src/screens/ResumePage";
+import PlayInfoPage from "./src/screens/PlayInfoPage";
 import CharactersPage from "./src/screens/CharactersPage";
 import ScenesPage from "./src/screens/ScenesPage";
 import { Play } from "./src/types";
@@ -25,8 +24,7 @@ import { createScaledTheme } from "./src/utils/createScaledTheme";
 
 type RootStackParamList = {
   Home: { plays: Play[] };
-  Play: { play: Play; plays: Play[] };
-  Resume: { play: Play; plays: Play[] };
+  PlayInfo: { play: Play; plays: Play[] };
   Characters: { play: Play; plays: Play[] };
   Scenes: { play: Play; plays: Play[] };
 };
@@ -160,8 +158,7 @@ function AppContent() {
           component={HomePage}
           initialParams={{ plays }}
         />
-        <Stack.Screen name="Play" component={PlayPage} />
-        <Stack.Screen name="Resume" component={ResumePage} />
+        <Stack.Screen name="PlayInfo" component={PlayInfoPage} />
         <Stack.Screen name="Characters" component={CharactersPage} />
         <Stack.Screen name="Scenes" component={ScenesPage} />
       </Stack.Navigator>

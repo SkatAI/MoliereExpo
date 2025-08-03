@@ -32,8 +32,7 @@ import SceneSummary from "../components/SceneSummary";
 
 type RootStackParamList = {
   Home: undefined;
-  Play: { play: Play };
-  Resume: { play: Play };
+  PlayInfo: { play: Play };
   Characters: { play: Play };
   Scenes: { play: Play };
 };

@@ -30,11 +30,6 @@ export default function BottomBar({
       icon: "bulb-outline",
     },
     {
-      value: "summary",
-      label: "Résumé",
-      icon: "document-text-outline",
-    },
-    {
       value: "characters",
       label: "Personnages",
       icon: "people-outline",

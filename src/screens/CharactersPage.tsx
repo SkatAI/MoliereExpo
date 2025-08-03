@@ -24,8 +24,7 @@ import {
 
 type RootStackParamList = {
   Home: undefined;
-  Play: { play: Play };
-  Resume: { play: Play };
+  PlayInfo: { play: Play };
   Characters: { play: Play };
 };
 
