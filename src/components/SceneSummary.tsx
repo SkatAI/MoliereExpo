@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useCallback } from "react";
 import { View, StyleSheet, TouchableOpacity } from "react-native";
 import { Text, useTheme } from "react-native-paper";
 import { Scene } from "../types";
@@ -12,16 +12,19 @@ interface SceneSummaryProps {
 const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 5 }) => {
   const theme = useTheme();
   const [isExpanded, setIsExpanded] = useState(false);
-
-  // Simple character count estimation (approximately 50 chars per line)
-  const shouldShowToggle = useMemo(() => {
-    const estimatedLines = Math.ceil(scene.summary.length / 50);
-    return estimatedLines > maxLines;
-  }, [scene.summary, maxLines]);
+  const [shouldShowToggle, setShouldShowToggle] = useState(false);
 
   const toggleExpanded = useCallback(() => {
     setIsExpanded((prev) => !prev);
   }, []);
+
+  const handleTextLayout = useCallback(
+    (event: any) => {
+      const { lines } = event.nativeEvent;
+      setShouldShowToggle(lines.length > maxLines);
+    },
+    [maxLines],
+  );
 
   const styles = StyleSheet.create({
     container: {
@@ -67,6 +70,21 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 5 }) => {
           />
         )}
       </View>
+
+      {/* Hidden text to measure actual lines */}
+      <Text
+        variant="bodyMedium"
+        onTextLayout={handleTextLayout}
+        style={{
+          position: "absolute",
+          opacity: 0,
+          left: 0,
+          right: 0,
+          zIndex: -1,
+        }}
+      >
+        {scene.summary}
+      </Text>
 
       <Text
         variant="bodyMedium"
