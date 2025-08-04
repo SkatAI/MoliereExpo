@@ -107,9 +107,11 @@ export default function PlayAppBar({
               setMenuVisible(false);
             }}
             style={{
-              transform: [{ scale: 1 }],
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
             }}
-            activeOpacity={0.7}
+            activeOpacity={0.3}
           >
             <Ionicons
               name="moon"
@@ -142,9 +144,11 @@ export default function PlayAppBar({
               setMenuVisible(false);
             }}
             style={{
-              transform: [{ scale: 1 }],
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
             }}
-            activeOpacity={0.7}
+            activeOpacity={0.3}
           >
             <Ionicons
               name="sunny"
