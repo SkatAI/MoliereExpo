@@ -28,9 +28,18 @@ export default function InfoCard({
       >
         <TouchableOpacity
           onPress={() => setIsExpanded((e) => !e)}
-          style={{ flex: 1 }}
+          style={{ flex: 1, flexDirection: "row", alignItems: "center" }}
         >
-          <Text variant="titleMedium" style={{ marginBottom: 4 }}>
+          <Ionicons
+            name="arrow-forward-outline"
+            size={20}
+            color={theme.colors.onSurface}
+            style={{ marginRight: 8 }}
+          />
+          <Text
+            variant="titleMedium"
+            style={{ marginBottom: 4, color: theme.colors.primary }}
+          >
             {title}
           </Text>
         </TouchableOpacity>
