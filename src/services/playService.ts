@@ -100,16 +100,10 @@ export const getCharactersBySlugs = async (
 // ===== SCENE OPERATIONS =====
 
 export const getPlayScenes = async (playKey: string): Promise<Scene[]> => {
-  console.log("🗄️ [playService] getPlayScenes called for:", playKey);
   const db = await getDatabase();
   const result = await db.getAllAsync<Scene>(
     "SELECT * FROM scenes WHERE play_key = ? ORDER BY act, scene",
     [playKey],
-  );
-  console.log(
-    "🗄️ [playService] getPlayScenes returned:",
-    result.length,
-    "scenes",
   );
   return result;
 };
@@ -134,23 +128,10 @@ export const getSceneVerses = async (
   act: number,
   scene: number,
 ): Promise<Verse[]> => {
-  console.log(
-    "🗄️ [playService] getSceneVerses called for:",
-    playKey,
-    "act:",
-    act,
-    "scene:",
-    scene,
-  );
   const db = await getDatabase();
   const result = await db.getAllAsync<Verse>(
     "SELECT * FROM verses WHERE play_key = ? AND act = ? AND scene = ? ORDER BY verse_id ASC",
     [playKey, act, scene],
-  );
-  console.log(
-    "🗄️ [playService] getSceneVerses returned:",
-    result.length,
-    "verses",
   );
   return result;
 };

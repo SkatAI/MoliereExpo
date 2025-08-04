@@ -20,8 +20,6 @@ export function useNavigationHistory() {
   const navigateToLastViewed = async () => {
     const history = await getLastViewedPage();
     if (history && navigation && history.params?.play_key) {
-      console.log("Navigating to last viewed:", history);
-
       // Retrieve the full play object from the database
       const play = await getPlay(history.params.play_key);
       if (play) {

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ScrollView, Image, Dimensions, View } from "react-native";
-import { Surface, Text, useTheme } from "react-native-paper";
+import { Surface, Text } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import InfoCard from "../components/InfoCard";

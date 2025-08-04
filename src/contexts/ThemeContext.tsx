@@ -25,7 +25,6 @@ const FONT_SIZE_STORAGE_KEY = "app_font_size";
 const DYSLEXIC_FONT_STORAGE_KEY = "app_dyslexic_font";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  console.log("🎨 [ThemeProvider] Component rendered");
   const [themeMode, setThemeModeState] = useState<ThemeMode>("system");
   const [fontSize, setFontSizeState] = useState<FontSize>("medium");
   const [isDyslexicFont, setDyslexicFontState] = useState<boolean>(false);
@@ -36,23 +35,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       ? systemColorScheme === "dark"
       : themeMode === "dark";
 
-  console.log("🎨 [ThemeProvider] State:", {
-    themeMode,
-    fontSize,
-    isDyslexicFont,
-    isDark,
-    systemColorScheme,
-  });
-
   useEffect(() => {
-    console.log(
-      "🎨 [ThemeProvider] useEffect - loadSettingsFromStorage triggered",
-    );
     loadSettingsFromStorage();
   }, []);
 
   const loadSettingsFromStorage = async () => {
-    console.log("🎨 [ThemeProvider] loadSettingsFromStorage started");
     try {
       const [savedTheme, savedFontSize, savedDyslexicFont] = await Promise.all([
         AsyncStorage.getItem(THEME_STORAGE_KEY),
@@ -60,14 +47,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         AsyncStorage.getItem(DYSLEXIC_FONT_STORAGE_KEY),
       ]);
 
-      console.log("🎨 [ThemeProvider] Loaded settings:", {
-        savedTheme,
-        savedFontSize,
-        savedDyslexicFont,
-      });
-
       if (savedTheme && ["system", "light", "dark"].includes(savedTheme)) {
-        console.log("🎨 [ThemeProvider] Setting theme to:", savedTheme);
         setThemeModeState(savedTheme as ThemeMode);
       }
 

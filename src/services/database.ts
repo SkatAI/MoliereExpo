@@ -10,9 +10,6 @@ export const getDatabase = async (): Promise<SQLite.SQLiteDatabase> => {
   if (!db) {
     const dbPath = `${FileSystem.documentDirectory}SQLite/${DATABASE_NAME}`;
 
-    // Always copy fresh database from bundle on each launch
-    console.log("Copying fresh database from bundle...");
-
     // Ensure SQLite directory exists
     await FileSystem.makeDirectoryAsync(
       `${FileSystem.documentDirectory}SQLite`,
@@ -28,8 +25,6 @@ export const getDatabase = async (): Promise<SQLite.SQLiteDatabase> => {
       from: asset.localUri!,
       to: dbPath,
     });
-
-    console.log("Database copied to:", dbPath);
 
     db = await SQLite.openDatabaseAsync(DATABASE_NAME);
     await db.execAsync("PRAGMA foreign_keys = ON;");
