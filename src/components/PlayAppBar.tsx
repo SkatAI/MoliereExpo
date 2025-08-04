@@ -99,29 +99,75 @@ export default function PlayAppBar({
           gap: 8,
         }}
       >
-        <Ionicons
-          name="moon"
-          size={20}
-          color={(theme.colors as any).moonIcon}
-          style={{ opacity: isDark ? 1 : 0.4 }}
-        />
-        <Switch
-          value={!isDark}
-          onValueChange={() => {
-            toggleTheme();
-            setMenuVisible(false);
-          }}
-          style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
-        />
-        <Ionicons
-          name="sunny"
-          size={20}
-          color={(theme.colors as any).sunIcon}
-          style={{ opacity: isDark ? 0.4 : 1 }}
-        />
+        {/* Moon icon - only clickable in light mode */}
+        {!isDark ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleTheme();
+              setMenuVisible(false);
+            }}
+            style={{
+              transform: [{ scale: 1 }],
+            }}
+            activeOpacity={0.7}
+          >
+            <Ionicons
+              name="moon"
+              size={16}
+              color={(theme.colors as any).moonIcon}
+              style={{ opacity: 0.4 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <Ionicons
+            name="moon"
+            size={24}
+            color={(theme.colors as any).moonIcon}
+            style={{ opacity: 1 }}
+          />
+        )}
+
+        <Text
+          variant="bodyMedium"
+          style={{ opacity: 0.2, paddingHorizontal: 4 }}
+        >
+          |
+        </Text>
+
+        {/* Sun icon - only clickable in dark mode */}
+        {isDark ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleTheme();
+              setMenuVisible(false);
+            }}
+            style={{
+              transform: [{ scale: 1 }],
+            }}
+            activeOpacity={0.7}
+          >
+            <Ionicons
+              name="sunny"
+              size={16}
+              color={(theme.colors as any).sunIcon}
+              style={{ opacity: 0.4 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <Ionicons
+            name="sunny"
+            size={24}
+            color={(theme.colors as any).sunIcon}
+            style={{ opacity: 1 }}
+          />
+        )}
       </View>
       <Divider />
-      <View
+      <TouchableOpacity
+        onPress={() => {
+          toggleFontSize();
+          setMenuVisible(false);
+        }}
         style={{
           flexDirection: "row",
           alignItems: "center",
@@ -133,29 +179,25 @@ export default function PlayAppBar({
       >
         <MaterialIcons
           name="format-size"
-          size={fontSize === "medium" ? 20 : 16}
+          size={fontSize === "medium" ? 12 : 12}
           color={
             fontSize === "medium" ? theme.colors.primary : theme.colors.outline
           }
           style={{ opacity: fontSize === "medium" ? 1 : 0.4 }}
         />
-        <Switch
-          value={fontSize === "large"}
-          onValueChange={() => {
-            toggleFontSize();
-            setMenuVisible(false);
-          }}
-          style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
-        />
+        <Text variant="bodyMedium" style={{ opacity: 0.3 }}>
+          |
+        </Text>
         <MaterialIcons
           name="format-size"
-          size={fontSize === "large" ? 24 : 18}
+          // size={fontSize === "large" ? 24 : 16}
+          size={fontSize === "large" ? 24 : 24}
           color={
             fontSize === "large" ? theme.colors.primary : theme.colors.outline
           }
           style={{ opacity: fontSize === "large" ? 1 : 0.4 }}
         />
-      </View>
+      </TouchableOpacity>
       <Divider />
       <View
         style={{
