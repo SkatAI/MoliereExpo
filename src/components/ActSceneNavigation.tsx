@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { ScrollView, View, TouchableOpacity, Dimensions } from "react-native";
+import { ScrollView, View, TouchableOpacity } from "react-native";
 import { Text, useTheme } from "react-native-paper";
 import { Scene } from "../types";
 import { toRoman } from "../utils/romanNumerals";
@@ -159,7 +159,6 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
   onSceneChange,
 }) => {
   const theme = useTheme();
-  const screenWidth = Dimensions.get("window").width;
 
   // Get unique act numbers
   const actNumbers = React.useMemo(() => {

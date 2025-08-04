@@ -40,7 +40,6 @@ type RootStackParamList = {
 type ScenesPageProps = StackScreenProps<RootStackParamList, "Scenes">;
 
 export default function ScenesPage({ navigation, route }: ScenesPageProps) {
-  const componentId = useRef(Math.random().toString(36).substr(2, 9));
   const { play } = route.params;
   const targetAct = (route.params as any)?.targetAct;
   const targetScene = (route.params as any)?.targetScene;

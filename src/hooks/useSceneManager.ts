@@ -87,7 +87,6 @@ export function useSceneManager(
       options?.initialScene &&
       scenes.length > 0
     ) {
-      const targetKey = `${options.initialAct}-${options.initialScene}`;
       navigateToScene(options.initialAct, options.initialScene);
     }
 
@@ -224,6 +223,7 @@ export function useSceneManager(
 
         setVerses(sceneVerses);
       } catch (error) {
+        console.error("Error loading verses:", error);
         setVerses([]);
       }
     };
