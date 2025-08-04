@@ -86,21 +86,32 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
               }}
             >
               {play.summary && (
-                <InfoCard title="En quelques mots" content={play.summary} />
+                <InfoCard
+                  title="En quelques mots"
+                  content={play.summary}
+                  play={play}
+                />
               )}
 
               {play.detailed_summary && (
                 <InfoCard
                   title="Le résumé complet"
                   content={play.detailed_summary}
+                  play={play}
                 />
               )}
 
               {play.presentation && (
-                <InfoCard title="Le contexte" content={play.presentation} />
+                <InfoCard
+                  title="Le contexte"
+                  content={play.presentation}
+                  play={play}
+                />
               )}
 
-              {play.quote && <InfoCard title="Citation" content={play.quote} />}
+              {play.quote && (
+                <InfoCard title="Citation" content={play.quote} play={play} />
+              )}
             </View>
           </View>
         </View>

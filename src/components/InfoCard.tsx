@@ -2,16 +2,20 @@ import React, { useState } from "react";
 import { TouchableOpacity, View } from "react-native";
 import { Text, useTheme } from "react-native-paper";
 import { Ionicons } from "@expo/vector-icons";
+import ClickableText from "./ClickableText";
+import { Play } from "../types";
 
 interface InfoCardProps {
   title: string;
   content: string;
+  play: Play;
   num_lines?: number;
 }
 
 export default function InfoCard({
   title,
   content,
+  play,
   num_lines = 2,
 }: InfoCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -54,9 +58,12 @@ export default function InfoCard({
         )}
       </View>
       {isExpanded && (
-        <Text variant="bodyMedium" style={{ paddingLeft: 16 }}>
-          {content}
-        </Text>
+        <ClickableText
+          text={content}
+          play={play}
+          variant="bodyMedium"
+          style={{ paddingLeft: 16 }}
+        />
       )}
     </View>
   );
