@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { ScrollView, Image, Dimensions, View } from "react-native";
-import { Surface, Text } from "react-native-paper";
+import { Surface, Text, useTheme } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import InfoCard from "../components/InfoCard";
@@ -20,8 +20,15 @@ type PlayInfoPageProps = StackScreenProps<RootStackParamList, "PlayInfo">;
 export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
   const { play } = route.params;
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
+  const theme = useTheme();
   const imageSource = getPlayImageSource(play.play_key.toLowerCase());
   const screenWidth = Dimensions.get("window").width;
+  const [hasHorizontalSpace, setHasHorizontalSpace] = useState(false);
+
+  const handleImageLayout = (event: any) => {
+    const { width } = event.nativeEvent.layout;
+    setHasHorizontalSpace(width < screenWidth * 0.95);
+  };
 
   return (
     <Surface style={{ flex: 1 }}>
@@ -38,9 +45,16 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
       >
         <View style={{ maxWidth: 800, width: "100%" }}>
           {imageSource && (
-            <View style={{ alignItems: "center", marginBottom: 16 }}>
+            <View
+              style={{
+                alignItems: "center",
+                marginBottom: 16,
+                marginTop: hasHorizontalSpace ? 16 : 0,
+              }}
+            >
               <Image
                 source={imageSource}
+                onLayout={handleImageLayout}
                 style={{
                   width: Math.min(600, screenWidth),
                   height: Math.min(600, screenWidth) * 0.8,
