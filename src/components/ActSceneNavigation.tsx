@@ -81,11 +81,23 @@ const NavScroll: React.FC<NavScrollProps> = ({
   }, [selectedValue, numbers, title, isOverflowing, getScrollPositionForIndex]);
 
   return (
-    <View style={{ flexDirection: "row", alignItems: "center" }}>
+    <View
+      style={{
+        flex: 1,
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: align === "right" ? "flex-end" : "flex-start",
+      }}
+    >
       <ScrollView
         ref={scrollViewRef}
         horizontal
         showsHorizontalScrollIndicator={false}
+        style={{ flexGrow: 0 }}
+        contentContainerStyle={{
+          flexGrow: align === "right" ? 1 : 0,
+          justifyContent: align === "right" ? "flex-end" : "flex-start",
+        }}
         onLayout={(event) => {
           setContainerWidth(event.nativeEvent.layout.width);
         }}
@@ -219,11 +231,14 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           alignSelf: "center",
         }}
       >
+        {/* Left spacer */}
+        <View style={{ flex: 1, minWidth: 20 }} />
+
         {/* Act Navigation - Right aligned */}
         <View
           style={{
-            flex: 1,
             paddingRight: 8,
+            maxWidth: screenWidth * 0.35,
           }}
         >
           <NavScroll
@@ -248,7 +263,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
         </View>
 
         {/* Scenes Section - Left aligned */}
-        <View style={{ flex: 1, paddingLeft: 8 }}>
+        <View style={{ paddingLeft: 8, maxWidth: screenWidth * 0.35 }}>
           {currentScene && currentActScenes.length > 0 && (
             <NavScroll
               title="scene"
@@ -259,6 +274,9 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
             />
           )}
         </View>
+
+        {/* Right spacer */}
+        <View style={{ flex: 1, minWidth: 20 }} />
       </View>
     </View>
   );
