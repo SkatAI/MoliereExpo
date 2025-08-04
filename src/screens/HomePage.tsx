@@ -1,20 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { FlatList, View, Alert } from "react-native";
-import {
-  Surface,
-  Text,
-  ActivityIndicator,
-  Button,
-  Snackbar,
-} from "react-native-paper";
+import { FlatList, View } from "react-native";
+import { Surface, Text, ActivityIndicator } from "react-native-paper";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
 import { getAllPlays } from "../services/playService";
-import {
-  clearAllStoredData,
-  getNavigationHistory,
-} from "../services/storageService";
+import { getNavigationHistory } from "../services/storageService";
 import PlayListItem from "../components/PlayListItem";
 import HomeBottomBar from "../components/HomeBottomBar";
 import { useNavigationHistory } from "../hooks/useNavigationHistory";
@@ -31,7 +22,6 @@ type HomePageProps = StackScreenProps<RootStackParamList, "Home">;
 export default function HomePage({ navigation, route }: HomePageProps) {
   const [plays, setPlays] = useState<Play[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showSnackbar, setShowSnackbar] = useState(false);
   const [hasLastViewed, setHasLastViewed] = useState(false);
   const { handlePlayPress } = usePlayNavigation();
   const { navigateToLastViewed } = useNavigationHistory();
@@ -95,56 +85,6 @@ export default function HomePage({ navigation, route }: HomePageProps) {
     </View>
   );
 
-  const handleClearData = () => {
-    Alert.alert(
-      "Effacer toutes les données",
-      "Êtes-vous sûr de vouloir effacer toutes les données stockées (positions de lecture, etc.) ?",
-      [
-        {
-          text: "Annuler",
-          style: "cancel",
-        },
-        {
-          text: "Effacer",
-          style: "destructive",
-          onPress: async () => {
-            await clearAllStoredData();
-            setShowSnackbar(true);
-            setHasLastViewed(false);
-          },
-        },
-      ],
-    );
-  };
-
-  const renderFooter = () => (
-    <View style={{ alignItems: "center" }}>
-      <View
-        style={{
-          maxWidth: 800,
-          width: "100%",
-          paddingVertical: 32,
-          paddingHorizontal: 16,
-        }}
-      >
-        <Button
-          mode="contained"
-          onPress={handleClearData}
-          buttonColor="#d32f2f"
-          textColor="white"
-        >
-          Effacer toutes les données stockées
-        </Button>
-        <Text
-          variant="bodySmall"
-          style={{ marginTop: 8, textAlign: "center", opacity: 0.6 }}
-        >
-          (Debug: Efface les positions de lecture sauvegardées)
-        </Text>
-      </View>
-    </View>
-  );
-
   return (
     <Surface style={{ flex: 1 }}>
       <FlatList
@@ -152,20 +92,12 @@ export default function HomePage({ navigation, route }: HomePageProps) {
         renderItem={renderItem}
         keyExtractor={(item) => item.play_key}
         ListHeaderComponent={renderHeader}
-        ListFooterComponent={renderFooter}
         contentInsetAdjustmentBehavior="automatic"
       />
       <HomeBottomBar
         onRestorePress={navigateToLastViewed}
         hasLastViewed={hasLastViewed}
       />
-      <Snackbar
-        visible={showSnackbar}
-        onDismiss={() => setShowSnackbar(false)}
-        duration={3000}
-      >
-        Toutes les données ont été effacées
-      </Snackbar>
     </Surface>
   );
 }
