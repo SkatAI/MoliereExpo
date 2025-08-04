@@ -10,6 +10,7 @@ interface NavScrollProps {
   selectedValue: number | null;
   onChange: (value: number) => void;
   align?: "left" | "right";
+  featuredScenes?: number[]; // Scene numbers that are featured
 }
 
 const NavScroll: React.FC<NavScrollProps> = ({
@@ -18,6 +19,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
   selectedValue,
   onChange,
   align = "left",
+  featuredScenes = [],
 }) => {
   const theme = useTheme();
   const scrollViewRef = useRef<ScrollView>(null);
@@ -111,36 +113,57 @@ const NavScroll: React.FC<NavScrollProps> = ({
             justifyContent: align === "right" ? "flex-end" : "flex-start",
           }}
         >
-          {displayNumbers.map((number) => (
-            <TouchableOpacity
-              key={number}
-              onPress={() => onChange(number)}
-              style={{
-                marginHorizontal: 6,
-                minHeight: 44,
-                paddingVertical: 8,
-                paddingHorizontal: 6,
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <Text
+          {displayNumbers.map((number) => {
+            const isSelected = selectedValue === number;
+            const isFeatured =
+              title === "scene" && featuredScenes.includes(number);
+
+            return (
+              <TouchableOpacity
+                key={number}
+                onPress={() => onChange(number)}
                 style={{
-                  fontSize: title === "acte" ? 18 : 16,
-                  fontWeight: selectedValue === number ? "bold" : "normal",
-                  color:
-                    selectedValue === number
-                      ? theme.colors.primary
-                      : theme.colors.onSurfaceVariant,
-                  borderBottomWidth: selectedValue === number ? 2 : 0,
-                  borderBottomColor: theme.colors.primary,
-                  opacity: 1,
+                  marginHorizontal: 6,
+                  minHeight: 44,
+                  paddingVertical: 8,
+                  paddingHorizontal: 6,
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
-                {formatNumber(number)}
-              </Text>
-            </TouchableOpacity>
-          ))}
+                <View style={{ alignItems: "center", position: "relative" }}>
+                  {isFeatured && (
+                    <Text
+                      style={{
+                        position: "absolute",
+                        top: -8,
+                        fontSize: 8,
+                        lineHeight: 8,
+                        color: theme.colors.primary,
+                        opacity: 0.6,
+                      }}
+                    >
+                      •
+                    </Text>
+                  )}
+                  <Text
+                    style={{
+                      fontSize: title === "acte" ? 18 : 16,
+                      fontWeight: isSelected ? "bold" : "normal",
+                      color: isSelected
+                        ? theme.colors.primary
+                        : theme.colors.onSurfaceVariant,
+                      borderBottomWidth: isSelected ? 2 : 0,
+                      borderBottomColor: theme.colors.primary,
+                      opacity: isFeatured ? 1 : 0.85,
+                    }}
+                  >
+                    {formatNumber(number)}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </ScrollView>
     </View>
@@ -174,6 +197,14 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
       .filter((scene) => scene.act === currentScene.act)
       .map((scene) => scene.scene)
       .sort((a, b) => a - b);
+  }, [scenes, currentScene]);
+
+  // Get featured scenes for current act
+  const featuredScenesInCurrentAct = React.useMemo(() => {
+    if (!currentScene) return [];
+    return scenes
+      .filter((scene) => scene.act === currentScene.act && scene.featured)
+      .map((scene) => scene.scene);
   }, [scenes, currentScene]);
 
   const handleActChange = (act: number) => {
@@ -241,6 +272,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
               selectedValue={currentScene.scene}
               onChange={handleSceneChange}
               align="left"
+              featuredScenes={featuredScenesInCurrentAct}
             />
           )}
         </View>

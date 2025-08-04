@@ -30,6 +30,7 @@ export interface Scene {
   personnages: string;
   subtitle: string;
   summary: string;
+  featured: boolean;
 }
 
 export interface Verse {
