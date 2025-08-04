@@ -20,7 +20,6 @@ type PlayInfoPageProps = StackScreenProps<RootStackParamList, "PlayInfo">;
 export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
   const { play } = route.params;
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
-  const theme = useTheme();
   const imageSource = getPlayImageSource(play.play_key.toLowerCase());
   const screenWidth = Dimensions.get("window").width;
   const imageWidth = Math.min(600, screenWidth);
