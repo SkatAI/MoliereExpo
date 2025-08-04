@@ -6,6 +6,7 @@ interface AutoScalingTextProps {
   children: string;
   variant?: "titleLarge" | "titleMedium";
   style?: any;
+  align?: "left" | "center" | "right";
 }
 
 // Font size steps for scaling down - moved outside component to avoid dependency issues
@@ -15,6 +16,7 @@ export default function AutoScalingText({
   children,
   variant = "titleLarge",
   style,
+  align = "center",
 }: AutoScalingTextProps) {
   const theme = useTheme();
   const [fontSize, setFontSize] = useState<number>(22);
@@ -74,7 +76,16 @@ export default function AutoScalingText({
   return (
     <View
       onLayout={handleLayout}
-      style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems:
+          align === "left"
+            ? "flex-start"
+            : align === "right"
+              ? "flex-end"
+              : "center",
+      }}
     >
       <RNText
         style={[
@@ -82,7 +93,7 @@ export default function AutoScalingText({
             fontSize,
             fontWeight: variant === "titleLarge" ? "400" : "500",
             color: theme.colors.onSurface,
-            textAlign: "center",
+            textAlign: align,
           },
           style,
         ]}

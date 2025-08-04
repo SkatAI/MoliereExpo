@@ -189,7 +189,9 @@ export default function PlayAppBar({
           />
         )}
         <View style={{ flex: 1, paddingHorizontal: 16 }}>
-          <AutoScalingText variant="titleLarge">{title}</AutoScalingText>
+          <AutoScalingText variant="titleLarge" align="left">
+            {title}
+          </AutoScalingText>
         </View>
         <SettingsMenu />
       </Appbar.Header>
@@ -207,7 +209,7 @@ export default function PlayAppBar({
             paddingLeft: 8,
           }}
         >
-          <AutoScalingText variant="titleLarge" style={{ textAlign: "left" }}>
+          <AutoScalingText variant="titleLarge" align="left">
             {title}
           </AutoScalingText>
         </View>
@@ -268,7 +270,6 @@ export default function PlayAppBar({
             size={20}
           />
         )}
-        {/* {onBack && <Appbar.BackAction onPress={onBack} size={20} />} */}
         <View
           style={{
             flex: 1,
@@ -277,7 +278,7 @@ export default function PlayAppBar({
             paddingRight: 8,
           }}
         >
-          <AutoScalingText variant="titleLarge" style={{ textAlign: "left" }}>
+          <AutoScalingText variant="titleLarge" align="left">
             {title}
           </AutoScalingText>
         </View>
