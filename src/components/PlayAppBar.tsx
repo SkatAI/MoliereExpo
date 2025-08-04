@@ -199,22 +199,20 @@ export default function PlayAppBar({
   if (variant === "loading") {
     return (
       <Appbar.Header onLayout={onLayout} style={{ zIndex: 200, maxHeight: 48 }}>
-        <View style={{ flex: 1 }} />
-
         <View
           style={{
+            flex: 1,
             flexDirection: "row",
             alignItems: "center",
-            justifyContent: "center",
-            flex: 2,
+            paddingLeft: 8,
           }}
         >
-          <View style={{ paddingHorizontal: 8, flex: 1 }}>
-            <AutoScalingText variant="titleLarge">{title}</AutoScalingText>
-          </View>
+          <AutoScalingText variant="titleLarge" style={{ textAlign: "left" }}>
+            {title}
+          </AutoScalingText>
         </View>
 
-        <View style={{ flex: 1, alignItems: "flex-end" }}>
+        <View style={{ alignItems: "flex-end" }}>
           <View
             style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
           >
@@ -271,22 +269,20 @@ export default function PlayAppBar({
           />
         )}
         {/* {onBack && <Appbar.BackAction onPress={onBack} size={20} />} */}
-        <View style={{ flex: 1 }} />
-
         <View
           style={{
+            flex: 1,
             flexDirection: "row",
             alignItems: "center",
-            justifyContent: "center",
-            flex: 2,
+            paddingRight: 8,
           }}
         >
-          <View style={{ paddingHorizontal: 8, flex: 1 }}>
-            <AutoScalingText variant="titleLarge">{title}</AutoScalingText>
-          </View>
+          <AutoScalingText variant="titleLarge" style={{ textAlign: "left" }}>
+            {title}
+          </AutoScalingText>
         </View>
 
-        <View style={{ flex: 1, alignItems: "flex-end" }}>
+        <View style={{ alignItems: "flex-end" }}>
           <View
             style={{ flexDirection: "row", alignItems: "center", margin: 4 }}
           >

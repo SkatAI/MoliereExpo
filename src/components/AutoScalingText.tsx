@@ -87,8 +87,9 @@ export default function AutoScalingText({
           style,
         ]}
         adjustsFontSizeToFit={true}
-        minimumFontScale={0.6}
+        minimumFontScale={0.5}
         numberOfLines={1}
+        ellipsizeMode="tail"
       >
         {children}
       </RNText>
