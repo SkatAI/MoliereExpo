@@ -83,7 +83,6 @@ const NavScroll: React.FC<NavScrollProps> = ({
   return (
     <View
       style={{
-        flex: 1,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: align === "right" ? "flex-end" : "flex-start",
@@ -159,14 +158,6 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
   currentScene,
   onSceneChange,
 }) => {
-  console.log("🎯 [ActSceneNavigation] Component rendered");
-  console.log("🎯 [ActSceneNavigation] Props:", {
-    scenesCount: scenes.length,
-    currentScene: currentScene
-      ? `Act ${currentScene.act} Scene ${currentScene.scene}`
-      : "null",
-  });
-
   const theme = useTheme();
   const screenWidth = Dimensions.get("window").width;
 
@@ -187,30 +178,15 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
   }, [scenes, currentScene]);
 
   const handleActChange = (act: number) => {
-    console.log("🎯 [ActSceneNavigation] handleActChange called - act:", act);
     // When changing act, go to first scene of that act
     const firstSceneOfAct = scenes.find((scene) => scene.act === act);
     if (firstSceneOfAct) {
-      console.log(
-        "🎯 [ActSceneNavigation] Found first scene of act:",
-        firstSceneOfAct.scene,
-      );
       onSceneChange(act, firstSceneOfAct.scene);
     }
   };
 
   const handleSceneChange = (sceneNumber: number) => {
-    console.log(
-      "🎯 [ActSceneNavigation] handleSceneChange called - scene:",
-      sceneNumber,
-    );
     if (currentScene) {
-      console.log(
-        "🎯 [ActSceneNavigation] Calling onSceneChange with act:",
-        currentScene.act,
-        "scene:",
-        sceneNumber,
-      );
       onSceneChange(currentScene.act, sceneNumber);
     }
   };
@@ -224,6 +200,7 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
     >
       <View
         style={{
+          position: "relative",
           flexDirection: "row",
           alignItems: "center",
           maxWidth: 800,
@@ -231,14 +208,13 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           alignSelf: "center",
         }}
       >
-        {/* Left spacer */}
-        <View style={{ flex: 1, minWidth: 20 }} />
-
-        {/* Act Navigation - Right aligned */}
+        {/* Act Navigation - Right aligned in left half */}
         <View
           style={{
-            paddingRight: 8,
-            maxWidth: screenWidth * 0.35,
+            width: "50%",
+            paddingRight: 30,
+            flexDirection: "row",
+            justifyContent: "flex-end",
           }}
         >
           <NavScroll
@@ -250,20 +226,15 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           />
         </View>
 
-        {/* Theater Masks Divider - Centered */}
-        <View style={{ paddingHorizontal: 16 }}>
-          <Text
-            style={{
-              fontSize: 16,
-              opacity: 0.6,
-            }}
-          >
-            🎭
-          </Text>
-        </View>
-
-        {/* Scenes Section - Left aligned */}
-        <View style={{ paddingLeft: 8, maxWidth: screenWidth * 0.35 }}>
+        {/* Scenes Section - Left aligned in right half */}
+        <View
+          style={{
+            width: "50%",
+            paddingLeft: 30,
+            flexDirection: "row",
+            justifyContent: "flex-start",
+          }}
+        >
           {currentScene && currentActScenes.length > 0 && (
             <NavScroll
               title="scene"
@@ -275,8 +246,24 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
           )}
         </View>
 
-        {/* Right spacer */}
-        <View style={{ flex: 1, minWidth: 20 }} />
+        {/* Theater Masks Divider - Absolutely centered */}
+        <View
+          style={{
+            position: "absolute",
+            left: "50%",
+            transform: [{ translateX: -12 }],
+            zIndex: 10,
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 16,
+              opacity: 0.6,
+            }}
+          >
+            🎭
+          </Text>
+        </View>
       </View>
     </View>
   );

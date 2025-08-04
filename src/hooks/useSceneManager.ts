@@ -29,8 +29,6 @@ export function useSceneManager(
   playKey: string,
   options?: SceneManagerOptions,
 ): SceneManagerResult {
-  console.log("🎭 [useSceneManager] Hook initialized with playKey:", playKey);
-
   const { abort, getAbortController } = useAbortController();
   const [loading, setLoading] = useState(true);
   const [currentSceneKey, setCurrentSceneKey] = useState<string>("");
@@ -39,14 +37,6 @@ export function useSceneManager(
   const scenesRef = useRef<Scene[]>([]);
   const currentSceneKeyRef = useRef<string>("");
   const lastOptionsRef = useRef<SceneManagerOptions | undefined>(undefined);
-
-  console.log("🎭 [useSceneManager] Current state:", {
-    loading,
-    currentSceneKey,
-    scenesCount: scenes.length,
-    versesCount: verses.length,
-  });
-  console.log("🎭 [useSceneManager] Options:", options);
 
   // Keep ref in sync with state
   useEffect(() => {
@@ -57,21 +47,8 @@ export function useSceneManager(
   const navigateToScene = useCallback(
     async (act: number, scene: number) => {
       const newKey = `${act}-${scene}`;
-      console.log(
-        "🎭 [navigateToScene] Called with act:",
-        act,
-        "scene:",
-        scene,
-      );
-      console.log(
-        "🎭 [navigateToScene] Current key:",
-        currentSceneKeyRef.current,
-        "New key:",
-        newKey,
-      );
 
       if (newKey === currentSceneKeyRef.current) {
-        console.log("🎭 [navigateToScene] Same scene, skipping navigation");
         return;
       }
 
@@ -79,33 +56,17 @@ export function useSceneManager(
       const sceneExists = scenesRef.current.some(
         (s) => s.act === act && s.scene === scene,
       );
-      console.log(
-        "🎭 [navigateToScene] Scene exists:",
-        sceneExists,
-        "Total scenes:",
-        scenesRef.current.length,
-      );
 
       if (!sceneExists) {
-        console.warn(
-          `🎭 [navigateToScene] Scene ${act}-${scene} does not exist`,
-        );
         return;
       }
 
-      console.log("🎭 [navigateToScene] Setting new currentSceneKey:", newKey);
       setCurrentSceneKey(newKey);
       setVerses([]); // Clear verses while loading new ones
 
       // Save reading position (convert to 0-based index for backward compatibility)
       const actScenes = scenesRef.current.filter((s) => s.act === act);
       const sceneIndex = actScenes.findIndex((s) => s.scene === scene);
-      console.log(
-        "🎭 [navigateToScene] Saving position - act:",
-        act,
-        "sceneIndex:",
-        sceneIndex,
-      );
 
       if (sceneIndex >= 0) {
         await saveReadingPosition(playKey, { act, scene: sceneIndex });
@@ -120,11 +81,6 @@ export function useSceneManager(
       options?.initialAct !== lastOptionsRef.current?.initialAct ||
       options?.initialScene !== lastOptionsRef.current?.initialScene;
 
-    console.log("🎭 [useSceneManager] Options change effect triggered");
-    console.log("🎭 [useSceneManager] Has options changed:", hasOptionsChanged);
-    console.log("🎭 [useSceneManager] Current options:", options);
-    console.log("🎭 [useSceneManager] Last options:", lastOptionsRef.current);
-
     if (
       hasOptionsChanged &&
       options?.initialAct &&
@@ -132,10 +88,6 @@ export function useSceneManager(
       scenes.length > 0
     ) {
       const targetKey = `${options.initialAct}-${options.initialScene}`;
-      console.log(
-        "🎭 [useSceneManager] Navigating to new deeplink scene:",
-        targetKey,
-      );
       navigateToScene(options.initialAct, options.initialScene);
     }
 
@@ -144,14 +96,9 @@ export function useSceneManager(
 
   // Parse current scene key to get act and scene numbers
   const { currentAct, currentSceneNumber } = useMemo(() => {
-    console.log(
-      "🎭 [useSceneManager] Parsing currentSceneKey:",
-      currentSceneKey,
-    );
     if (!currentSceneKey) return { currentAct: null, currentSceneNumber: null };
     const [act, scene] = currentSceneKey.split("-").map(Number);
     const result = { currentAct: act, currentSceneNumber: scene };
-    console.log("🎭 [useSceneManager] Parsed result:", result);
     return result;
   }, [currentSceneKey]);
 
@@ -182,24 +129,16 @@ export function useSceneManager(
 
   // Load all scenes on mount
   useEffect(() => {
-    console.log("🎭 [useSceneManager] useEffect - Load scenes triggered");
     const loadScenes = async () => {
       try {
-        console.log("🎭 [useSceneManager] Loading scenes for play:", playKey);
         setLoading(true);
         const controller = getAbortController();
         const playScenes = await getPlayScenes(playKey);
 
         if (controller.signal.aborted) {
-          console.log("🎭 [useSceneManager] Load scenes aborted");
           return;
         }
 
-        console.log(
-          "🎭 [useSceneManager] Loaded scenes:",
-          playScenes.length,
-          "scenes",
-        );
         setScenes(playScenes);
         scenesRef.current = playScenes;
 
@@ -217,12 +156,6 @@ export function useSceneManager(
             if (sceneExists) {
               initialAct = options.initialAct;
               initialScene = options.initialScene;
-              console.log(
-                "🎭 [useSceneManager] Using provided initial scene - act:",
-                initialAct,
-                "scene:",
-                initialScene,
-              );
             } else {
               console.warn(
                 "🎭 [useSceneManager] Provided initial scene doesn't exist, falling back to saved position",
@@ -233,55 +166,25 @@ export function useSceneManager(
           // Priority 2: Use saved position if no initial scene provided or invalid
           if (initialAct === 1 && initialScene === 1) {
             const savedPosition = await getReadingPosition(playKey);
-            console.log("🎭 [useSceneManager] Saved position:", savedPosition);
 
             if (savedPosition) {
-              console.log(
-                "🎭 [useSceneManager] Using saved position - act:",
-                savedPosition.act,
-                "scene index:",
-                savedPosition.scene,
-              );
-              // savedPosition.scene is a 0-based index from old implementation
               const actScenes = playScenes.filter(
                 (s) => s.act === savedPosition.act,
-              );
-              console.log(
-                "🎭 [useSceneManager] Found",
-                actScenes.length,
-                "scenes in act",
-                savedPosition.act,
               );
               if (actScenes.length > savedPosition.scene) {
                 const targetScene = actScenes[savedPosition.scene];
                 initialAct = targetScene.act;
                 initialScene = targetScene.scene;
-                console.log(
-                  "🎭 [useSceneManager] Resolved to act:",
-                  initialAct,
-                  "scene:",
-                  initialScene,
-                );
               }
             } else {
               // Priority 3: Default to first scene
               const firstScene = playScenes[0];
               initialAct = firstScene.act;
               initialScene = firstScene.scene;
-              console.log(
-                "🎭 [useSceneManager] No saved position, defaulting to first scene - act:",
-                initialAct,
-                "scene:",
-                initialScene,
-              );
             }
           }
 
           const newKey = `${initialAct}-${initialScene}`;
-          console.log(
-            "🎭 [useSceneManager] Setting initial currentSceneKey:",
-            newKey,
-          );
           setCurrentSceneKey(newKey);
         }
       } catch (error) {
@@ -295,7 +198,6 @@ export function useSceneManager(
 
     // Cleanup
     return () => {
-      console.log("🎭 [useSceneManager] Cleaning up scene loading effect");
       abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -303,27 +205,12 @@ export function useSceneManager(
 
   // Load verses when scene changes
   useEffect(() => {
-    console.log(
-      "🎭 [useSceneManager] useEffect - Load verses triggered. Act:",
-      currentAct,
-      "Scene:",
-      currentSceneNumber,
-    );
     if (!currentAct || !currentSceneNumber) {
-      console.log(
-        "🎭 [useSceneManager] No act or scene number, skipping verse load",
-      );
       return;
     }
 
     const loadVerses = async () => {
       try {
-        console.log(
-          "🎭 [useSceneManager] Loading verses for act:",
-          currentAct,
-          "scene:",
-          currentSceneNumber,
-        );
         const controller = getAbortController();
         const sceneVerses = await getSceneVerses(
           playKey,
@@ -332,18 +219,11 @@ export function useSceneManager(
         );
 
         if (controller.signal.aborted) {
-          console.log("🎭 [useSceneManager] Load verses aborted");
           return;
         }
 
-        console.log(
-          "🎭 [useSceneManager] Loaded",
-          sceneVerses.length,
-          "verses",
-        );
         setVerses(sceneVerses);
       } catch (error) {
-        console.error("🎭 [useSceneManager] Error loading verses:", error);
         setVerses([]);
       }
     };
@@ -353,7 +233,6 @@ export function useSceneManager(
 
   // Navigate to previous scene
   const navigateToPrevious = useCallback(() => {
-    console.log("🎭 [navigateToPrevious] Called. currentIndex:", currentIndex);
     if (currentIndex <= 0) return;
     const prevScene = scenes[currentIndex - 1];
     if (prevScene) {
@@ -363,7 +242,6 @@ export function useSceneManager(
 
   // Navigate to next scene
   const navigateToNext = useCallback(() => {
-    console.log("🎭 [navigateToNext] Called. currentIndex:", currentIndex);
     if (currentIndex < 0 || currentIndex >= scenes.length - 1) return;
     const nextScene = scenes[currentIndex + 1];
     if (nextScene) {

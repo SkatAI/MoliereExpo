@@ -46,17 +46,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const targetScene = (route.params as any)?.targetScene;
   const targetVerse = (route.params as any)?.targetVerse;
 
-  console.log(
-    "📖 [ScenesPage] Component mounted/rendered - ID:",
-    componentId.current,
-  );
-  console.log("📖 [ScenesPage] Route params:", {
-    playKey: play.play_key,
-    targetAct,
-    targetScene,
-    targetVerse,
-  });
-
   const { handleTabChange, handleHomePress } = usePlayNavigation(play);
   const insets = useSafeAreaInsets();
   const theme = useTheme();
@@ -72,7 +61,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const snapPoints = useMemo(() => ["40%"], []);
 
   // Use the new scene manager hook
-  console.log("📖 [ScenesPage] Calling useSceneManager");
   const {
     scenes,
     currentScene,
@@ -87,18 +75,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   } = useSceneManager(play.play_key, {
     initialAct: targetAct,
     initialScene: targetScene,
-  });
-
-  console.log("📖 [ScenesPage] useSceneManager returned:", {
-    scenesCount: scenes.length,
-    currentScene: currentScene
-      ? `Act ${currentScene.act} Scene ${currentScene.scene}`
-      : "null",
-    versesCount: verses.length,
-    loading,
-    isFirstScene,
-    isLastScene,
-    progress,
   });
 
   const [appBarHeight, setAppBarHeight] = useState(48);
@@ -177,7 +153,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   // Set hasNavigated when verses are loaded (for deeplink scrolling)
   useEffect(() => {
     if (!loading && verses.length > 0 && targetAct && targetScene) {
-      console.log("📖 [ScenesPage] Verses loaded for deeplink navigation");
       setHasNavigated(true);
       scrollToTop();
     }
@@ -185,25 +160,13 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
   // Handle verse scrolling separately
   useEffect(() => {
-    console.log("📖 [ScenesPage] Verse scrolling useEffect triggered");
-    console.log(
-      "📖 [ScenesPage] targetVerse:",
-      targetVerse,
-      "verses.length:",
-      verses.length,
-      "hasNavigated:",
-      hasNavigated,
-    );
-
     if (targetVerse && verses.length > 0 && hasNavigated) {
-      console.log("📖 [ScenesPage] Scrolling to verse:", targetVerse);
       setTimeout(() => {
         verseListRef.current?.scrollToVerse(targetVerse);
         setHighlightedVerseId(targetVerse);
 
         // Remove highlight after 5 seconds
         setTimeout(() => {
-          console.log("📖 [ScenesPage] Removing verse highlight");
           setHighlightedVerseId(undefined);
         }, 5000);
       }, 100);
@@ -213,12 +176,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   // Handle scene navigation with scroll
   const handleSceneNavigation = useCallback(
     async (act: number, scene: number) => {
-      console.log(
-        "📖 [ScenesPage] handleSceneNavigation called - act:",
-        act,
-        "scene:",
-        scene,
-      );
       await navigateToScene(act, scene);
       scrollToTop();
     },
