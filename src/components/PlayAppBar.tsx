@@ -271,9 +271,10 @@ export default function PlayAppBar({
       <Appbar.Header onLayout={onLayout}>
         {onBack && (
           <Appbar.Action
-            icon="chevron-left-circle-outline"
+            icon="chevron-left"
             onPress={onBack}
             size={20}
+            accessibilityLabel="Go back"
           />
         )}
         <View style={{ flex: 1, paddingHorizontal: 16 }}>
@@ -353,9 +354,10 @@ export default function PlayAppBar({
       <Appbar.Header onLayout={onLayout} style={{ zIndex: 200, maxHeight: 48 }}>
         {onBack && (
           <Appbar.Action
-            icon="chevron-left-circle-outline"
+            icon="chevron-left"
             onPress={onBack}
-            size={20}
+            size={24}
+            accessibilityLabel="Go back"
           />
         )}
         <View
