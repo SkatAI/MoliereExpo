@@ -341,20 +341,16 @@ export default function PlayAppBar({
               <TouchableOpacity
                 onPress={() => {
                   onToggleTextMode();
-                  // Determine the next mode based on current mode
-                  let nextMode: TextDisplayMode;
+                  // Determine the message based on current mode
                   let message: string;
                   switch (textDisplayMode) {
                     case "both":
-                      nextMode = "modern";
                       message = "Seule la version modernisée est affichée";
                       break;
                     case "modern":
-                      nextMode = "original";
                       message = "Seul le texte ancien est affiché";
                       break;
                     case "original":
-                      nextMode = "both";
                       message = "Les 2 versions du texte sont affichées";
                       break;
                   }
@@ -438,20 +434,16 @@ export default function PlayAppBar({
               <TouchableOpacity
                 onPress={() => {
                   onToggleTextMode();
-                  // Determine the next mode based on current mode
-                  let nextMode: TextDisplayMode;
+                  // Determine the message based on current mode
                   let message: string;
                   switch (textDisplayMode) {
                     case "both":
-                      nextMode = "modern";
                       message = "Seule la version modernisée est affichée";
                       break;
                     case "modern":
-                      nextMode = "original";
                       message = "Seul le texte ancien est affiché";
                       break;
                     case "original":
-                      nextMode = "both";
                       message = "Les 2 versions du texte sont affichées";
                       break;
                   }
