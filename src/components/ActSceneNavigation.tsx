@@ -9,6 +9,7 @@ interface NavScrollProps {
   numbers: number[];
   selectedValue: number | null;
   onChange: (value: number) => void;
+  align?: "left" | "right";
 }
 
 const NavScroll: React.FC<NavScrollProps> = ({
@@ -16,6 +17,7 @@ const NavScroll: React.FC<NavScrollProps> = ({
   numbers,
   selectedValue,
   onChange,
+  align = "left",
 }) => {
   const theme = useTheme();
   const scrollViewRef = useRef<ScrollView>(null);
@@ -79,12 +81,11 @@ const NavScroll: React.FC<NavScrollProps> = ({
   }, [selectedValue, numbers, title, isOverflowing, getScrollPositionForIndex]);
 
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", flex: 1 }}>
+    <View style={{ flexDirection: "row", alignItems: "center" }}>
       <ScrollView
         ref={scrollViewRef}
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={{ flex: 1 }}
         onLayout={(event) => {
           setContainerWidth(event.nativeEvent.layout.width);
         }}
@@ -95,8 +96,8 @@ const NavScroll: React.FC<NavScrollProps> = ({
         <View
           style={{
             flexDirection: "row",
-            alignItems: title === "acte" ? "flex-end" : "center",
-            justifyContent: title === "acte" ? "flex-end" : "flex-start",
+            alignItems: "center",
+            justifyContent: align === "right" ? "flex-end" : "flex-start",
           }}
         >
           {displayNumbers.map((number) => (
@@ -209,11 +210,20 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
         padding: 8,
       }}
     >
-      <View style={{ flexDirection: "row", alignItems: "center" }}>
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          maxWidth: 800,
+          width: "100%",
+          alignSelf: "center",
+        }}
+      >
+        {/* Act Navigation - Right aligned */}
         <View
           style={{
-            width: screenWidth * 0.4,
-            paddingLeft: 16,
+            flex: 1,
+            paddingRight: 8,
           }}
         >
           <NavScroll
@@ -221,32 +231,34 @@ const ActSceneNavigation: React.FC<ActSceneNavigationProps> = ({
             numbers={actNumbers}
             selectedValue={currentScene?.act || null}
             onChange={handleActChange}
+            align="right"
           />
         </View>
 
-        {/* Theater Masks Divider */}
-        <Text
-          style={{
-            fontSize: 16,
-            marginHorizontal: 16,
-            opacity: 0.6,
-          }}
-        >
-          🎭
-        </Text>
+        {/* Theater Masks Divider - Centered */}
+        <View style={{ paddingHorizontal: 16 }}>
+          <Text
+            style={{
+              fontSize: 16,
+              opacity: 0.6,
+            }}
+          >
+            🎭
+          </Text>
+        </View>
 
-        {/* Scenes Section - Rest of the width */}
-        {currentScene && currentActScenes.length > 0 && (
-          <View style={{ flex: 1 }}>
+        {/* Scenes Section - Left aligned */}
+        <View style={{ flex: 1, paddingLeft: 8 }}>
+          {currentScene && currentActScenes.length > 0 && (
             <NavScroll
               title="scene"
               numbers={currentActScenes}
               selectedValue={currentScene.scene}
               onChange={handleSceneChange}
+              align="left"
             />
-          </View>
-        )}
-        <View style={{ width: 12 }} />
+          )}
+        </View>
       </View>
     </View>
   );
