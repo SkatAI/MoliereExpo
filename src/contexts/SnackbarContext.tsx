@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback } from "react";
 import { Snackbar, Portal } from "react-native-paper";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface SnackbarContextType {
   showSnackbar: (message: string, duration?: number) => void;
@@ -27,6 +28,7 @@ export const SnackbarProvider: React.FC<SnackbarProviderProps> = ({
   const [visible, setVisible] = useState(false);
   const [message, setMessage] = useState("");
   const [duration, setDuration] = useState(Snackbar.DURATION_SHORT);
+  const insets = useSafeAreaInsets();
 
   const showSnackbar = useCallback(
     (msg: string, dur: number = Snackbar.DURATION_SHORT) => {
@@ -50,7 +52,7 @@ export const SnackbarProvider: React.FC<SnackbarProviderProps> = ({
           onDismiss={onDismiss}
           duration={duration}
           style={{
-            bottom: 100,
+            bottom: insets.bottom,
           }}
         >
           {message}
