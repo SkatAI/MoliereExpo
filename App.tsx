@@ -20,6 +20,7 @@ import { Play } from "./src/types";
 import { getDatabase } from "./src/services/database";
 import { getAllPlays } from "./src/services/playService";
 import { ThemeProvider, useThemeMode } from "./src/contexts/ThemeContext";
+import { SnackbarProvider } from "./src/contexts/SnackbarContext";
 import { createScaledTheme } from "./src/utils/createScaledTheme";
 import {
   saveNavigationHistory,
@@ -191,7 +192,9 @@ function ThemedApp() {
 
   return (
     <PaperProvider theme={theme}>
-      <AppContent />
+      <SnackbarProvider>
+        <AppContent />
+      </SnackbarProvider>
     </PaperProvider>
   );
 }

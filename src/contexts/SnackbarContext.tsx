@@ -1,0 +1,61 @@
+import React, { createContext, useContext, useState, useCallback } from "react";
+import { Snackbar, Portal } from "react-native-paper";
+
+interface SnackbarContextType {
+  showSnackbar: (message: string, duration?: number) => void;
+}
+
+const SnackbarContext = createContext<SnackbarContextType | undefined>(
+  undefined,
+);
+
+export const useSnackbar = () => {
+  const context = useContext(SnackbarContext);
+  if (!context) {
+    throw new Error("useSnackbar must be used within a SnackbarProvider");
+  }
+  return context;
+};
+
+interface SnackbarProviderProps {
+  children: React.ReactNode;
+}
+
+export const SnackbarProvider: React.FC<SnackbarProviderProps> = ({
+  children,
+}) => {
+  const [visible, setVisible] = useState(false);
+  const [message, setMessage] = useState("");
+  const [duration, setDuration] = useState(Snackbar.DURATION_SHORT);
+
+  const showSnackbar = useCallback(
+    (msg: string, dur: number = Snackbar.DURATION_SHORT) => {
+      setMessage(msg);
+      setDuration(dur);
+      setVisible(true);
+    },
+    [],
+  );
+
+  const onDismiss = useCallback(() => {
+    setVisible(false);
+  }, []);
+
+  return (
+    <SnackbarContext.Provider value={{ showSnackbar }}>
+      {children}
+      <Portal>
+        <Snackbar
+          visible={visible}
+          onDismiss={onDismiss}
+          duration={duration}
+          style={{
+            bottom: 100,
+          }}
+        >
+          {message}
+        </Snackbar>
+      </Portal>
+    </SnackbarContext.Provider>
+  );
+};

@@ -10,6 +10,7 @@ import {
 } from "react-native-paper";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useThemeMode } from "../contexts/ThemeContext";
+import { useSnackbar } from "../contexts/SnackbarContext";
 import AutoScalingText from "./AutoScalingText";
 import { TextDisplayMode } from "../types";
 
@@ -54,6 +55,7 @@ export default function PlayAppBar({
     toggleDyslexicFont,
   } = useThemeMode();
   const theme = useTheme();
+  const { showSnackbar } = useSnackbar();
 
   const getTextModeIcon = () => {
     switch (textDisplayMode) {
@@ -309,7 +311,14 @@ export default function PlayAppBar({
           >
             {onToggleAllOriginal && textDisplayMode === "both" && (
               <TouchableOpacity
-                onPress={onToggleAllOriginal}
+                onPress={() => {
+                  onToggleAllOriginal();
+                  showSnackbar(
+                    allOriginalExpanded
+                      ? "Les répliques originales sont repliées"
+                      : "Les répliques originales sont affichées intégralement",
+                  );
+                }}
                 accessibilityLabel={
                   allOriginalExpanded
                     ? "Collapse all original text"
@@ -330,7 +339,27 @@ export default function PlayAppBar({
             )}
             {onToggleTextMode && (
               <TouchableOpacity
-                onPress={onToggleTextMode}
+                onPress={() => {
+                  onToggleTextMode();
+                  // Determine the next mode based on current mode
+                  let nextMode: TextDisplayMode;
+                  let message: string;
+                  switch (textDisplayMode) {
+                    case "both":
+                      nextMode = "modern";
+                      message = "Seule la version modernisée est affichée";
+                      break;
+                    case "modern":
+                      nextMode = "original";
+                      message = "Seul le texte ancien est affiché";
+                      break;
+                    case "original":
+                      nextMode = "both";
+                      message = "Les 2 versions du texte sont affichées";
+                      break;
+                  }
+                  showSnackbar(message);
+                }}
                 accessibilityLabel={getTextModeLabel()}
                 style={{ padding: 8 }}
               >
@@ -379,7 +408,14 @@ export default function PlayAppBar({
           >
             {onToggleAllOriginal && textDisplayMode === "both" && (
               <TouchableOpacity
-                onPress={onToggleAllOriginal}
+                onPress={() => {
+                  onToggleAllOriginal();
+                  showSnackbar(
+                    allOriginalExpanded
+                      ? "Les répliques originales sont repliées"
+                      : "Les répliques originales sont affichées intégralement",
+                  );
+                }}
                 accessibilityLabel={
                   allOriginalExpanded
                     ? "Collapse all original text"
@@ -400,7 +436,27 @@ export default function PlayAppBar({
             )}
             {onToggleTextMode && (
               <TouchableOpacity
-                onPress={onToggleTextMode}
+                onPress={() => {
+                  onToggleTextMode();
+                  // Determine the next mode based on current mode
+                  let nextMode: TextDisplayMode;
+                  let message: string;
+                  switch (textDisplayMode) {
+                    case "both":
+                      nextMode = "modern";
+                      message = "Seule la version modernisée est affichée";
+                      break;
+                    case "modern":
+                      nextMode = "original";
+                      message = "Seul le texte ancien est affiché";
+                      break;
+                    case "original":
+                      nextMode = "both";
+                      message = "Les 2 versions du texte sont affichées";
+                      break;
+                  }
+                  showSnackbar(message);
+                }}
                 accessibilityLabel={getTextModeLabel()}
                 style={{ padding: 8 }}
               >

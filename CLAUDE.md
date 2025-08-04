@@ -157,6 +157,29 @@ expandedItems.has(id);
 - `useLimitedSet`: User interaction state (expanded items, selections)
 - `useLimitedMap`: Caching, lookups, computed values
 
+## Snackbar Context
+
+**useSnackbar** - For showing user feedback messages:
+
+```tsx
+import { useSnackbar } from "../contexts/SnackbarContext";
+
+const { showSnackbar } = useSnackbar();
+
+// Show a message with default duration (4 seconds)
+showSnackbar("Action completed successfully");
+
+// Show a message with custom duration
+showSnackbar("This will show longer", Snackbar.DURATION_LONG);
+```
+
+The SnackbarProvider is already configured in App.tsx and provides:
+
+- Automatic dismissal after duration
+- Positioned at bottom with 100px margin from bottom
+- Uses theme colors for consistent styling
+- Portal component ensures it appears above all other content
+
 ## Red Flags
 
 - No cleanup function in useEffect
