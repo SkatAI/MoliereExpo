@@ -167,11 +167,7 @@ export default function PlayAppBar({
         )}
       </View>
       <Divider />
-      <TouchableOpacity
-        onPress={() => {
-          toggleFontSize();
-          setMenuVisible(false);
-        }}
+      <View
         style={{
           flexDirection: "row",
           alignItems: "center",
@@ -181,27 +177,73 @@ export default function PlayAppBar({
           gap: 8,
         }}
       >
-        <MaterialIcons
-          name="format-size"
-          size={fontSize === "medium" ? 12 : 12}
-          color={
-            fontSize === "medium" ? theme.colors.primary : theme.colors.outline
-          }
-          style={{ opacity: fontSize === "medium" ? 1 : 0.4 }}
-        />
-        <Text variant="bodyMedium" style={{ opacity: 0.3 }}>
+        {/* Medium font icon - only clickable in large font mode */}
+        {fontSize === "large" ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleFontSize();
+              setMenuVisible(false);
+            }}
+            style={{
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
+            }}
+            activeOpacity={0.3}
+          >
+            <MaterialIcons
+              name="format-size"
+              size={16}
+              color={theme.colors.outline}
+              style={{ opacity: 0.4 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <MaterialIcons
+            name="format-size"
+            size={16}
+            color={theme.colors.primary}
+            style={{ opacity: 1 }}
+          />
+        )}
+
+        <Text
+          variant="bodyMedium"
+          style={{ opacity: 0.2, paddingHorizontal: 4 }}
+        >
           |
         </Text>
-        <MaterialIcons
-          name="format-size"
-          // size={fontSize === "large" ? 24 : 16}
-          size={fontSize === "large" ? 24 : 24}
-          color={
-            fontSize === "large" ? theme.colors.primary : theme.colors.outline
-          }
-          style={{ opacity: fontSize === "large" ? 1 : 0.4 }}
-        />
-      </TouchableOpacity>
+
+        {/* Large font icon - only clickable in medium font mode */}
+        {fontSize === "medium" ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleFontSize();
+              setMenuVisible(false);
+            }}
+            style={{
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
+            }}
+            activeOpacity={0.3}
+          >
+            <MaterialIcons
+              name="format-size"
+              size={24}
+              color={theme.colors.outline}
+              style={{ opacity: 0.4 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <MaterialIcons
+            name="format-size"
+            size={24}
+            color={theme.colors.primary}
+            style={{ opacity: 1 }}
+          />
+        )}
+      </View>
       <Divider />
       <View
         style={{
