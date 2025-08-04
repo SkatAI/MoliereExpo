@@ -83,7 +83,7 @@ export default function PlayAppBar({
       onDismiss={() => setMenuVisible(false)}
       anchor={
         <Appbar.Action
-          icon="dots-horizontal"
+          icon="dots-vertical"
           onPress={() => setMenuVisible(true)}
           accessibilityLabel="Settings"
         />
