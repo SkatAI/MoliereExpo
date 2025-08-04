@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { TouchableOpacity } from "react-native";
-import { Card, Text } from "react-native-paper";
+import { TouchableOpacity, View } from "react-native";
+import { Text, useTheme } from "react-native-paper";
+import { Ionicons } from "@expo/vector-icons";
 
 interface InfoCardProps {
   title: string;
@@ -14,23 +15,40 @@ export default function InfoCard({
   num_lines = 2,
 }: InfoCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const theme = useTheme();
 
   return (
-    <Card style={{ marginBottom: 16 }}>
-      <Card.Content>
-        <Text variant="titleMedium" style={{ marginBottom: 4 }}>
-          {title}
-        </Text>
-        <TouchableOpacity onPress={() => setIsExpanded((e) => !e)}>
-          <Text
-            variant="bodyMedium"
-            numberOfLines={isExpanded ? undefined : num_lines}
-          >
-            {content}
-            {/* {!isExpanded && ' ⌄'} */}
+    <View style={{ marginBottom: 16 }}>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <TouchableOpacity
+          onPress={() => setIsExpanded((e) => !e)}
+          style={{ flex: 1 }}
+        >
+          <Text variant="titleMedium" style={{ marginBottom: 4 }}>
+            {title}
           </Text>
         </TouchableOpacity>
-      </Card.Content>
-    </Card>
+        {isExpanded && (
+          <TouchableOpacity onPress={() => setIsExpanded(false)}>
+            <Ionicons
+              name="close-outline"
+              size={24}
+              color={theme.colors.onSurface}
+            />
+          </TouchableOpacity>
+        )}
+      </View>
+      {isExpanded && (
+        <Text variant="bodyMedium" style={{ paddingLeft: 16 }}>
+          {content}
+        </Text>
+      )}
+    </View>
   );
 }

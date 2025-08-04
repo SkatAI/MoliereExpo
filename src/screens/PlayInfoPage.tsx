@@ -23,6 +23,7 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
   const theme = useTheme();
   const imageSource = getPlayImageSource(play.play_key.toLowerCase());
   const screenWidth = Dimensions.get("window").width;
+  const imageWidth = Math.min(600, screenWidth);
   const [hasHorizontalSpace, setHasHorizontalSpace] = useState(false);
 
   const handleImageLayout = (event: any) => {
@@ -48,16 +49,16 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
             <View
               style={{
                 alignItems: "center",
-                marginBottom: 16,
-                marginTop: hasHorizontalSpace ? 16 : 0,
+                marginBottom: hasHorizontalSpace ? 32 : 16,
+                marginTop: hasHorizontalSpace ? 32 : 0,
               }}
             >
               <Image
                 source={imageSource}
                 onLayout={handleImageLayout}
                 style={{
-                  width: Math.min(600, screenWidth),
-                  height: Math.min(600, screenWidth) * 0.8,
+                  width: imageWidth,
+                  height: imageWidth * 0.8,
                   maxWidth: 600,
                   resizeMode: "cover",
                 }}
@@ -66,31 +67,41 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
           )}
 
           {play.subtitle && (
-            <Text
-              variant="titleSmall"
-              style={{ marginBottom: 16, paddingHorizontal: 16 }}
-            >
-              {play.subtitle}
-            </Text>
+            <View style={{ alignItems: "center", marginBottom: 16 }}>
+              <Text
+                variant="titleSmall"
+                style={{ maxWidth: imageWidth, paddingHorizontal: 16 }}
+              >
+                {play.subtitle}
+              </Text>
+            </View>
           )}
 
-          <View style={{ paddingHorizontal: 16 }}>
-            {play.summary && (
-              <InfoCard title="En quelques mots" content={play.summary} />
-            )}
+          <View style={{ alignItems: "center" }}>
+            <View
+              style={{
+                maxWidth: imageWidth,
+                paddingHorizontal: 16,
+                width: "100%",
+              }}
+            >
+              {play.summary && (
+                <InfoCard title="En quelques mots" content={play.summary} />
+              )}
 
-            {play.detailed_summary && (
-              <InfoCard
-                title="Le résumé complet"
-                content={play.detailed_summary}
-              />
-            )}
+              {play.detailed_summary && (
+                <InfoCard
+                  title="Le résumé complet"
+                  content={play.detailed_summary}
+                />
+              )}
 
-            {play.presentation && (
-              <InfoCard title="Le contexte" content={play.presentation} />
-            )}
+              {play.presentation && (
+                <InfoCard title="Le contexte" content={play.presentation} />
+              )}
 
-            {play.quote && <InfoCard title="Citation" content={play.quote} />}
+              {play.quote && <InfoCard title="Citation" content={play.quote} />}
+            </View>
           </View>
         </View>
       </ScrollView>
