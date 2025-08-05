@@ -1,8 +1,9 @@
 import React from "react";
-import { View, TouchableOpacity, Alert } from "react-native";
+import { View, TouchableOpacity } from "react-native";
 import { Surface, useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import SettingsMenu from "./SettingsMenu";
 
 interface HomeBottomBarProps {
   onRestorePress: () => void;
@@ -15,13 +16,6 @@ export default function HomeBottomBar({
 }: HomeBottomBarProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-
-  const handleBookmarksPress = () => {
-    Alert.alert(
-      "Fonctionnalité à venir",
-      "Les favoris seront bientôt disponibles !",
-    );
-  };
 
   return (
     <View>
@@ -78,21 +72,25 @@ export default function HomeBottomBar({
             />
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={{
-              flex: 1,
-              paddingVertical: 8,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-            onPress={handleBookmarksPress}
-          >
-            <Ionicons
-              name="bookmark-outline"
-              size={20}
-              color={theme.colors.onSurfaceVariant}
+          <View style={{ flex: 1 }}>
+            <SettingsMenu
+              anchor={
+                <TouchableOpacity
+                  style={{
+                    paddingVertical: 8,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Ionicons
+                    name="settings-outline"
+                    size={20}
+                    color={theme.colors.onSurfaceVariant}
+                  />
+                </TouchableOpacity>
+              }
             />
-          </TouchableOpacity>
+          </View>
         </View>
       </Surface>
     </View>

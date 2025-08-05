@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, TouchableOpacity, Dimensions } from "react-native";
+import { View, TouchableOpacity } from "react-native";
 import {
   Appbar,
   Text,
@@ -14,9 +14,13 @@ import { useThemeMode } from "../contexts/ThemeContext";
 
 interface SettingsMenuProps {
   onMenuToggle?: (visible: boolean) => void;
+  anchor?: React.ReactNode;
 }
 
-export default function SettingsMenu({ onMenuToggle }: SettingsMenuProps) {
+export default function SettingsMenu({
+  onMenuToggle,
+  anchor,
+}: SettingsMenuProps) {
   const [menuVisible, setMenuVisible] = useState(false);
   const {
     isDark,
@@ -42,17 +46,27 @@ export default function SettingsMenu({ onMenuToggle }: SettingsMenuProps) {
     }
   };
 
+  const renderAnchor = () => {
+    if (anchor && React.isValidElement(anchor)) {
+      // Clone the anchor element and add the onPress handler
+      return React.cloneElement(anchor, {
+        onPress: () => handleMenuVisibilityChange(true),
+      } as any);
+    }
+    return (
+      <Appbar.Action
+        icon="dots-vertical"
+        onPress={() => handleMenuVisibilityChange(true)}
+        accessibilityLabel="Settings"
+      />
+    );
+  };
+
   return (
     <Menu
       visible={menuVisible}
       onDismiss={() => handleMenuVisibilityChange(false)}
-      anchor={
-        <Appbar.Action
-          icon="dots-vertical"
-          onPress={() => handleMenuVisibilityChange(true)}
-          accessibilityLabel="Settings"
-        />
-      }
+      anchor={renderAnchor()}
     >
       <View
         style={{
