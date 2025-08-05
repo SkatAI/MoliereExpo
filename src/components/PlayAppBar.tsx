@@ -113,30 +113,30 @@ export default function PlayAppBar({
               borderRadius: 8,
               backgroundColor: "transparent",
             }}
-            activeOpacity={0.3}
+            activeOpacity={1}
           >
             <Ionicons
               name="moon"
-              size={16}
+              size={24}
               color={(theme.colors as any).moonIcon}
-              style={{ opacity: 0.4 }}
+              style={{ opacity: 1 }}
             />
           </TouchableOpacity>
         ) : (
           <Ionicons
             name="moon"
-            size={24}
+            size={16}
             color={(theme.colors as any).moonIcon}
-            style={{ opacity: 1 }}
+            style={{ opacity: 0.4 }}
           />
         )}
 
-        <Text
+        {/* <Text
           variant="bodyMedium"
           style={{ opacity: 0.2, paddingHorizontal: 4 }}
         >
           |
-        </Text>
+        </Text> */}
 
         {/* Sun icon - only clickable in dark mode */}
         {isDark ? (
@@ -150,21 +150,21 @@ export default function PlayAppBar({
               borderRadius: 8,
               backgroundColor: "transparent",
             }}
-            activeOpacity={0.3}
+            activeOpacity={1}
           >
             <Ionicons
               name="sunny"
-              size={16}
+              size={24}
               color={(theme.colors as any).sunIcon}
-              style={{ opacity: 0.4 }}
+              style={{ opacity: 1 }}
             />
           </TouchableOpacity>
         ) : (
           <Ionicons
             name="sunny"
-            size={24}
+            size={16}
             color={(theme.colors as any).sunIcon}
-            style={{ opacity: 1 }}
+            style={{ opacity: 0.4 }}
           />
         )}
       </View>
@@ -197,7 +197,7 @@ export default function PlayAppBar({
               name="format-size"
               size={16}
               color={theme.colors.outline}
-              style={{ opacity: 0.4 }}
+              style={{ opacity: 1 }}
             />
           </TouchableOpacity>
         ) : (
@@ -205,16 +205,9 @@ export default function PlayAppBar({
             name="format-size"
             size={16}
             color={theme.colors.primary}
-            style={{ opacity: 1 }}
+            style={{ opacity: 0.4 }}
           />
         )}
-
-        <Text
-          variant="bodyMedium"
-          style={{ opacity: 0.2, paddingHorizontal: 4 }}
-        >
-          |
-        </Text>
 
         {/* Large font icon - only clickable in medium font mode */}
         {fontSize === "medium" ? (
@@ -234,7 +227,7 @@ export default function PlayAppBar({
               name="format-size"
               size={24}
               color={theme.colors.outline}
-              style={{ opacity: 0.4 }}
+              style={{ opacity: 1 }}
             />
           </TouchableOpacity>
         ) : (
@@ -242,7 +235,7 @@ export default function PlayAppBar({
             name="format-size"
             size={24}
             color={theme.colors.primary}
-            style={{ opacity: 1 }}
+            style={{ opacity: 0.4 }}
           />
         )}
       </View>
@@ -311,14 +304,7 @@ export default function PlayAppBar({
           >
             {onToggleAllOriginal && textDisplayMode === "both" && (
               <TouchableOpacity
-                onPress={() => {
-                  onToggleAllOriginal();
-                  showSnackbar(
-                    allOriginalExpanded
-                      ? "Les répliques originales sont repliées"
-                      : "Les répliques originales sont affichées intégralement",
-                  );
-                }}
+                onPress={onToggleAllOriginal}
                 accessibilityLabel={
                   allOriginalExpanded
                     ? "Collapse all original text"
@@ -339,23 +325,7 @@ export default function PlayAppBar({
             )}
             {onToggleTextMode && (
               <TouchableOpacity
-                onPress={() => {
-                  onToggleTextMode();
-                  // Determine the message based on current mode
-                  let message: string;
-                  switch (textDisplayMode) {
-                    case "both":
-                      message = "Seule la version modernisée est affichée";
-                      break;
-                    case "modern":
-                      message = "Seul le texte ancien est affiché";
-                      break;
-                    case "original":
-                      message = "Les 2 versions du texte sont affichées";
-                      break;
-                  }
-                  showSnackbar(message);
-                }}
+                onPress={onToggleTextMode}
                 accessibilityLabel={getTextModeLabel()}
                 style={{ padding: 8 }}
               >
@@ -404,14 +374,7 @@ export default function PlayAppBar({
           >
             {onToggleAllOriginal && textDisplayMode === "both" && (
               <TouchableOpacity
-                onPress={() => {
-                  onToggleAllOriginal();
-                  showSnackbar(
-                    allOriginalExpanded
-                      ? "Les répliques originales sont repliées"
-                      : "Les répliques originales sont affichées intégralement",
-                  );
-                }}
+                onPress={onToggleAllOriginal}
                 accessibilityLabel={
                   allOriginalExpanded
                     ? "Collapse all original text"
@@ -432,23 +395,7 @@ export default function PlayAppBar({
             )}
             {onToggleTextMode && (
               <TouchableOpacity
-                onPress={() => {
-                  onToggleTextMode();
-                  // Determine the message based on current mode
-                  let message: string;
-                  switch (textDisplayMode) {
-                    case "both":
-                      message = "Seule la version modernisée est affichée";
-                      break;
-                    case "modern":
-                      message = "Seul le texte ancien est affiché";
-                      break;
-                    case "original":
-                      message = "Les 2 versions du texte sont affichées";
-                      break;
-                  }
-                  showSnackbar(message);
-                }}
+                onPress={onToggleTextMode}
                 accessibilityLabel={getTextModeLabel()}
                 style={{ padding: 8 }}
               >

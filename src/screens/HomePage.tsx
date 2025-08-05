@@ -58,7 +58,7 @@ export default function HomePage({ navigation, route }: HomePageProps) {
   }
 
   const renderHeader = () => (
-    <View style={{ alignItems: "center" }}>
+    <View style={{ alignItems: "center", marginVertical: 16 }}>
       <View style={{ maxWidth: 800, width: "100%" }}>
         <Text
           variant="headlineMedium"
