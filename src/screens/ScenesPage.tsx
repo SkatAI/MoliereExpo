@@ -333,64 +333,81 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                   loading={true}
                 />
               </View>
-              
+
               {/* SceneSummary placeholder - matches SceneSummary styles */}
-              <View style={{ 
-                marginBottom: 16, 
-                marginTop: 16,
-              }}>
+              <View
+                style={{
+                  marginBottom: 16,
+                  marginTop: 16,
+                }}
+              >
                 {/* Title placeholder */}
-                <View style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  alignItems: "flex-start",
-                  marginBottom: 4,
-                }}>
-                  <View style={{ 
-                    height: 18, 
-                    width: 80,
-                    backgroundColor: 'transparent',
-                    paddingBottom: 4,
-                  }} />
+                <View
+                  style={{
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    marginBottom: 4,
+                  }}
+                >
+                  <View
+                    style={{
+                      height: 18,
+                      width: 80,
+                      backgroundColor: "transparent",
+                      paddingBottom: 4,
+                    }}
+                  />
                 </View>
                 {/* Summary text placeholder */}
-                <View style={{ 
-                  height: 60, 
-                  backgroundColor: 'transparent' 
-                }} />
+                <View
+                  style={{
+                    height: 60,
+                    backgroundColor: "transparent",
+                  }}
+                />
               </View>
-              
+
               <Divider style={{ marginBottom: 16 }} />
-              
+
               {/* VerseList placeholder */}
               <View style={{ minHeight: 300 }}>
                 {/* Placeholder for 3-4 verse items */}
                 {[1, 2, 3, 4].map((index) => (
-                  <View key={`verse-placeholder-${index}`} style={{
-                    marginBottom: 16,
-                    paddingVertical: 8,
-                  }}>
-                    <View style={{ 
-                      height: 20, 
-                      width: '60%',
-                      backgroundColor: 'transparent',
-                      marginBottom: 8,
-                    }} />
-                    <View style={{ 
-                      height: 16, 
-                      width: '80%',
-                      backgroundColor: 'transparent',
-                      marginBottom: 4,
-                    }} />
-                    <View style={{ 
-                      height: 16, 
-                      width: '70%',
-                      backgroundColor: 'transparent',
-                    }} />
+                  <View
+                    key={`verse-placeholder-${index}`}
+                    style={{
+                      marginBottom: 16,
+                      paddingVertical: 8,
+                    }}
+                  >
+                    <View
+                      style={{
+                        height: 20,
+                        width: "60%",
+                        backgroundColor: "transparent",
+                        marginBottom: 8,
+                      }}
+                    />
+                    <View
+                      style={{
+                        height: 16,
+                        width: "80%",
+                        backgroundColor: "transparent",
+                        marginBottom: 4,
+                      }}
+                    />
+                    <View
+                      style={{
+                        height: 16,
+                        width: "70%",
+                        backgroundColor: "transparent",
+                      }}
+                    />
                   </View>
                 ))}
               </View>
-              
+
               {/* BottomSceneNavigation placeholder */}
               <View style={{ height: 60, marginTop: 16 }} />
             </View>

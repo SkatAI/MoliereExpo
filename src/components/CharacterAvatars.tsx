@@ -113,8 +113,11 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
       [],
     );
 
-    // Render placeholder when loading or no characters
-    if (loading || (characters.length === 0 && verses.length === 0)) {
+    // Render placeholder when loading or when characters are being fetched
+    if (
+      loading ||
+      (characters.length === 0 && uniqueCharacterSlugs.length > 0)
+    ) {
       return (
         <View style={styles.container}>
           <ScrollView
@@ -126,11 +129,28 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
             {[1, 2, 3].map((index) => (
               <View key={`placeholder-${index}`} style={styles.characterItem}>
                 <View style={styles.touchable}>
-                  <Surface style={[styles.surface, { opacity: 0.3, minHeight: 97 }]} elevation={0}>
+                  <Surface
+                    style={[styles.surface, { opacity: 0.3, minHeight: 97 }]}
+                    elevation={0}
+                  >
                     <View style={styles.avatarContainer}>
-                      <View style={[styles.avatar, { backgroundColor: 'transparent' }]} />
+                      <View
+                        style={[
+                          styles.avatar,
+                          { backgroundColor: "transparent" },
+                        ]}
+                      />
                     </View>
-                    <View style={[styles.characterName, { backgroundColor: 'transparent', height: 20, marginTop: 4 }]} />
+                    <View
+                      style={[
+                        styles.characterName,
+                        {
+                          backgroundColor: "transparent",
+                          height: 20,
+                          marginTop: 4,
+                        },
+                      ]}
+                    />
                   </Surface>
                 </View>
               </View>
@@ -140,7 +160,8 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
       );
     }
 
-    if (characters.length === 0) {
+    // Don't render anything if there are no characters to show
+    if (characters.length === 0 && uniqueCharacterSlugs.length === 0) {
       return null;
     }
 
