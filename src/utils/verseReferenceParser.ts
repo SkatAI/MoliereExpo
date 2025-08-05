@@ -32,12 +32,15 @@ export const fromRoman = (roman: string): number => {
 export interface VerseReference {
   act: number;
   scene: number;
-  verse: number;
+  verse?: number;
   original: string;
 }
 
 // Regex pattern to match verse references like I.8.123, II.3.45, etc.
 export const VERSE_REFERENCE_PATTERN = /\b([IVXLCDM]+)\.(\d+)\.(\d+)\b/g;
+
+// Regex pattern to match act.scene references like I.8, II.3, etc.
+export const ACT_SCENE_REFERENCE_PATTERN = /\b([IVXLCDM]+)\.(\d+)\b/g;
 
 export const parseVerseReference = (
   reference: string,
@@ -77,41 +80,81 @@ export interface TextSegment {
 
 export const splitTextWithVerseReferences = (text: string): TextSegment[] => {
   const segments: TextSegment[] = [];
-  let lastIndex = 0;
 
-  // Create a new regex instance to avoid state issues
-  const regex = new RegExp(VERSE_REFERENCE_PATTERN.source, "g");
-
-  let match;
-  while ((match = regex.exec(text)) !== null) {
-    // Add text before the match
-    if (match.index > lastIndex) {
-      segments.push({
-        text: text.substring(lastIndex, match.index),
-        isVerseReference: false,
-      });
-    }
-
-    // Parse and add the verse reference
-    const reference = parseVerseReference(match[0]);
-    if (reference) {
-      segments.push({
-        text: match[0],
-        isVerseReference: true,
-        reference,
-      });
-    } else {
-      // If parsing failed, treat as regular text
-      segments.push({
-        text: match[0],
-        isVerseReference: false,
-      });
-    }
-
-    lastIndex = regex.lastIndex;
+  // First, find all verse references (act.scene.verse)
+  const verseMatches: { match: RegExpExecArray; index: number }[] = [];
+  const verseRegex = new RegExp(VERSE_REFERENCE_PATTERN.source, "g");
+  let verseMatch: RegExpExecArray | null;
+  while ((verseMatch = verseRegex.exec(text)) !== null) {
+    verseMatches.push({ match: verseMatch, index: verseMatch.index });
   }
 
-  // Add remaining text after the last match
+  // Then, find all act.scene references
+  const actSceneMatches: { match: RegExpExecArray; index: number }[] = [];
+  const actSceneRegex = new RegExp(ACT_SCENE_REFERENCE_PATTERN.source, "g");
+  let actSceneMatch: RegExpExecArray | null;
+  while ((actSceneMatch = actSceneRegex.exec(text)) !== null) {
+    // Check if this is not part of a verse reference
+    const isPartOfVerseRef = verseMatches.some(
+      (vm) =>
+        vm.index <= actSceneMatch!.index && vm.index + vm.match[0].length > actSceneMatch!.index,
+    );
+    if (!isPartOfVerseRef) {
+      actSceneMatches.push({ match: actSceneMatch, index: actSceneMatch.index });
+    }
+  }
+
+  // Combine and sort all matches
+  const allMatches = [...verseMatches, ...actSceneMatches].sort(
+    (a, b) => a.index - b.index,
+  );
+
+  let lastIndex = 0;
+  for (const { match, index } of allMatches) {
+    // Add text before the match
+    if (index > lastIndex) {
+      segments.push({
+        text: text.substring(lastIndex, index),
+        isVerseReference: false,
+      });
+    }
+
+    // Parse the reference
+    const isVerseRef = match[0].split(".").length === 3;
+    if (isVerseRef) {
+      try {
+        const [, romanAct, sceneStr, verseStr] = match;
+        const act = fromRoman(romanAct);
+        const scene = parseInt(sceneStr, 10);
+        const verse = parseInt(verseStr, 10);
+        segments.push({
+          text: match[0],
+          isVerseReference: true,
+          reference: { act, scene, verse, original: match[0] },
+        });
+      } catch {
+        segments.push({ text: match[0], isVerseReference: false });
+      }
+    } else {
+      // Act.Scene reference
+      try {
+        const [, romanAct, sceneStr] = match;
+        const act = fromRoman(romanAct);
+        const scene = parseInt(sceneStr, 10);
+        segments.push({
+          text: match[0],
+          isVerseReference: true,
+          reference: { act, scene, original: match[0] },
+        });
+      } catch {
+        segments.push({ text: match[0], isVerseReference: false });
+      }
+    }
+
+    lastIndex = index + match[0].length;
+  }
+
+  // Add remaining text
   if (lastIndex < text.length) {
     segments.push({
       text: text.substring(lastIndex),

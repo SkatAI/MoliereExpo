@@ -34,11 +34,11 @@ export default function ClickableText({
 
   const segments = splitTextWithVerseReferences(text);
 
-  const handleVerseClick = (act: number, scene: number, verse: number) => {
+  const handleReferenceClick = (act: number, scene: number, verse?: number) => {
     // Call onNavigate callback if provided (e.g., to close bottom sheet)
     onNavigate?.();
 
-    // Navigate to Scenes screen with target act, scene, and verse
+    // Navigate to Scenes screen with target act, scene, and optionally verse
     navigation.navigate("Scenes", {
       play,
       targetAct: act,
@@ -69,7 +69,7 @@ export default function ClickableText({
                 textDecorationLine: "underline",
               }}
               onPress={() =>
-                handleVerseClick(
+                handleReferenceClick(
                   segment.reference!.act,
                   segment.reference!.scene,
                   segment.reference!.verse,

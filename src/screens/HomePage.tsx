@@ -70,8 +70,9 @@ export default function HomePage({ navigation, route }: HomePageProps) {
           variant="bodyMedium"
           style={{ marginHorizontal: 8, marginBottom: 16, textAlign: "center" }}
         >
-          Depuis 400 ans, la langue de Molière a bien évolué. Voici la version
-          moderne des pièces de Molière.
+          Depuis 400 ans, la langue de Molière a bien évolué.
+          {"\n"}
+          Voici la <Text style={{ fontWeight: 'bold' }}>version moderne</Text> des pièces de Molière.
         </Text>
       </View>
     </View>
