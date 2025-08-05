@@ -72,7 +72,10 @@ export default function HomePage({ navigation, route }: HomePageProps) {
         >
           Depuis 400 ans, la langue de Molière a bien évolué.
           {"\n"}
-          Voici la <Text style={{ fontWeight: 'bold' }}>version moderne</Text> des pièces de Molière.
+          Voici la <Text style={{ fontWeight: "bold" }}>
+            version moderne
+          </Text>{" "}
+          des pièces de Molière.
         </Text>
       </View>
     </View>

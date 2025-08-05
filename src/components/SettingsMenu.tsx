@@ -1,0 +1,210 @@
+import React, { useState } from "react";
+import { View, TouchableOpacity } from "react-native";
+import {
+  Appbar,
+  Text,
+  Menu,
+  Divider,
+  useTheme,
+  Switch,
+} from "react-native-paper";
+import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import { useThemeMode } from "../contexts/ThemeContext";
+
+interface SettingsMenuProps {
+  onMenuToggle?: (visible: boolean) => void;
+}
+
+export default function SettingsMenu({ onMenuToggle }: SettingsMenuProps) {
+  const [menuVisible, setMenuVisible] = useState(false);
+  const {
+    isDark,
+    toggleTheme,
+    fontSize,
+    toggleFontSize,
+    isDyslexicFont,
+    toggleDyslexicFont,
+  } = useThemeMode();
+  const theme = useTheme();
+
+  const handleMenuVisibilityChange = (visible: boolean) => {
+    setMenuVisible(visible);
+    onMenuToggle?.(visible);
+  };
+
+  return (
+    <Menu
+      visible={menuVisible}
+      onDismiss={() => handleMenuVisibilityChange(false)}
+      anchor={
+        <Appbar.Action
+          icon="dots-vertical"
+          onPress={() => handleMenuVisibilityChange(true)}
+          accessibilityLabel="Settings"
+        />
+      }
+    >
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          paddingVertical: 8,
+          paddingHorizontal: 12,
+          gap: 8,
+        }}
+      >
+        {/* Moon icon - only clickable in light mode */}
+        {!isDark ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleTheme();
+              handleMenuVisibilityChange(false);
+            }}
+            style={{
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
+            }}
+            activeOpacity={1}
+          >
+            <Ionicons
+              name="moon"
+              size={24}
+              color={(theme.colors as any).moonIcon}
+              style={{ opacity: 1 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <Ionicons
+            name="moon"
+            size={16}
+            color={(theme.colors as any).moonIcon}
+            style={{ opacity: 0.4 }}
+          />
+        )}
+
+        {/* Sun icon - only clickable in dark mode */}
+        {isDark ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleTheme();
+              handleMenuVisibilityChange(false);
+            }}
+            style={{
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
+            }}
+            activeOpacity={1}
+          >
+            <Ionicons
+              name="sunny"
+              size={24}
+              color={(theme.colors as any).sunIcon}
+              style={{ opacity: 1 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <Ionicons
+            name="sunny"
+            size={16}
+            color={(theme.colors as any).sunIcon}
+            style={{ opacity: 0.4 }}
+          />
+        )}
+      </View>
+      <Divider />
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          paddingVertical: 8,
+          paddingHorizontal: 12,
+          gap: 8,
+        }}
+      >
+        {/* Medium font icon - only clickable in large font mode */}
+        {fontSize === "large" ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleFontSize();
+              handleMenuVisibilityChange(false);
+            }}
+            style={{
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
+            }}
+            activeOpacity={0.3}
+          >
+            <MaterialIcons
+              name="format-size"
+              size={16}
+              color={theme.colors.outline}
+              style={{ opacity: 1 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <MaterialIcons
+            name="format-size"
+            size={16}
+            color={theme.colors.primary}
+            style={{ opacity: 0.4 }}
+          />
+        )}
+
+        {/* Large font icon - only clickable in medium font mode */}
+        {fontSize === "medium" ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleFontSize();
+              handleMenuVisibilityChange(false);
+            }}
+            style={{
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
+            }}
+            activeOpacity={0.3}
+          >
+            <MaterialIcons
+              name="format-size"
+              size={24}
+              color={theme.colors.outline}
+              style={{ opacity: 1 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <MaterialIcons
+            name="format-size"
+            size={24}
+            color={theme.colors.primary}
+            style={{ opacity: 0.4 }}
+          />
+        )}
+      </View>
+      <Divider />
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingVertical: 8,
+          paddingHorizontal: 16,
+        }}
+      >
+        <Text variant="bodyMedium">Dyslexic</Text>
+        <Switch
+          value={isDyslexicFont}
+          onValueChange={() => {
+            toggleDyslexicFont();
+            handleMenuVisibilityChange(false);
+          }}
+          style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
+        />
+      </View>
+    </Menu>
+  );
+}

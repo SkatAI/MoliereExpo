@@ -1,17 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { View, TouchableOpacity } from "react-native";
-import {
-  Appbar,
-  Text,
-  Menu,
-  Divider,
-  useTheme,
-  Switch,
-} from "react-native-paper";
+import { Appbar, useTheme } from "react-native-paper";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
-import { useThemeMode } from "../contexts/ThemeContext";
-import { useSnackbar } from "../contexts/SnackbarContext";
 import AutoScalingText from "./AutoScalingText";
+import SettingsMenu from "./SettingsMenu";
 import { TextDisplayMode } from "../types";
 
 interface PlayAppBarProps {
@@ -45,17 +37,7 @@ export default function PlayAppBar({
   textDisplayMode = "both",
   onToggleTextMode,
 }: PlayAppBarProps) {
-  const [menuVisible, setMenuVisible] = useState(false);
-  const {
-    isDark,
-    toggleTheme,
-    fontSize,
-    toggleFontSize,
-    isDyslexicFont,
-    toggleDyslexicFont,
-  } = useThemeMode();
   const theme = useTheme();
-  const { showSnackbar } = useSnackbar();
 
   const getTextModeIcon = () => {
     switch (textDisplayMode) {
@@ -78,189 +60,6 @@ export default function PlayAppBar({
         return "Show original text only";
     }
   };
-
-  const SettingsMenu = () => (
-    <Menu
-      visible={menuVisible}
-      onDismiss={() => setMenuVisible(false)}
-      anchor={
-        <Appbar.Action
-          icon="dots-vertical"
-          onPress={() => setMenuVisible(true)}
-          accessibilityLabel="Settings"
-        />
-      }
-    >
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          paddingVertical: 8,
-          paddingHorizontal: 12,
-          gap: 8,
-        }}
-      >
-        {/* Moon icon - only clickable in light mode */}
-        {!isDark ? (
-          <TouchableOpacity
-            onPress={() => {
-              toggleTheme();
-              setMenuVisible(false);
-            }}
-            style={{
-              padding: 4,
-              borderRadius: 8,
-              backgroundColor: "transparent",
-            }}
-            activeOpacity={1}
-          >
-            <Ionicons
-              name="moon"
-              size={24}
-              color={(theme.colors as any).moonIcon}
-              style={{ opacity: 1 }}
-            />
-          </TouchableOpacity>
-        ) : (
-          <Ionicons
-            name="moon"
-            size={16}
-            color={(theme.colors as any).moonIcon}
-            style={{ opacity: 0.4 }}
-          />
-        )}
-
-        {/* <Text
-          variant="bodyMedium"
-          style={{ opacity: 0.2, paddingHorizontal: 4 }}
-        >
-          |
-        </Text> */}
-
-        {/* Sun icon - only clickable in dark mode */}
-        {isDark ? (
-          <TouchableOpacity
-            onPress={() => {
-              toggleTheme();
-              setMenuVisible(false);
-            }}
-            style={{
-              padding: 4,
-              borderRadius: 8,
-              backgroundColor: "transparent",
-            }}
-            activeOpacity={1}
-          >
-            <Ionicons
-              name="sunny"
-              size={24}
-              color={(theme.colors as any).sunIcon}
-              style={{ opacity: 1 }}
-            />
-          </TouchableOpacity>
-        ) : (
-          <Ionicons
-            name="sunny"
-            size={16}
-            color={(theme.colors as any).sunIcon}
-            style={{ opacity: 0.4 }}
-          />
-        )}
-      </View>
-      <Divider />
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "center",
-          paddingVertical: 8,
-          paddingHorizontal: 12,
-          gap: 8,
-        }}
-      >
-        {/* Medium font icon - only clickable in large font mode */}
-        {fontSize === "large" ? (
-          <TouchableOpacity
-            onPress={() => {
-              toggleFontSize();
-              setMenuVisible(false);
-            }}
-            style={{
-              padding: 4,
-              borderRadius: 8,
-              backgroundColor: "transparent",
-            }}
-            activeOpacity={0.3}
-          >
-            <MaterialIcons
-              name="format-size"
-              size={16}
-              color={theme.colors.outline}
-              style={{ opacity: 1 }}
-            />
-          </TouchableOpacity>
-        ) : (
-          <MaterialIcons
-            name="format-size"
-            size={16}
-            color={theme.colors.primary}
-            style={{ opacity: 0.4 }}
-          />
-        )}
-
-        {/* Large font icon - only clickable in medium font mode */}
-        {fontSize === "medium" ? (
-          <TouchableOpacity
-            onPress={() => {
-              toggleFontSize();
-              setMenuVisible(false);
-            }}
-            style={{
-              padding: 4,
-              borderRadius: 8,
-              backgroundColor: "transparent",
-            }}
-            activeOpacity={0.3}
-          >
-            <MaterialIcons
-              name="format-size"
-              size={24}
-              color={theme.colors.outline}
-              style={{ opacity: 1 }}
-            />
-          </TouchableOpacity>
-        ) : (
-          <MaterialIcons
-            name="format-size"
-            size={24}
-            color={theme.colors.primary}
-            style={{ opacity: 0.4 }}
-          />
-        )}
-      </View>
-      <Divider />
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-          paddingVertical: 8,
-          paddingHorizontal: 16,
-        }}
-      >
-        <Text variant="bodyMedium">Dyslexic</Text>
-        <Switch
-          value={isDyslexicFont}
-          onValueChange={() => {
-            toggleDyslexicFont();
-            setMenuVisible(false);
-          }}
-          style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
-        />
-      </View>
-    </Menu>
-  );
   if (variant === "simple") {
     return (
       <Appbar.Header onLayout={onLayout}>

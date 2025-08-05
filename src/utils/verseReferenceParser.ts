@@ -97,10 +97,14 @@ export const splitTextWithVerseReferences = (text: string): TextSegment[] => {
     // Check if this is not part of a verse reference
     const isPartOfVerseRef = verseMatches.some(
       (vm) =>
-        vm.index <= actSceneMatch!.index && vm.index + vm.match[0].length > actSceneMatch!.index,
+        vm.index <= actSceneMatch!.index &&
+        vm.index + vm.match[0].length > actSceneMatch!.index,
     );
     if (!isPartOfVerseRef) {
-      actSceneMatches.push({ match: actSceneMatch, index: actSceneMatch.index });
+      actSceneMatches.push({
+        match: actSceneMatch,
+        index: actSceneMatch.index,
+      });
     }
   }
 
