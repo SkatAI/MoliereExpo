@@ -310,13 +310,31 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             </View>
           </ScrollView>
         </GestureDetector>
-      ) : (
+      ) : !loading ? (
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
         >
           <Text variant="bodyMedium" style={{ opacity: 0.6 }}>
             Aucune scène disponible
           </Text>
+        </View>
+      ) : (
+        <View style={{ flex: 1, marginTop: 48 }}>
+          <View style={{ padding: 16, alignItems: "center" }}>
+            <View style={{ maxWidth: 800, width: "100%" }}>
+              <View style={{ marginBottom: 0 }}>
+                <CharacterAvatars
+                  playKey={play.play_key}
+                  verses={[]}
+                  onCharacterPress={handleCharacterPress}
+                  loading={true}
+                />
+              </View>
+              <View style={{ height: 100, marginBottom: 16 }} />
+              <Divider style={{ marginBottom: 16 }} />
+              <View style={{ height: 200 }} />
+            </View>
+          </View>
         </View>
       )}
 

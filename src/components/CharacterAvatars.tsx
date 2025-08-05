@@ -126,11 +126,11 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
             {[1, 2, 3].map((index) => (
               <View key={`placeholder-${index}`} style={styles.characterItem}>
                 <View style={styles.touchable}>
-                  <Surface style={[styles.surface, { opacity: 0.3 }]} elevation={0}>
+                  <Surface style={[styles.surface, { opacity: 0.3, minHeight: 97 }]} elevation={0}>
                     <View style={styles.avatarContainer}>
                       <View style={[styles.avatar, { backgroundColor: 'transparent' }]} />
                     </View>
-                    <View style={[styles.characterName, { backgroundColor: 'transparent', height: 16 }]} />
+                    <View style={[styles.characterName, { backgroundColor: 'transparent', height: 20, marginTop: 4 }]} />
                   </Surface>
                 </View>
               </View>
