@@ -15,10 +15,11 @@ interface CharacterAvatarsProps {
   playKey: string;
   verses: Verse[];
   onCharacterPress?: (character: Character) => void;
+  loading?: boolean;
 }
 
 const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
-  ({ playKey, verses, onCharacterPress }) => {
+  ({ playKey, verses, onCharacterPress, loading = false }) => {
     // Memoize unique character slugs to prevent recalculation on every render
     const uniqueCharacterSlugs = useMemo(() => {
       return Array.from(
@@ -111,6 +112,33 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
       (item: Character) => item.id?.toString() || item.slug,
       [],
     );
+
+    // Render placeholder when loading or no characters
+    if (loading || (characters.length === 0 && verses.length === 0)) {
+      return (
+        <View style={styles.container}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.scrollContainer}
+          >
+            {/* Render 3 placeholder character items */}
+            {[1, 2, 3].map((index) => (
+              <View key={`placeholder-${index}`} style={styles.characterItem}>
+                <View style={styles.touchable}>
+                  <Surface style={[styles.surface, { opacity: 0.3 }]} elevation={0}>
+                    <View style={styles.avatarContainer}>
+                      <View style={[styles.avatar, { backgroundColor: 'transparent' }]} />
+                    </View>
+                    <View style={[styles.characterName, { backgroundColor: 'transparent', height: 16 }]} />
+                  </Surface>
+                </View>
+              </View>
+            ))}
+          </ScrollView>
+        </View>
+      );
+    }
 
     if (characters.length === 0) {
       return null;

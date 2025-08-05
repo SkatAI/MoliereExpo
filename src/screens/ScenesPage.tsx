@@ -277,15 +277,14 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             showsVerticalScrollIndicator={true}
           >
             <View style={{ maxWidth: 800, width: "100%" }}>
-              {verses.length > 0 && (
-                <View style={{ marginBottom: 0 }}>
-                  <CharacterAvatars
-                    playKey={play.play_key}
-                    verses={verses}
-                    onCharacterPress={handleCharacterPress}
-                  />
-                </View>
-              )}
+              <View style={{ marginBottom: 0 }}>
+                <CharacterAvatars
+                  playKey={play.play_key}
+                  verses={verses}
+                  onCharacterPress={handleCharacterPress}
+                  loading={verses.length === 0}
+                />
+              </View>
 
               <SceneSummary scene={currentScene} />
 
