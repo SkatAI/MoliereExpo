@@ -36,3 +36,7 @@ The app reads directly from a local SQLite database (`moliere.db`) containing:
 - **Frontend**: React Native with Expo
 - **Database**: SQLite with expo-sqlite
 - **Styling**: React Native Paper
+
+## TODO
+
+many things
