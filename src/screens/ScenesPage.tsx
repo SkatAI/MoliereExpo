@@ -87,8 +87,8 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   // const navigationKeyRef = useRef<string>("");
   const isMountedRef = useRef(true);
 
-  // Unified content ready state
-  const isContentReady = !loading && currentScene && verses.length > 0;
+  // Show content when we have basic scene data, let components handle their own loading
+  const showContent = !loading && currentScene;
 
   // Handle character press
   const handleCharacterPress = useCallback(
@@ -264,7 +264,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         onToggleTextMode={toggleTextDisplayMode}
       />
 
-      {isContentReady ? (
+      {showContent ? (
         <GestureDetector gesture={panGesture}>
           <ScrollView
             ref={scrollViewRef}
@@ -285,7 +285,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                   playKey={play.play_key}
                   verses={verses}
                   onCharacterPress={handleCharacterPress}
-                  loading={false}
+                  loading={verses.length === 0}
                 />
               </View>
 
@@ -295,7 +295,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
               <VerseList
                 ref={verseListRef}
-                loading={false}
+                loading={verses.length === 0}
                 verses={verses}
                 highlightedVerseId={highlightedVerseId}
                 parentScrollViewRef={scrollViewRef}
