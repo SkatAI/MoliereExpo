@@ -87,6 +87,9 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   // const navigationKeyRef = useRef<string>("");
   const isMountedRef = useRef(true);
 
+  // Unified content ready state
+  const isContentReady = !loading && currentScene && verses.length > 0;
+
   // Handle character press
   const handleCharacterPress = useCallback(
     (character: Character) => {
@@ -261,7 +264,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         onToggleTextMode={toggleTextDisplayMode}
       />
 
-      {currentScene ? (
+      {isContentReady ? (
         <GestureDetector gesture={panGesture}>
           <ScrollView
             ref={scrollViewRef}
@@ -282,11 +285,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                   playKey={play.play_key}
                   verses={verses}
                   onCharacterPress={handleCharacterPress}
-                  loading={verses.length === 0}
+                  loading={false}
                 />
               </View>
 
-              <SceneSummary scene={currentScene} />
+              <SceneSummary scene={currentScene!} />
 
               <Divider style={{ marginBottom: 16 }} />
 
@@ -310,7 +313,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             </View>
           </ScrollView>
         </GestureDetector>
-      ) : !loading ? (
+      ) : !loading && !currentScene ? (
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
         >
@@ -330,9 +333,66 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                   loading={true}
                 />
               </View>
-              <View style={{ height: 100, marginBottom: 16 }} />
+              
+              {/* SceneSummary placeholder - matches SceneSummary styles */}
+              <View style={{ 
+                marginBottom: 16, 
+                marginTop: 16,
+              }}>
+                {/* Title placeholder */}
+                <View style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "flex-start",
+                  marginBottom: 4,
+                }}>
+                  <View style={{ 
+                    height: 18, 
+                    width: 80,
+                    backgroundColor: 'transparent',
+                    paddingBottom: 4,
+                  }} />
+                </View>
+                {/* Summary text placeholder */}
+                <View style={{ 
+                  height: 60, 
+                  backgroundColor: 'transparent' 
+                }} />
+              </View>
+              
               <Divider style={{ marginBottom: 16 }} />
-              <View style={{ height: 200 }} />
+              
+              {/* VerseList placeholder */}
+              <View style={{ minHeight: 300 }}>
+                {/* Placeholder for 3-4 verse items */}
+                {[1, 2, 3, 4].map((index) => (
+                  <View key={`verse-placeholder-${index}`} style={{
+                    marginBottom: 16,
+                    paddingVertical: 8,
+                  }}>
+                    <View style={{ 
+                      height: 20, 
+                      width: '60%',
+                      backgroundColor: 'transparent',
+                      marginBottom: 8,
+                    }} />
+                    <View style={{ 
+                      height: 16, 
+                      width: '80%',
+                      backgroundColor: 'transparent',
+                      marginBottom: 4,
+                    }} />
+                    <View style={{ 
+                      height: 16, 
+                      width: '70%',
+                      backgroundColor: 'transparent',
+                    }} />
+                  </View>
+                ))}
+              </View>
+              
+              {/* BottomSceneNavigation placeholder */}
+              <View style={{ height: 60, marginTop: 16 }} />
             </View>
           </View>
         </View>
