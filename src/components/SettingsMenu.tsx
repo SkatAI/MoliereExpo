@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, TouchableOpacity } from "react-native";
+import { View, TouchableOpacity, Dimensions } from "react-native";
 import {
   Appbar,
   Text,
@@ -9,6 +9,7 @@ import {
   Switch,
 } from "react-native-paper";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import * as Linking from "expo-linking";
 import { useThemeMode } from "../contexts/ThemeContext";
 
 interface SettingsMenuProps {
@@ -30,6 +31,15 @@ export default function SettingsMenu({ onMenuToggle }: SettingsMenuProps) {
   const handleMenuVisibilityChange = (visible: boolean) => {
     setMenuVisible(visible);
     onMenuToggle?.(visible);
+  };
+
+  const handleLinkPress = async (url: string) => {
+    try {
+      await Linking.openURL(url);
+      handleMenuVisibilityChange(false);
+    } catch (error) {
+      console.error("Failed to open URL:", error);
+    }
   };
 
   return (
@@ -204,6 +214,56 @@ export default function SettingsMenu({ onMenuToggle }: SettingsMenuProps) {
           }}
           style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
         />
+      </View>
+      <Divider />
+      <View
+        style={{
+          paddingVertical: 8,
+          paddingHorizontal: 16,
+        }}
+      >
+        <TouchableOpacity
+          onPress={() =>
+            handleLinkPress(
+              "https://moliere.love/politique-confidentialite-ios.html",
+            )
+          }
+          style={{
+            alignItems: "center",
+            paddingVertical: 4,
+          }}
+        >
+          <Text
+            variant="bodySmall"
+            style={{
+              color: theme.colors.primary,
+              textDecorationLine: "underline",
+              textAlign: "center",
+            }}
+          >
+            Confidentialité
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() =>
+            handleLinkPress("https://moliere.love/contact_fr.html")
+          }
+          style={{
+            alignItems: "center",
+            paddingVertical: 4,
+          }}
+        >
+          <Text
+            variant="bodySmall"
+            style={{
+              color: theme.colors.primary,
+              textDecorationLine: "underline",
+              textAlign: "center",
+            }}
+          >
+            Contact
+          </Text>
+        </TouchableOpacity>
       </View>
     </Menu>
   );
