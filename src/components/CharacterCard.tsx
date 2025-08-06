@@ -3,6 +3,7 @@ import { View, Image } from "react-native";
 import { Card, Text } from "react-native-paper";
 import { Character, Play } from "../types";
 import { getCharacterImageSource } from "../assets/imageMap";
+import { getCharacterAltText } from "../utils/altTextDescriptions";
 import ClickableText from "./ClickableText";
 
 interface CharacterCardProps {
@@ -35,7 +36,8 @@ export default function CharacterCard({
                 height: 128,
                 borderRadius: 64,
               }}
-              accessibilityElementsHidden={true}
+              accessible={true}
+              accessibilityLabel={getCharacterAltText(character.slug)}
             />
           </View>
         )}

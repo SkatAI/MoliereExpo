@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import { Text, Surface } from "react-native-paper";
 import { getCharacterImageSource } from "../assets/imageMap";
+import { getCharacterAltText } from "../utils/altTextDescriptions";
 import { Character, Verse } from "../types";
 import { getCharactersBySlugs } from "../services/playService";
 
@@ -76,7 +77,12 @@ const CharacterAvatars: React.FC<CharacterAvatarsProps> = React.memo(
           <Surface style={styles.surface} elevation={0}>
             {imageSource && (
               <View style={styles.avatarContainer}>
-                <Image source={imageSource} style={styles.avatar} />
+                <Image
+                  source={imageSource}
+                  style={styles.avatar}
+                  accessible={true}
+                  accessibilityLabel={getCharacterAltText(item.slug)}
+                />
               </View>
             )}
             <Text

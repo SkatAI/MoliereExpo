@@ -61,6 +61,7 @@ export default function PlayInfoPage({ navigation, route }: PlayInfoPageProps) {
                   maxWidth: 600,
                   resizeMode: "cover",
                 }}
+                accessibilityElementsHidden={true}
               />
             </View>
           )}

@@ -21,6 +21,10 @@ import {
   getCharacterImageSource,
   getPlayGraphImageSource,
 } from "../assets/imageMap";
+import {
+  getCharacterAltText,
+  getGraphAltText,
+} from "../utils/altTextDescriptions";
 
 type RootStackParamList = {
   Home: undefined;
@@ -109,6 +113,10 @@ export default function CharactersPage({
                       borderRadius: 8,
                     }}
                     contentFit="contain"
+                    accessible={true}
+                    accessibilityLabel={getGraphAltText(
+                      play.play_key.toLowerCase(),
+                    )}
                   />
                 </TouchableOpacity>
               </>
@@ -175,6 +183,10 @@ export default function CharactersPage({
                               marginRight: 16,
                             }}
                             contentFit="cover"
+                            accessible={true}
+                            accessibilityLabel={getCharacterAltText(
+                              character.slug,
+                            )}
                           />
                         )}
                         <View style={{ flex: 1 }}>
@@ -255,6 +267,8 @@ export default function CharactersPage({
                 height: "100%",
               }}
               contentFit="contain"
+              accessible={true}
+              accessibilityLabel={getGraphAltText(play.play_key.toLowerCase())}
             />
           </TouchableOpacity>
         </Modal>
