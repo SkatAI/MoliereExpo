@@ -11,6 +11,8 @@ import {
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import * as Linking from "expo-linking";
 import { useThemeMode } from "../contexts/ThemeContext";
+import { useSnackbar } from "../contexts/SnackbarContext";
+import { SNACKBAR_MESSAGES } from "../utils/snackbarMessages";
 
 interface SettingsMenuProps {
   onMenuToggle?: (visible: boolean) => void;
@@ -34,6 +36,7 @@ export default function SettingsMenu({
     toggleHighContrast,
   } = useThemeMode();
   const theme = useTheme();
+  const { showSnackbar } = useSnackbar();
 
   const handleMenuVisibilityChange = (visible: boolean) => {
     setMenuVisible(visible);
@@ -85,6 +88,12 @@ export default function SettingsMenu({
         {!isDark ? (
           <TouchableOpacity
             onPress={() => {
+              // Show message for the state we're changing TO
+              showSnackbar(
+                !isDark
+                  ? SNACKBAR_MESSAGES.THEME_DARK
+                  : SNACKBAR_MESSAGES.THEME_LIGHT,
+              );
               toggleTheme();
               handleMenuVisibilityChange(false);
             }}
@@ -124,6 +133,12 @@ export default function SettingsMenu({
         {isDark ? (
           <TouchableOpacity
             onPress={() => {
+              // Show message for the state we're changing TO
+              showSnackbar(
+                !isDark
+                  ? SNACKBAR_MESSAGES.THEME_DARK
+                  : SNACKBAR_MESSAGES.THEME_LIGHT,
+              );
               toggleTheme();
               handleMenuVisibilityChange(false);
             }}
@@ -174,6 +189,8 @@ export default function SettingsMenu({
         {fontSize === "large" ? (
           <TouchableOpacity
             onPress={() => {
+              // Show message for the state we're changing TO (medium)
+              showSnackbar(SNACKBAR_MESSAGES.FONT_SIZE_MEDIUM);
               toggleFontSize();
               handleMenuVisibilityChange(false);
             }}
@@ -213,6 +230,8 @@ export default function SettingsMenu({
         {fontSize === "medium" ? (
           <TouchableOpacity
             onPress={() => {
+              // Show message for the state we're changing TO (large)
+              showSnackbar(SNACKBAR_MESSAGES.FONT_SIZE_LARGE);
               toggleFontSize();
               handleMenuVisibilityChange(false);
             }}
@@ -263,6 +282,12 @@ export default function SettingsMenu({
         {isHighContrast ? (
           <TouchableOpacity
             onPress={() => {
+              // Show message for the state we're changing TO
+              showSnackbar(
+                !isHighContrast
+                  ? SNACKBAR_MESSAGES.CONTRAST_HIGH
+                  : SNACKBAR_MESSAGES.CONTRAST_NORMAL,
+              );
               toggleHighContrast();
               handleMenuVisibilityChange(false);
             }}
@@ -303,6 +328,12 @@ export default function SettingsMenu({
         {!isHighContrast ? (
           <TouchableOpacity
             onPress={() => {
+              // Show message for the state we're changing TO
+              showSnackbar(
+                !isHighContrast
+                  ? SNACKBAR_MESSAGES.CONTRAST_HIGH
+                  : SNACKBAR_MESSAGES.CONTRAST_NORMAL,
+              );
               toggleHighContrast();
               handleMenuVisibilityChange(false);
             }}
@@ -353,6 +384,12 @@ export default function SettingsMenu({
         <Switch
           value={isDyslexicFont}
           onValueChange={() => {
+            // Show message for the state we're changing TO
+            showSnackbar(
+              !isDyslexicFont
+                ? SNACKBAR_MESSAGES.DYSLEXIC_FONT_ON
+                : SNACKBAR_MESSAGES.DYSLEXIC_FONT_OFF,
+            );
             toggleDyslexicFont();
             handleMenuVisibilityChange(false);
           }}

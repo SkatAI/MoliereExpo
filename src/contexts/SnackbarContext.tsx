@@ -57,7 +57,10 @@ export const SnackbarProvider: React.FC<SnackbarProviderProps> = ({
             backgroundColor: theme.colors.primaryContainer,
           }}
         >
-          <Text style={{ color: theme.colors.onPrimaryContainer }}>
+          <Text
+            variant="bodyLarge"
+            style={{ color: theme.colors.onPrimaryContainer }}
+          >
             {message}
           </Text>
         </Snackbar>
