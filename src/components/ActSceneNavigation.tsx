@@ -130,6 +130,18 @@ const NavScroll: React.FC<NavScrollProps> = ({
                   justifyContent: "center",
                   alignItems: "center",
                 }}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  title === "acte"
+                    ? `Acte ${formatNumber(number)}`
+                    : `Scène ${number}${isFeatured ? ", scène importante" : ""}`
+                }
+                accessibilityState={{ selected: isSelected }}
+                accessibilityHint={
+                  title === "acte"
+                    ? "Appuyer pour naviguer vers cet acte"
+                    : "Appuyer pour naviguer vers cette scène"
+                }
               >
                 <View style={{ alignItems: "center", position: "relative" }}>
                   {isFeatured && (

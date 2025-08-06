@@ -75,6 +75,9 @@ export default function ClickableText({
                   segment.reference!.verse,
                 )
               }
+              accessibilityRole="link"
+              accessibilityLabel={segment.text}
+              accessibilityHint={`Naviguer vers ${segment.text}`}
             >
               {segment.text}
             </Text>

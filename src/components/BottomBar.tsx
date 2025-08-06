@@ -70,6 +70,9 @@ export default function BottomBar({
                 justifyContent: "center",
               }}
               onPress={onHomePress}
+              accessibilityRole="button"
+              accessibilityLabel="Retour à l'accueil"
+              accessibilityHint="Revenir à la liste des pièces"
             >
               <Ionicons
                 name="home-outline"
@@ -92,6 +95,10 @@ export default function BottomBar({
                   justifyContent: "center",
                 }}
                 onPress={() => onValueChange(button.value)}
+                accessibilityRole="tab"
+                accessibilityLabel={button.label}
+                accessibilityState={{ selected: isActive }}
+                accessibilityHint={`Afficher ${button.label.toLowerCase()}`}
               >
                 <Ionicons
                   name={

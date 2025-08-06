@@ -19,7 +19,12 @@ export default function CharacterCard({
   const imageSource = getCharacterImageSource(character.slug);
 
   return (
-    <Card style={{ marginBottom: 32 }}>
+    <Card
+      style={{ marginBottom: 32 }}
+      accessible={true}
+      accessibilityRole="article"
+      accessibilityLabel={`Fiche du personnage ${character.name}`}
+    >
       <Card.Content style={{ position: "relative" }}>
         {imageSource && (
           <View style={{ alignItems: "center", marginBottom: 8 }}>
@@ -30,12 +35,14 @@ export default function CharacterCard({
                 height: 128,
                 borderRadius: 64,
               }}
+              accessibilityElementsHidden={true}
             />
           </View>
         )}
         <Text
           variant="titleLarge"
           style={{ textAlign: "center", marginBottom: 0 }}
+          accessibilityRole="header"
         >
           {character.name}
         </Text>

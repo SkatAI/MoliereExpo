@@ -47,6 +47,9 @@ export default function HomeBottomBar({
               justifyContent: "center",
             }}
             disabled
+            accessibilityRole="button"
+            accessibilityLabel="Accueil"
+            accessibilityState={{ disabled: true, selected: true }}
           >
             <Ionicons name="home" size={20} color={theme.colors.primary} />
           </TouchableOpacity>
@@ -60,6 +63,10 @@ export default function HomeBottomBar({
             }}
             onPress={onRestorePress}
             disabled={!hasLastViewed}
+            accessibilityRole="button"
+            accessibilityLabel="Reprendre la lecture"
+            accessibilityHint="Retourner à la dernière scène consultée"
+            accessibilityState={{ disabled: !hasLastViewed }}
           >
             <Ionicons
               name="refresh-outline"
@@ -82,6 +89,9 @@ export default function HomeBottomBar({
             onPress={() => {
               Linking.openURL("https://www.instagram.com/moliere.love/");
             }}
+            accessibilityRole="link"
+            accessibilityLabel="Instagram"
+            accessibilityHint="Ouvrir la page Instagram de Molière"
           >
             <Ionicons
               name="logo-instagram"
@@ -99,6 +109,9 @@ export default function HomeBottomBar({
                     alignItems: "center",
                     justifyContent: "center",
                   }}
+                  accessibilityRole="button"
+                  accessibilityLabel="Paramètres"
+                  accessibilityHint="Ouvrir le menu des paramètres"
                 >
                   <Ionicons
                     name="settings-outline"

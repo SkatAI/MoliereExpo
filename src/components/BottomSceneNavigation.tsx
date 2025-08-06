@@ -43,6 +43,9 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
           contentStyle={{
             paddingVertical: 4,
           }}
+          accessibilityRole="button"
+          accessibilityLabel="Scène précédente"
+          accessibilityHint="Naviguer vers la scène précédente"
         >
           Précédente
         </Button>
@@ -62,6 +65,9 @@ const BottomSceneNavigation: React.FC<BottomSceneNavigationProps> = ({
           contentStyle={{
             paddingVertical: 4,
           }}
+          accessibilityRole="button"
+          accessibilityLabel="Scène suivante"
+          accessibilityHint="Naviguer vers la scène suivante"
         >
           Suivante
         </Button>

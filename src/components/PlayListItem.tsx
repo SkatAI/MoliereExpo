@@ -17,6 +17,9 @@ export default function PlayListItem({ play, onPress }: PlayListItemProps) {
       onPress={() => onPress(play)}
       activeOpacity={0.7}
       style={{ marginBottom: 16, marginHorizontal: 16, marginTop: 16 }}
+      accessibilityRole="button"
+      accessibilityLabel={`${play.title}${play.subtitle ? `, ${play.subtitle}` : ""}`}
+      accessibilityHint="Appuyer pour ouvrir cette pièce"
     >
       <Surface style={{ borderRadius: 8, elevation: 2 }}>
         <View
@@ -29,6 +32,7 @@ export default function PlayListItem({ play, onPress }: PlayListItemProps) {
                 width: 120,
                 height: 120,
               }}
+              accessibilityElementsHidden={true}
             />
           )}
           <View

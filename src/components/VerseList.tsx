@@ -109,6 +109,9 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                 verseRefs.current.set(verse.verse_id, viewRef);
               }
             }}
+            accessible={true}
+            accessibilityRole="article"
+            accessibilityLabel={`Vers ${verse.verse_id}, ${verse.char}: ${verse.modern}`}
           >
             <View
               style={{
@@ -124,6 +127,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                   marginRight: 8,
                   minWidth: 24,
                 }}
+                accessibilityElementsHidden={true}
               >
                 {verse.verse_id}
               </Text>
@@ -133,6 +137,8 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                   color: theme.colors.primary,
                   fontWeight: "600",
                 }}
+                accessibilityRole="text"
+                accessibilityLabel={`Personnage: ${verse.char}`}
               >
                 {verse.char}
               </Text>
@@ -195,6 +201,18 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                     disabled={
                       !multiLineVerses.has((verse.id || index).toString())
                     }
+                    accessibilityRole="button"
+                    accessibilityLabel={`Texte original: ${verse.original.substring(0, 50)}...`}
+                    accessibilityHint={
+                      expandedVerses.has((verse.id || index).toString())
+                        ? "Appuyer pour réduire"
+                        : "Appuyer pour afficher le texte complet"
+                    }
+                    accessibilityState={{
+                      expanded: expandedVerses.has(
+                        (verse.id || index).toString(),
+                      ),
+                    }}
                   >
                     <Text
                       variant="bodySmall"
