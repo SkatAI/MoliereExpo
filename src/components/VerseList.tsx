@@ -154,7 +154,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                 }}
               >
                 <Text
-                  variant="bodyMedium"
+                  variant="bodyLarge"
                   style={{
                     textAlign: "left",
                   }}
@@ -178,7 +178,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                     style={{
                       textAlign: "left",
                       opacity: 0,
-                      lineHeight: 20,
+                      lineHeight: 21,
                       position: "absolute",
                       left: 0,
                       right: 0,
@@ -225,7 +225,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                       style={{
                         textAlign: "left",
                         opacity: 0.7,
-                        lineHeight: 20,
+                        lineHeight: 24,
                         color: theme.colors.tertiary,
                         fontFamily: isDyslexicFont
                           ? "OpenDyslexic-Italic"
