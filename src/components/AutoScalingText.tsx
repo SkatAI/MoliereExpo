@@ -9,8 +9,14 @@ interface AutoScalingTextProps {
   align?: "left" | "center" | "right";
 }
 
-// Font size steps for scaling down - moved outside component to avoid dependency issues
-const FONT_SIZE_STEPS = [22, 20, 18, 16, 14];
+// Get font size steps from theme to respect both app and system scaling
+const getThemeBasedFontSizes = (theme: any) => [
+  theme.fonts.titleLarge.fontSize,
+  theme.fonts.titleMedium.fontSize,
+  theme.fonts.titleSmall.fontSize,
+  theme.fonts.bodyLarge.fontSize,
+  theme.fonts.bodyMedium.fontSize,
+];
 
 export default function AutoScalingText({
   children,
@@ -23,17 +29,17 @@ export default function AutoScalingText({
   const [containerWidth, setContainerWidth] = useState(0);
   const [hasScaled, setHasScaled] = useState(false);
 
-  // Get initial font size from theme variant
+  // Get initial font size from theme variant - respects app and system scaling
   const getInitialFontSize = useCallback(() => {
     switch (variant) {
       case "titleLarge":
-        return 22;
+        return theme.fonts.titleLarge.fontSize;
       case "titleMedium":
-        return 18;
+        return theme.fonts.titleMedium.fontSize;
       default:
-        return 22;
+        return theme.fonts.titleLarge.fontSize;
     }
-  }, [variant]);
+  }, [variant, theme.fonts]);
 
   // Reset when text changes
   useEffect(() => {
@@ -45,6 +51,7 @@ export default function AutoScalingText({
   useEffect(() => {
     if (containerWidth > 0 && !hasScaled) {
       const initialSize = getInitialFontSize();
+      const fontSizeSteps = getThemeBasedFontSizes(theme);
 
       // Rough estimate: each character is about 0.6 * fontSize wide
       const estimatedTextWidth = children.length * (initialSize * 0.6);
@@ -52,8 +59,8 @@ export default function AutoScalingText({
 
       if (estimatedTextWidth > availableWidth) {
         // Find the largest font size that fits
-        for (let i = FONT_SIZE_STEPS.length - 1; i >= 0; i--) {
-          const testSize = FONT_SIZE_STEPS[i];
+        for (let i = fontSizeSteps.length - 1; i >= 0; i--) {
+          const testSize = fontSizeSteps[i];
           const testWidth = children.length * (testSize * 0.6);
 
           if (testWidth <= availableWidth) {
@@ -64,7 +71,7 @@ export default function AutoScalingText({
         }
       }
     }
-  }, [containerWidth, children, getInitialFontSize, hasScaled]);
+  }, [containerWidth, children, getInitialFontSize, hasScaled, theme]);
 
   const handleLayout = useCallback((event: any) => {
     const { width } = event.nativeEvent.layout;
@@ -101,6 +108,7 @@ export default function AutoScalingText({
         minimumFontScale={0.5}
         numberOfLines={1}
         ellipsizeMode="tail"
+        allowFontScaling={true}
       >
         {children}
       </RNText>
