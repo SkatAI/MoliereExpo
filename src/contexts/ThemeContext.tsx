@@ -52,19 +52,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       }
 
       if (savedFontSize && ["medium", "large"].includes(savedFontSize)) {
-        console.log("🎨 [ThemeProvider] Setting font size to:", savedFontSize);
         setFontSizeState(savedFontSize as FontSize);
       }
 
       if (savedDyslexicFont !== null) {
-        console.log(
-          "🎨 [ThemeProvider] Setting dyslexic font to:",
-          savedDyslexicFont,
-        );
         setDyslexicFontState(savedDyslexicFont === "true");
       }
-
-      console.log("🎨 [ThemeProvider] loadSettingsFromStorage complete");
     } catch (error) {
       console.warn(
         "🎨 [ThemeProvider] Failed to load settings from storage:",
