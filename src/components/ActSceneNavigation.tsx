@@ -149,10 +149,10 @@ const NavScroll: React.FC<NavScrollProps> = ({
                       style={{
                         position: "absolute",
                         top: -10,
-                        fontSize: 12,
-                        lineHeight: 12,
+                        fontSize: 16,
+                        lineHeight: 16,
                         color: theme.colors.primary,
-                        opacity: 1,
+                        opacity: 0.5,
                       }}
                     >
                       •

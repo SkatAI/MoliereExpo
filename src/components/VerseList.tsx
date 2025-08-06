@@ -121,7 +121,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
               }}
             >
               <Text
-                variant="bodySmall"
+                variant="bodyMedium"
                 style={{
                   opacity: 0.4,
                   marginRight: 8,
@@ -171,7 +171,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                 {/* Hidden text to measure full length - only needed for 'both' mode */}
                 {textDisplayMode === "both" && (
                   <Text
-                    variant="bodySmall"
+                    variant="bodyMedium"
                     onTextLayout={(event) =>
                       handleTextLayout(verse.id || index, event)
                     }
@@ -215,7 +215,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                     }}
                   >
                     <Text
-                      variant="bodySmall"
+                      variant="bodyMedium"
                       numberOfLines={
                         allOriginalExpanded ||
                         expandedVerses.has((verse.id || index).toString())

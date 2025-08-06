@@ -248,7 +248,7 @@ export default function SettingsMenu({
           }}
         >
           <Text
-            variant="bodySmall"
+            variant="bodyMedium"
             style={{
               color: theme.colors.primary,
               textDecorationLine: "underline",
@@ -268,7 +268,7 @@ export default function SettingsMenu({
           }}
         >
           <Text
-            variant="bodySmall"
+            variant="bodyMedium"
             style={{
               color: theme.colors.primary,
               textDecorationLine: "underline",

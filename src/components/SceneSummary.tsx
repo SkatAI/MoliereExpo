@@ -58,7 +58,7 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 5 }) => {
   return (
     <WrapperComponent style={styles.container} {...wrapperProps}>
       <View style={styles.titleRow}>
-        <Text variant="titleSmall" style={styles.titleText}>
+        <Text variant="titleMedium" style={styles.titleText}>
           {scene.subtitle || "Résumé"}
         </Text>
         {shouldShowToggle && (

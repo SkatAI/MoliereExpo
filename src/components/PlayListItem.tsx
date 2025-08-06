@@ -30,7 +30,7 @@ export default function PlayListItem({ play, onPress }: PlayListItemProps) {
               source={imageSource}
               style={{
                 width: 120,
-                height: 120,
+                height: 160,
               }}
               accessibilityElementsHidden={true}
             />
@@ -44,7 +44,7 @@ export default function PlayListItem({ play, onPress }: PlayListItemProps) {
             }}
           >
             <Text variant="titleMedium">{play.title}</Text>
-            {play.subtitle && <Text variant="bodySmall">{play.subtitle}</Text>}
+            {play.subtitle && <Text variant="bodyMedium">{play.subtitle}</Text>}
           </View>
         </View>
       </Surface>
