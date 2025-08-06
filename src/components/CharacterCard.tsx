@@ -22,7 +22,7 @@ export default function CharacterCard({
     <Card
       style={{ marginBottom: 32 }}
       accessible={true}
-      accessibilityRole="article"
+      accessibilityRole="text"
       accessibilityLabel={`Fiche du personnage ${character.name}`}
     >
       <Card.Content style={{ position: "relative" }}>

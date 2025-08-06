@@ -110,7 +110,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
               }
             }}
             accessible={true}
-            accessibilityRole="article"
+            accessibilityRole="text"
             accessibilityLabel={`Vers ${verse.verse_id}, ${verse.char}: ${verse.modern}`}
           >
             <View
