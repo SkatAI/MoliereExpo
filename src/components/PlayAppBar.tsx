@@ -110,6 +110,7 @@ export default function PlayAppBar({
                     : "Expand all original text"
                 }
                 style={{ padding: 8 }}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               >
                 <Ionicons
                   name={
@@ -127,6 +128,7 @@ export default function PlayAppBar({
                 onPress={onToggleTextMode}
                 accessibilityLabel={getTextModeLabel()}
                 style={{ padding: 8 }}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               >
                 <MaterialIcons
                   name={getTextModeIcon()}
@@ -180,6 +182,7 @@ export default function PlayAppBar({
                     : "Expand all original text"
                 }
                 style={{ padding: 8 }}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               >
                 <Ionicons
                   name={
@@ -197,6 +200,7 @@ export default function PlayAppBar({
                 onPress={onToggleTextMode}
                 accessibilityLabel={getTextModeLabel()}
                 style={{ padding: 8 }}
+                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               >
                 <MaterialIcons
                   name={getTextModeIcon()}

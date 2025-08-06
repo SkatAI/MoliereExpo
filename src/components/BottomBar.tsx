@@ -70,6 +70,7 @@ export default function BottomBar({
                 justifyContent: "center",
               }}
               onPress={onHomePress}
+              hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
               accessibilityRole="button"
               accessibilityLabel="Retour à l'accueil"
               accessibilityHint="Revenir à la liste des pièces"
@@ -95,6 +96,7 @@ export default function BottomBar({
                   justifyContent: "center",
                 }}
                 onPress={() => onValueChange(button.value)}
+                hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 accessibilityRole="tab"
                 accessibilityLabel={button.label}
                 accessibilityState={{ selected: isActive }}

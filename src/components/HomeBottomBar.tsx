@@ -47,6 +47,7 @@ export default function HomeBottomBar({
               justifyContent: "center",
             }}
             disabled
+            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
             accessibilityRole="button"
             accessibilityLabel="Accueil"
             accessibilityState={{ disabled: true, selected: true }}
@@ -63,6 +64,7 @@ export default function HomeBottomBar({
             }}
             onPress={onRestorePress}
             disabled={!hasLastViewed}
+            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
             accessibilityRole="button"
             accessibilityLabel="Reprendre la lecture"
             accessibilityHint="Retourner à la dernière scène consultée"
@@ -89,6 +91,7 @@ export default function HomeBottomBar({
             onPress={() => {
               Linking.openURL("https://www.instagram.com/moliere.love/");
             }}
+            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
             accessibilityRole="link"
             accessibilityLabel="Instagram"
             accessibilityHint="Ouvrir la page Instagram de Molière"
@@ -109,6 +112,7 @@ export default function HomeBottomBar({
                     alignItems: "center",
                     justifyContent: "center",
                   }}
+                  hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                   accessibilityRole="button"
                   accessibilityLabel="Paramètres"
                   accessibilityHint="Ouvrir le menu des paramètres"

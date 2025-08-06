@@ -91,6 +91,7 @@ export default function SettingsMenu({
               backgroundColor: "transparent",
             }}
             activeOpacity={1}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <Ionicons
               name="moon"
@@ -121,6 +122,7 @@ export default function SettingsMenu({
               backgroundColor: "transparent",
             }}
             activeOpacity={1}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <Ionicons
               name="sunny"
@@ -162,6 +164,7 @@ export default function SettingsMenu({
               backgroundColor: "transparent",
             }}
             activeOpacity={0.3}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <MaterialIcons
               name="format-size"
@@ -192,6 +195,7 @@ export default function SettingsMenu({
               backgroundColor: "transparent",
             }}
             activeOpacity={0.3}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
             <MaterialIcons
               name="format-size"
@@ -246,6 +250,7 @@ export default function SettingsMenu({
             alignItems: "center",
             paddingVertical: 4,
           }}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
           <Text
             variant="bodyMedium"
@@ -266,6 +271,7 @@ export default function SettingsMenu({
             alignItems: "center",
             paddingVertical: 4,
           }}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
           <Text
             variant="bodyMedium"
