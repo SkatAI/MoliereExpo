@@ -10,12 +10,15 @@ interface ThemeContextType {
   isDark: boolean;
   fontSize: FontSize;
   isDyslexicFont: boolean;
+  isHighContrast: boolean;
   setThemeMode: (mode: ThemeMode) => void;
   toggleTheme: () => void;
   setFontSize: (size: FontSize) => void;
   toggleFontSize: () => void;
   setDyslexicFont: (enabled: boolean) => void;
   toggleDyslexicFont: () => void;
+  setHighContrast: (enabled: boolean) => void;
+  toggleHighContrast: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -23,11 +26,13 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const THEME_STORAGE_KEY = "app_theme_mode";
 const FONT_SIZE_STORAGE_KEY = "app_font_size";
 const DYSLEXIC_FONT_STORAGE_KEY = "app_dyslexic_font";
+const HIGH_CONTRAST_STORAGE_KEY = "app_high_contrast";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [themeMode, setThemeModeState] = useState<ThemeMode>("system");
   const [fontSize, setFontSizeState] = useState<FontSize>("medium");
   const [isDyslexicFont, setDyslexicFontState] = useState<boolean>(false);
+  const [isHighContrast, setHighContrastState] = useState<boolean>(false);
   const systemColorScheme = useColorScheme();
 
   const isDark =
@@ -41,11 +46,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const loadSettingsFromStorage = async () => {
     try {
-      const [savedTheme, savedFontSize, savedDyslexicFont] = await Promise.all([
-        AsyncStorage.getItem(THEME_STORAGE_KEY),
-        AsyncStorage.getItem(FONT_SIZE_STORAGE_KEY),
-        AsyncStorage.getItem(DYSLEXIC_FONT_STORAGE_KEY),
-      ]);
+      const [savedTheme, savedFontSize, savedDyslexicFont, savedHighContrast] =
+        await Promise.all([
+          AsyncStorage.getItem(THEME_STORAGE_KEY),
+          AsyncStorage.getItem(FONT_SIZE_STORAGE_KEY),
+          AsyncStorage.getItem(DYSLEXIC_FONT_STORAGE_KEY),
+          AsyncStorage.getItem(HIGH_CONTRAST_STORAGE_KEY),
+        ]);
 
       if (savedTheme && ["system", "light", "dark"].includes(savedTheme)) {
         setThemeModeState(savedTheme as ThemeMode);
@@ -57,6 +64,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
       if (savedDyslexicFont !== null) {
         setDyslexicFontState(savedDyslexicFont === "true");
+      }
+
+      if (savedHighContrast !== null) {
+        setHighContrastState(savedHighContrast === "true");
       }
     } catch (error) {
       console.warn(
@@ -107,6 +118,19 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setDyslexicFont(!isDyslexicFont);
   };
 
+  const setHighContrast = async (enabled: boolean) => {
+    try {
+      setHighContrastState(enabled);
+      await AsyncStorage.setItem(HIGH_CONTRAST_STORAGE_KEY, enabled.toString());
+    } catch (error) {
+      console.warn("Failed to save high contrast setting to storage:", error);
+    }
+  };
+
+  const toggleHighContrast = () => {
+    setHighContrast(!isHighContrast);
+  };
+
   return (
     <ThemeContext.Provider
       value={{
@@ -114,12 +138,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         isDark,
         fontSize,
         isDyslexicFont,
+        isHighContrast,
         setThemeMode,
         toggleTheme,
         setFontSize,
         toggleFontSize,
         setDyslexicFont,
         toggleDyslexicFont,
+        setHighContrast,
+        toggleHighContrast,
       }}
     >
       {children}

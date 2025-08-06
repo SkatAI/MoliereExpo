@@ -184,11 +184,11 @@ export default function App() {
 }
 
 function ThemedApp() {
-  const { isDark, fontSize, isDyslexicFont } = useThemeMode();
+  const { isDark, fontSize, isDyslexicFont, isHighContrast } = useThemeMode();
 
   const theme = useMemo(() => {
-    return createScaledTheme(isDark, fontSize, isDyslexicFont);
-  }, [isDark, fontSize, isDyslexicFont]);
+    return createScaledTheme(isDark, fontSize, isDyslexicFont, isHighContrast);
+  }, [isDark, fontSize, isDyslexicFont, isHighContrast]);
 
   return (
     <PaperProvider theme={theme}>

@@ -29,6 +29,8 @@ export default function SettingsMenu({
     toggleFontSize,
     isDyslexicFont,
     toggleDyslexicFont,
+    isHighContrast,
+    toggleHighContrast,
   } = useThemeMode();
   const theme = useTheme();
 
@@ -209,6 +211,81 @@ export default function SettingsMenu({
             name="format-size"
             size={24}
             color={theme.colors.primary}
+            style={{ opacity: 0.4 }}
+          />
+        )}
+      </View>
+      <Divider />
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "center",
+          paddingVertical: 8,
+          paddingHorizontal: 12,
+          gap: 8,
+        }}
+      >
+        {/* Eye icon - only clickable in high contrast mode */}
+        {isHighContrast ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleHighContrast();
+              handleMenuVisibilityChange(false);
+            }}
+            style={{
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
+            }}
+            activeOpacity={1}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityLabel="Activer la vue normale"
+          >
+            <Ionicons
+              name="eye-outline"
+              size={24}
+              color={theme.colors.onSurface}
+              style={{ opacity: 1 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <Ionicons
+            name="eye-outline"
+            size={16}
+            color={theme.colors.onSurface}
+            style={{ opacity: 0.4 }}
+          />
+        )}
+
+        {/* Contrast icon - only clickable in normal contrast mode */}
+        {!isHighContrast ? (
+          <TouchableOpacity
+            onPress={() => {
+              toggleHighContrast();
+              handleMenuVisibilityChange(false);
+            }}
+            style={{
+              padding: 4,
+              borderRadius: 8,
+              backgroundColor: "transparent",
+            }}
+            activeOpacity={1}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityLabel="Activer le contraste élevé"
+          >
+            <Ionicons
+              name="contrast"
+              size={24}
+              color={theme.colors.onSurface}
+              style={{ opacity: 1 }}
+            />
+          </TouchableOpacity>
+        ) : (
+          <Ionicons
+            name="contrast"
+            size={16}
+            color={theme.colors.onSurface}
             style={{ opacity: 0.4 }}
           />
         )}
