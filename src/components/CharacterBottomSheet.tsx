@@ -31,6 +31,8 @@ const CharacterBottomSheet = forwardRef<BottomSheet, CharacterBottomSheetProps>(
         handleIndicatorStyle={{
           backgroundColor: theme.colors.onSurfaceVariant,
         }}
+        accessibilityViewIsModal={true}
+        accessibilityLabel="Fiche du personnage"
       >
         <BottomSheetScrollView
           style={{

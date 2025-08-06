@@ -5,7 +5,7 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { View, ScrollView } from "react-native";
+import { View, ScrollView, AccessibilityInfo } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import {
   Surface,
@@ -180,6 +180,10 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
     async (act: number, scene: number) => {
       await navigateToScene(act, scene);
       scrollToTop();
+
+      // Announce scene change for screen readers
+      const announcement = `Acte ${act}, Scène ${scene}`;
+      AccessibilityInfo.announceForAccessibility(announcement);
     },
     [navigateToScene, scrollToTop],
   );

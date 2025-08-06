@@ -1,5 +1,5 @@
 import React from "react";
-import { View, TouchableOpacity } from "react-native";
+import { View, TouchableOpacity, AccessibilityInfo } from "react-native";
 import { Appbar, useTheme } from "react-native-paper";
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import AutoScalingText from "./AutoScalingText";
@@ -125,7 +125,23 @@ export default function PlayAppBar({
             )}
             {onToggleTextMode && (
               <TouchableOpacity
-                onPress={onToggleTextMode}
+                onPress={() => {
+                  onToggleTextMode();
+                  // Announce text mode change for screen readers
+                  const nextMode =
+                    textDisplayMode === "both"
+                      ? "modern"
+                      : textDisplayMode === "modern"
+                        ? "original"
+                        : "both";
+                  const announcement =
+                    nextMode === "both"
+                      ? "Affichage des deux textes"
+                      : nextMode === "modern"
+                        ? "Affichage du texte moderne uniquement"
+                        : "Affichage du texte original uniquement";
+                  AccessibilityInfo.announceForAccessibility(announcement);
+                }}
                 accessibilityLabel={getTextModeLabel()}
                 style={{ padding: 8 }}
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -197,7 +213,23 @@ export default function PlayAppBar({
             )}
             {onToggleTextMode && (
               <TouchableOpacity
-                onPress={onToggleTextMode}
+                onPress={() => {
+                  onToggleTextMode();
+                  // Announce text mode change for screen readers
+                  const nextMode =
+                    textDisplayMode === "both"
+                      ? "modern"
+                      : textDisplayMode === "modern"
+                        ? "original"
+                        : "both";
+                  const announcement =
+                    nextMode === "both"
+                      ? "Affichage des deux textes"
+                      : nextMode === "modern"
+                        ? "Affichage du texte moderne uniquement"
+                        : "Affichage du texte original uniquement";
+                  AccessibilityInfo.announceForAccessibility(announcement);
+                }}
                 accessibilityLabel={getTextModeLabel()}
                 style={{ padding: 8 }}
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
