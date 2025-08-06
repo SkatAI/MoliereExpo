@@ -22,6 +22,7 @@ export default function SettingsMenu({
   anchor,
 }: SettingsMenuProps) {
   const [menuVisible, setMenuVisible] = useState(false);
+  const [focusedIcon, setFocusedIcon] = useState<string | null>(null);
   const {
     isDark,
     toggleTheme,
@@ -87,10 +88,18 @@ export default function SettingsMenu({
               toggleTheme();
               handleMenuVisibilityChange(false);
             }}
+            onFocus={() => setFocusedIcon("moon")}
+            onBlur={() => setFocusedIcon(null)}
             style={{
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              // Focus indicator
+              ...(focusedIcon === "moon" && {
+                borderWidth: 2,
+                borderColor: theme.colors.primary,
+                margin: -2, // Compensate for border
+              }),
             }}
             activeOpacity={1}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -118,10 +127,18 @@ export default function SettingsMenu({
               toggleTheme();
               handleMenuVisibilityChange(false);
             }}
+            onFocus={() => setFocusedIcon("sun")}
+            onBlur={() => setFocusedIcon(null)}
             style={{
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              // Focus indicator
+              ...(focusedIcon === "sun" && {
+                borderWidth: 2,
+                borderColor: theme.colors.primary,
+                margin: -2, // Compensate for border
+              }),
             }}
             activeOpacity={1}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -160,10 +177,18 @@ export default function SettingsMenu({
               toggleFontSize();
               handleMenuVisibilityChange(false);
             }}
+            onFocus={() => setFocusedIcon("font-medium")}
+            onBlur={() => setFocusedIcon(null)}
             style={{
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              // Focus indicator
+              ...(focusedIcon === "font-medium" && {
+                borderWidth: 2,
+                borderColor: theme.colors.primary,
+                margin: -2, // Compensate for border
+              }),
             }}
             activeOpacity={0.3}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -191,10 +216,18 @@ export default function SettingsMenu({
               toggleFontSize();
               handleMenuVisibilityChange(false);
             }}
+            onFocus={() => setFocusedIcon("font-large")}
+            onBlur={() => setFocusedIcon(null)}
             style={{
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              // Focus indicator
+              ...(focusedIcon === "font-large" && {
+                borderWidth: 2,
+                borderColor: theme.colors.primary,
+                margin: -2, // Compensate for border
+              }),
             }}
             activeOpacity={0.3}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -233,10 +266,18 @@ export default function SettingsMenu({
               toggleHighContrast();
               handleMenuVisibilityChange(false);
             }}
+            onFocus={() => setFocusedIcon("eye")}
+            onBlur={() => setFocusedIcon(null)}
             style={{
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              // Focus indicator
+              ...(focusedIcon === "eye" && {
+                borderWidth: 2,
+                borderColor: theme.colors.primary,
+                margin: -2, // Compensate for border
+              }),
             }}
             activeOpacity={1}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
@@ -265,10 +306,18 @@ export default function SettingsMenu({
               toggleHighContrast();
               handleMenuVisibilityChange(false);
             }}
+            onFocus={() => setFocusedIcon("contrast")}
+            onBlur={() => setFocusedIcon(null)}
             style={{
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              // Focus indicator
+              ...(focusedIcon === "contrast" && {
+                borderWidth: 2,
+                borderColor: theme.colors.primary,
+                margin: -2, // Compensate for border
+              }),
             }}
             activeOpacity={1}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}

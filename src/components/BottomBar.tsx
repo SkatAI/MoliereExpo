@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, TouchableOpacity } from "react-native";
 import { Surface, useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -17,6 +17,8 @@ export default function BottomBar({
 }: BottomBarProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const [focusedButton, setFocusedButton] = useState<string | null>(null);
+  const [homeButtonFocused, setHomeButtonFocused] = useState(false);
 
   const buttons = [
     {
@@ -68,8 +70,23 @@ export default function BottomBar({
                 paddingVertical: 8,
                 alignItems: "center",
                 justifyContent: "center",
+                borderRadius: 8,
+                // Focus indicator using outline-style approach
+                ...(homeButtonFocused && {
+                  shadowColor: theme.colors.primary,
+                  shadowOffset: { width: 0, height: 0 },
+                  shadowOpacity: 1,
+                  shadowRadius: 0,
+                  elevation: 0,
+                  borderWidth: 2,
+                  borderColor: theme.colors.primary,
+                  // Compensate border with negative margin to preserve layout
+                  marginHorizontal: -2,
+                }),
               }}
               onPress={onHomePress}
+              onFocus={() => setHomeButtonFocused(true)}
+              onBlur={() => setHomeButtonFocused(false)}
               hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
               accessibilityRole="button"
               accessibilityLabel="Retour à l'accueil"
@@ -94,8 +111,18 @@ export default function BottomBar({
                   paddingVertical: 8,
                   alignItems: "center",
                   justifyContent: "center",
+                  borderRadius: 8,
+                  // Focus indicator using layout-safe approach
+                  ...(focusedButton === button.value && {
+                    borderWidth: 2,
+                    borderColor: theme.colors.primary,
+                    // Compensate border with negative margin to preserve layout
+                    marginHorizontal: -2,
+                  }),
                 }}
                 onPress={() => onValueChange(button.value)}
+                onFocus={() => setFocusedButton(button.value)}
+                onBlur={() => setFocusedButton(null)}
                 hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 accessibilityRole="tab"
                 accessibilityLabel={button.label}
