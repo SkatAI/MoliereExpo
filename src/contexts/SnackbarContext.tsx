@@ -56,6 +56,7 @@ export const SnackbarProvider: React.FC<SnackbarProviderProps> = ({
             bottom: insets.bottom,
             backgroundColor: theme.colors.primaryContainer,
           }}
+          accessibilityLiveRegion="polite"
         >
           <Text
             variant="bodyLarge"

@@ -380,7 +380,9 @@ export default function SettingsMenu({
           paddingHorizontal: 16,
         }}
       >
-        <Text variant="bodyMedium">Dyslexic</Text>
+        <Text variant="bodyMedium" nativeID="dyslexic-label">
+          Dyslexic
+        </Text>
         <Switch
           value={isDyslexicFont}
           onValueChange={() => {
@@ -394,6 +396,7 @@ export default function SettingsMenu({
             handleMenuVisibilityChange(false);
           }}
           style={{ transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }] }}
+          accessibilityLabelledBy="dyslexic-label"
         />
       </View>
       <Divider />
