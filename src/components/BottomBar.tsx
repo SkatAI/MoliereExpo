@@ -30,8 +30,8 @@ export default function BottomBar({
     {
       value: "presentation",
       label: "Fiches",
-      iconOutline: "bulb-outline",
-      iconFilled: "bulb",
+      iconOutline: "documents-outline",
+      iconFilled: "documents",
     },
     {
       value: "characters",
