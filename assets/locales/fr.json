@@ -1,0 +1,8 @@
+{
+  "CFBundleDisplayName": "Molière.love",
+  "CFBundleName": "Molière.love",
+  "NSCameraUsageDescription": "Cette application n'utilise pas l'appareil photo",
+  "NSPhotoLibraryUsageDescription": "Cette application n'accède pas à vos photos",
+  "NSLocationWhenInUseUsageDescription": "Cette application n'utilise pas votre localisation",
+  "NSMicrophoneUsageDescription": "Cette application n'utilise pas le microphone"
+}

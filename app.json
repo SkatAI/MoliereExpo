@@ -15,12 +15,17 @@
         "backgroundColor": "#121212"
       }
     },
+    "locales": {
+      "fr": "./assets/locales/fr.json"
+    },
     "ios": {
       "buildNumber": "10",
       "supportsTablet": true,
       "bundleIdentifier": "com.skatai.molierelove",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "fr",
+        "CFBundleLocalizations": ["fr"],
         "UISupportedInterfaceOrientations": [
           "UIInterfaceOrientationPortrait",
           "UIInterfaceOrientationLandscapeLeft",
