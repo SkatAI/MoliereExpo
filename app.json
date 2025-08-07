@@ -8,14 +8,16 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/images/splash-icon.png",
+      "image": "./assets/images/icon-splash-1024.png",
       "resizeMode": "contain",
-      "backgroundColor": "#000000"
+      "backgroundColor": "#ffffff",
+      "dark": {
+        "backgroundColor": "#121212"
+      }
     },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.skatai.molierelove",
-      "requireFullScreen": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "UISupportedInterfaceOrientations": [
@@ -34,7 +36,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "foregroundImage": "./assets/images/icon-splash-1024.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true
@@ -43,7 +45,7 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": ["expo-sqlite"],
-    "assetBundlePatterns": ["moliere.db"],
+    "assetBundlePatterns": ["**/*"],
     "extra": {
       "eas": {
         "projectId": "da6aebd2-7a8f-4d09-a1d1-7928e0635e47"
