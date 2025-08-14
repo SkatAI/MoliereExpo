@@ -1,6 +1,5 @@
 ## [2025-08-07] - Version 1.0.1 (Build 10)
 
-
 ### Launch Preparation
 
 - Configured all App Store metadata

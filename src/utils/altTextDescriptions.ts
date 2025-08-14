@@ -83,6 +83,34 @@ export const CHARACTER_ALT_TEXT: Record<string, string> = {
   mml_char_sganarelle: "Le Médecin malgré lui - Sganarelle",
   mml_char_thibaut: "Le Médecin malgré lui - Thibaut",
   mml_char_valere: "Le Médecin malgré lui - Valere",
+
+  // Tartuffe (TTF)
+  ttf_char_cleante: "Tartuffe - Cléante",
+  ttf_char_damis: "Tartuffe - Damis",
+  ttf_char_dorine: "Tartuffe - Dorine",
+  ttf_char_elmire: "Tartuffe - Elmire",
+  ttf_char_exempt: "Tartuffe - L'Exempt",
+  ttf_char_flipote: "Tartuffe - Flipote",
+  ttf_char_laurent: "Tartuffe - Laurent",
+  ttf_char_madame: "Tartuffe - Madame Pernelle",
+  ttf_char_mariane: "Tartuffe - Mariane",
+  ttf_char_monsieur: "Tartuffe - Monsieur Loyal",
+  ttf_char_orgon: "Tartuffe - Orgon",
+  ttf_char_tartuffe: "Tartuffe - Tartuffe",
+  ttf_char_valere: "Tartuffe - Valère",
+
+  // Le Misanthrope (MIS)
+  mis_char_acaste: "Le Misanthrope - Acaste",
+  mis_char_alceste: "Le Misanthrope - Alceste",
+  mis_char_arsinoe: "Le Misanthrope - Arsinoé",
+  mis_char_basque: "Le Misanthrope - Basque",
+  mis_char_celimene: "Le Misanthrope - Célimène",
+  mis_char_clitandre: "Le Misanthrope - Clitandre",
+  mis_char_dubois: "Le Misanthrope - Du Bois",
+  mis_char_eliante: "Le Misanthrope - Eliante",
+  mis_char_garde: "Le Misanthrope - Le Garde",
+  mis_char_oronte: "Le Misanthrope - Oronte",
+  mis_char_philinte: "Le Misanthrope - Philinte",
 };
 
 // Play cover image alt text descriptions
@@ -92,6 +120,8 @@ export const PLAY_ALT_TEXT: Record<string, string> = {
   fsc_play_large: "Les Fourberies de Scapin - Couverture",
   lmi_play_large: "Le Malade imaginaire - Couverture",
   mml_play_large: "Le Médecin malgré lui - Couverture",
+  ttf_play_large: "Tartuffe - Couverture",
+  mis_play_large: "Le Misanthrope - Couverture",
 };
 
 // Character relationship graph alt text descriptions
