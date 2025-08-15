@@ -5,7 +5,12 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { View, ScrollView, AccessibilityInfo, TouchableOpacity } from "react-native";
+import {
+  View,
+  ScrollView,
+  AccessibilityInfo,
+  TouchableOpacity,
+} from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import {
   Surface,

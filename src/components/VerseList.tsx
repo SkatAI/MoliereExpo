@@ -285,13 +285,15 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
     }
 
     return (
-      <View style={{
-        backgroundColor: theme.colors.background,
-        marginHorizontal: -16,
-        marginVertical: -8,
-        paddingHorizontal: 16,
-        paddingVertical: 16,
-      }}>
+      <View
+        style={{
+          backgroundColor: theme.colors.background,
+          marginHorizontal: -16,
+          marginVertical: -8,
+          paddingHorizontal: 16,
+          paddingVertical: 16,
+        }}
+      >
         {verses.map((verse, index) => renderVerseItem(verse, index))}
       </View>
     );
