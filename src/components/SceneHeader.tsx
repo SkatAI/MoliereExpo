@@ -1,7 +1,7 @@
 import React from "react";
 import { View, TouchableOpacity, AccessibilityInfo } from "react-native";
 import { Text, useTheme } from "react-native-paper";
-import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import { Ionicons, MaterialIcons, FontAwesome5, Entypo } from "@expo/vector-icons";
 import { TextDisplayMode } from "../types";
 import { useSnackbar } from "../contexts/SnackbarContext";
 import { SNACKBAR_MESSAGES } from "../utils/snackbarMessages";
@@ -34,11 +34,11 @@ export default function SceneHeader({
   const getTextModeIcon = () => {
     switch (textDisplayMode) {
       case "both":
-        return "vertical-align-center";
+        return "layers";
       case "modern":
-        return "vertical-align-top";
+        return "flash";
       case "original":
-        return "vertical-align-bottom";
+        return "feather";
     }
   };
 
@@ -137,9 +137,9 @@ export default function SceneHeader({
           style={{ padding: 8 }}
           hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
         >
-          <MaterialIcons
+          <Entypo
             name={getTextModeIcon()}
-            size={20}
+            size={18}
             color={theme.colors.onSurface}
           />
         </TouchableOpacity>
@@ -152,9 +152,9 @@ export default function SceneHeader({
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             activeOpacity={0.7}
           >
-            <Ionicons
-              name={isFullscreen ? "contract-outline" : "expand-outline"}
-              size={20}
+            <FontAwesome5
+              name={isFullscreen ? "compress" : "expand"}
+              size={18}
               color={theme.colors.onSurface}
             />
           </TouchableOpacity>
