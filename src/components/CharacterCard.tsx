@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Image } from "react-native";
-import { Text } from "react-native-paper";
+import { Text, IconButton } from "react-native-paper";
 import { Character, Play } from "../types";
 import { getCharacterImageSource } from "../assets/imageMap";
 import { getCharacterAltText } from "../utils/altTextDescriptions";
@@ -26,6 +26,20 @@ export default function CharacterCard({
       accessibilityRole="text"
       accessibilityLabel={`Fiche du personnage ${character.name}`}
     >
+        {onClose && (
+          <IconButton
+            icon="close-circle-outline"
+            size={24}
+            onPress={onClose}
+            style={{
+              position: "absolute",
+              top: -8,
+              right: -8,
+              zIndex: 1,
+            }}
+            accessibilityLabel="Fermer la fiche"
+          />
+        )}
         {imageSource && (
           <View style={{ alignItems: "center", marginBottom: 8 }}>
             <Image

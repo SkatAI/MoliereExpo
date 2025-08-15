@@ -27,8 +27,8 @@ const CharacterBottomSheet = forwardRef<BottomSheet, CharacterBottomSheetProps>(
         snapPoints={snapPoints}
         enablePanDownToClose={true}
         onChange={onChange}
-        backgroundStyle={{ 
-          backgroundColor: theme.colors.surfaceVariant,
+        backgroundStyle={{
+          backgroundColor: theme.colors.primaryContainer,
           borderWidth: 1,
           borderColor: theme.colors.outline,
         }}
