@@ -148,7 +148,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                 style={{
                   flexDirection: "row",
                   alignItems: "baseline",
-                  marginBottom: 8,
+                  marginBottom: 4,
                 }}
               >
                 <Text
