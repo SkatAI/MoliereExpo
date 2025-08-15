@@ -81,6 +81,7 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 3 }) => {
           left: 0,
           right: 0,
           zIndex: -1,
+          paddingLeft: 16,
         }}
       >
         {scene.summary}
@@ -89,6 +90,7 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 3 }) => {
       <Text
         variant="bodyMedium"
         numberOfLines={shouldShowToggle && !isExpanded ? maxLines : undefined}
+        style={{ paddingLeft: 16 }}
       >
         {scene.summary}
       </Text>

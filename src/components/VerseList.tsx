@@ -117,20 +117,10 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
               style={{
                 flexDirection: "row",
                 alignItems: "baseline",
+                justifyContent: "space-between",
                 marginBottom: 4,
               }}
             >
-              <Text
-                variant="bodyMedium"
-                style={{
-                  opacity: 0.4,
-                  marginRight: 8,
-                  minWidth: 24,
-                }}
-                accessibilityElementsHidden={true}
-              >
-                {verse.verse_id}
-              </Text>
               <Text
                 variant="titleSmall"
                 style={{
@@ -142,6 +132,15 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
               >
                 {verse.char}
               </Text>
+              <Text
+                variant="bodySmall"
+                style={{
+                  opacity: 0.2,
+                }}
+                accessibilityElementsHidden={true}
+              >
+                {verse.verse_id}
+              </Text>
             </View>
 
             {textDisplayMode !== "original" && (
@@ -150,7 +149,6 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                   flexDirection: "row",
                   alignItems: "baseline",
                   marginBottom: 8,
-                  marginLeft: 32,
                 }}
               >
                 <Text
@@ -165,9 +163,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
             )}
 
             {textDisplayMode !== "modern" && (
-              <View
-                style={{ marginLeft: textDisplayMode === "original" ? 32 : 64 }}
-              >
+              <View>
                 {/* Hidden text to measure full length - only needed for 'both' mode */}
                 {textDisplayMode === "both" && (
                   <Text

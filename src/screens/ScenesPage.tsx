@@ -297,11 +297,15 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
               {/* <Divider style={{ marginBottom: 4 }} /> */}
 
-              <Text variant="titleLarge" style={{flex: 1,
+              <Text
+                variant="titleMedium"
+                style={{
+                  flex: 1,
                   paddingBottom: 12,
                   paddingTop: 12,
                   color: theme.colors.primary,
-                  }}>
+                }}
+              >
                 Acte {currentScene?.act} scène {currentScene?.scene}
               </Text>
 
