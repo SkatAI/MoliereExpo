@@ -288,7 +288,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
               <SceneSummary scene={currentScene!} />
 
-              <View style={{ marginBottom: 0 }}>
+              <View style={{ marginBottom: 8 }}>
                 <CharacterAvatars
                   playKey={play.play_key}
                   verses={verses}
@@ -297,7 +297,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                 />
               </View>
 
-              <Divider style={{ marginBottom: 4 }} />
+              {/* <Divider style={{ marginBottom: 2, borderWidth: 2 }} /> */}
 
               <VerseList
                 ref={verseListRef}

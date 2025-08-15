@@ -5,7 +5,7 @@ import React, {
   useImperativeHandle,
 } from "react";
 import { View, TouchableOpacity, ScrollView } from "react-native";
-import { ActivityIndicator, Text, useTheme } from "react-native-paper";
+import { ActivityIndicator, Text, useTheme, Surface } from "react-native-paper";
 import { Verse, TextDisplayMode } from "../types";
 import { useLimitedSet } from "../hooks/useLimitedState";
 import { useThemeMode } from "../contexts/ThemeContext";
@@ -124,7 +124,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
               <Text
                 variant="titleSmall"
                 style={{
-                  color: theme.colors.secondary,
+                  color: theme.colors.primary,
                   fontWeight: "600",
                 }}
                 accessibilityRole="text"
@@ -285,7 +285,15 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
     }
 
     return (
-      <View>{verses.map((verse, index) => renderVerseItem(verse, index))}</View>
+      <View style={{
+        backgroundColor: theme.colors.background,
+        marginHorizontal: -16,
+        marginVertical: -8,
+        paddingHorizontal: 16,
+        paddingVertical: 16,
+      }}>
+        {verses.map((verse, index) => renderVerseItem(verse, index))}
+      </View>
     );
   },
 );
