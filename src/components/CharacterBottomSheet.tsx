@@ -27,9 +27,14 @@ const CharacterBottomSheet = forwardRef<BottomSheet, CharacterBottomSheetProps>(
         snapPoints={snapPoints}
         enablePanDownToClose={true}
         onChange={onChange}
-        backgroundStyle={{ backgroundColor: theme.colors.surface }}
+        backgroundStyle={{ 
+          backgroundColor: theme.colors.surfaceVariant,
+          borderWidth: 1,
+          borderColor: theme.colors.outline,
+        }}
         handleIndicatorStyle={{
           backgroundColor: theme.colors.onSurfaceVariant,
+          // marginTop: 8,
         }}
         accessibilityViewIsModal={true}
         accessibilityLabel="Fiche du personnage"
@@ -37,12 +42,12 @@ const CharacterBottomSheet = forwardRef<BottomSheet, CharacterBottomSheetProps>(
         <BottomSheetScrollView
           style={{
             flex: 1,
-            backgroundColor: theme.colors.surface,
           }}
           contentContainerStyle={{
             paddingHorizontal: 16,
-            paddingTop: 8,
+            paddingTop: 0,
             paddingBottom: 16,
+            // marginTop: -16,
           }}
           showsVerticalScrollIndicator={true}
         >

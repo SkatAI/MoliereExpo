@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Image } from "react-native";
-import { Card, Text } from "react-native-paper";
+import { Text } from "react-native-paper";
 import { Character, Play } from "../types";
 import { getCharacterImageSource } from "../assets/imageMap";
 import { getCharacterAltText } from "../utils/altTextDescriptions";
@@ -20,13 +20,12 @@ export default function CharacterCard({
   const imageSource = getCharacterImageSource(character.slug);
 
   return (
-    <Card
-      style={{ marginBottom: 32 }}
+    <View
+      style={{ marginBottom: 32, position: "relative" }}
       accessible={true}
       accessibilityRole="text"
       accessibilityLabel={`Fiche du personnage ${character.name}`}
     >
-      <Card.Content style={{ position: "relative" }}>
         {imageSource && (
           <View style={{ alignItems: "center", marginBottom: 8 }}>
             <Image
@@ -70,7 +69,6 @@ export default function CharacterCard({
             {character.long_bio}
           </Text>
         )}
-      </Card.Content>
-    </Card>
+    </View>
   );
 }
