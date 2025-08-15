@@ -29,6 +29,7 @@ import CharacterAvatars from "../components/CharacterAvatars";
 import VerseList, { VerseListRef } from "../components/VerseList";
 import BottomSceneNavigation from "../components/BottomSceneNavigation";
 import SceneSummary from "../components/SceneSummary";
+import SceneHeader from "../components/SceneHeader";
 
 type RootStackParamList = {
   Home: undefined;
@@ -231,10 +232,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           onBack={() => navigation.goBack()}
           onLayout={onAppBarLayout}
           onSettings={() => {}}
-          allOriginalExpanded={allOriginalExpanded}
-          onToggleAllOriginal={toggleAllOriginalExpanded}
-          textDisplayMode={textDisplayMode}
-          onToggleTextMode={toggleTextDisplayMode}
         />
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -262,10 +259,6 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         onSettings={() => {}}
         isPreviousDisabled={isFirstScene}
         isNextDisabled={isLastScene}
-        allOriginalExpanded={allOriginalExpanded}
-        onToggleAllOriginal={toggleAllOriginalExpanded}
-        textDisplayMode={textDisplayMode}
-        onToggleTextMode={toggleTextDisplayMode}
       />
 
       {showContent ? (
@@ -284,18 +277,14 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             showsVerticalScrollIndicator={true}
           >
             <View style={{ maxWidth: 800, width: "100%" }}>
-
-            <Text
-                variant="titleLarge"
-                style={{
-                  flex: 1,
-                  paddingBottom: 0,
-                  paddingTop: 0,
-                  color: theme.colors.primary,
-                }}
-              >
-                Acte {currentScene?.act} scène {currentScene?.scene}
-              </Text>
+              <SceneHeader
+                act={currentScene?.act || 1}
+                scene={currentScene?.scene || 1}
+                allOriginalExpanded={allOriginalExpanded}
+                onToggleAllOriginal={toggleAllOriginalExpanded}
+                textDisplayMode={textDisplayMode}
+                onToggleTextMode={toggleTextDisplayMode}
+              />
 
               <SceneSummary scene={currentScene!} />
 
@@ -308,9 +297,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                 />
               </View>
 
-
               {/* <Divider style={{ marginBottom: 4 }} /> */}
-
 
               <VerseList
                 ref={verseListRef}
