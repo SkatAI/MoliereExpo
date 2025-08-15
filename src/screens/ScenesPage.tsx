@@ -297,7 +297,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                 />
               </View>
 
-              {/* <Divider style={{ marginBottom: 4 }} /> */}
+              <Divider style={{ marginBottom: 4 }} />
 
               <VerseList
                 ref={verseListRef}

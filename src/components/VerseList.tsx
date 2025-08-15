@@ -163,7 +163,11 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
             )}
 
             {textDisplayMode !== "modern" && (
-              <View>
+              <View
+                style={{
+                  marginLeft: textDisplayMode === "both" ? 32 : 0,
+                }}
+              >
                 {/* Hidden text to measure full length - only needed for 'both' mode */}
                 {textDisplayMode === "both" && (
                   <Text
@@ -184,7 +188,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                         : "Merriweather",
                     }}
                   >
-                    {`        ${verse.original}`}
+                    {verse.original}
                   </Text>
                 )}
 
@@ -218,14 +222,14 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                       style={{
                         textAlign: "left",
                         lineHeight: 24,
-                        color: theme.colors.onSurfaceVariant,
-                        fontWeight: "300",
+                        color: theme.colors.outline,
+                        fontWeight: "200",
                         fontFamily: isDyslexicFont
                           ? "OpenDyslexic-Italic"
                           : "Merriweather",
                       }}
                     >
-                      {`        ${verse.original}`}
+                      {verse.original}
                     </Text>
                   </TouchableOpacity>
                 ) : (
