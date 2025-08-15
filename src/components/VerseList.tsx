@@ -124,7 +124,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
               <Text
                 variant="titleSmall"
                 style={{
-                  color: theme.colors.primary,
+                  color: theme.colors.secondary,
                   fontWeight: "600",
                 }}
                 accessibilityRole="text"
@@ -152,7 +152,7 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                 }}
               >
                 <Text
-                  variant="bodyLarge"
+                  variant="bodyMedium"
                   style={{
                     textAlign: "left",
                   }}
@@ -184,16 +184,13 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                         : "Merriweather",
                     }}
                   >
-                    {`${verse.original}`}
+                    {`        ${verse.original}`}
                   </Text>
                 )}
 
                 {textDisplayMode === "both" ? (
                   <TouchableOpacity
-                    onPress={() =>
-                      multiLineVerses.has((verse.id || index).toString()) &&
-                      toggleExpanded(verse.id || index)
-                    }
+                    onPress={() => toggleExpanded(verse.id || index)}
                     disabled={
                       !multiLineVerses.has((verse.id || index).toString())
                     }
@@ -220,9 +217,9 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                       }
                       style={{
                         textAlign: "left",
-                        opacity: 0.7,
                         lineHeight: 24,
-                        color: theme.colors.tertiary,
+                        color: theme.colors.onSurfaceVariant,
+                        fontWeight: "300",
                         fontFamily: isDyslexicFont
                           ? "OpenDyslexic-Italic"
                           : "Merriweather",
@@ -238,6 +235,8 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
                     style={{
                       textAlign: "left",
                       lineHeight: 24,
+                      color: theme.colors.onSurfaceVariant,
+                      fontWeight: "300",
                       fontFamily: isDyslexicFont
                         ? "OpenDyslexic-Italic"
                         : "Merriweather",

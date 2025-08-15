@@ -284,6 +284,21 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
             showsVerticalScrollIndicator={true}
           >
             <View style={{ maxWidth: 800, width: "100%" }}>
+
+            <Text
+                variant="titleLarge"
+                style={{
+                  flex: 1,
+                  paddingBottom: 0,
+                  paddingTop: 0,
+                  color: theme.colors.primary,
+                }}
+              >
+                Acte {currentScene?.act} scène {currentScene?.scene}
+              </Text>
+
+              <SceneSummary scene={currentScene!} />
+
               <View style={{ marginBottom: 0 }}>
                 <CharacterAvatars
                   playKey={play.play_key}
@@ -293,21 +308,9 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
                 />
               </View>
 
-              <SceneSummary scene={currentScene!} />
 
               {/* <Divider style={{ marginBottom: 4 }} /> */}
 
-              <Text
-                variant="titleMedium"
-                style={{
-                  flex: 1,
-                  paddingBottom: 12,
-                  paddingTop: 12,
-                  color: theme.colors.primary,
-                }}
-              >
-                Acte {currentScene?.act} scène {currentScene?.scene}
-              </Text>
 
               <VerseList
                 ref={verseListRef}
