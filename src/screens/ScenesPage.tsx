@@ -295,7 +295,15 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
               <SceneSummary scene={currentScene!} />
 
-              <Divider style={{ marginBottom: 16 }} />
+              {/* <Divider style={{ marginBottom: 4 }} /> */}
+
+              <Text variant="titleLarge" style={{flex: 1,
+                  paddingBottom: 12,
+                  paddingTop: 12,
+                  color: theme.colors.primary,
+                  }}>
+                Acte {currentScene?.act} scène {currentScene?.scene}
+              </Text>
 
               <VerseList
                 ref={verseListRef}

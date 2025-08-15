@@ -1,3 +1,22 @@
+## [2025-08-14] - Version 1.0.2 (Build 11)
+
+### Content Expansion
+
+- Added **Le Misanthrope** (MIS): Complete play with 11 characters and character portraits
+- Added **Tartuffe** (TTF): Complete play with 15 characters and character portraits
+- Database now contains 7 complete Molière plays
+- Updated image maps and alt text descriptions for new characters
+- Enhanced character asset management with new portrait collections
+
+### Features
+
+- Expanded content library from 5 to 7 classical French plays
+- Complete character galleries for both new plays
+- Integrated character relationship systems for Le Misanthrope and Tartuffe
+- Updated navigation and content discovery for new plays
+
+---
+
 ## [2025-08-07] - Version 1.0.1 (Build 10)
 
 ### Launch Preparation

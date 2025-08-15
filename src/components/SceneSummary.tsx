@@ -9,7 +9,7 @@ interface SceneSummaryProps {
   maxLines?: number;
 }
 
-const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 5 }) => {
+const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 3 }) => {
   const theme = useTheme();
   const [isExpanded, setIsExpanded] = useState(false);
   const [shouldShowToggle, setShouldShowToggle] = useState(false);
