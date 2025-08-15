@@ -29,7 +29,7 @@ const SceneSummary: React.FC<SceneSummaryProps> = ({ scene, maxLines = 3 }) => {
   const styles = StyleSheet.create({
     container: {
       marginBottom: 16,
-      marginTop: 16,
+      marginTop: 8,
     },
     titleRow: {
       flexDirection: "row",
