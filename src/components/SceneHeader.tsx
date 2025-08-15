@@ -14,6 +14,8 @@ interface SceneHeaderProps {
   onToggleAllOriginal: () => void;
   textDisplayMode: TextDisplayMode;
   onToggleTextMode: () => void;
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
 }
 
 export default function SceneHeader({
@@ -23,6 +25,8 @@ export default function SceneHeader({
   onToggleAllOriginal,
   textDisplayMode,
   onToggleTextMode,
+  isFullscreen = false,
+  onToggleFullscreen,
 }: SceneHeaderProps) {
   const theme = useTheme();
   const { showSnackbar } = useSnackbar();
@@ -139,6 +143,21 @@ export default function SceneHeader({
             color={theme.colors.onSurface}
           />
         </TouchableOpacity>
+
+        {onToggleFullscreen && (
+          <TouchableOpacity
+            onPress={onToggleFullscreen}
+            accessibilityLabel={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+            style={{ padding: 8 }}
+            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+          >
+            <Ionicons
+              name={isFullscreen ? "contract-outline" : "expand-outline"}
+              size={20}
+              color={theme.colors.onSurface}
+            />
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );

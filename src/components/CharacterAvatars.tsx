@@ -216,8 +216,8 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   avatar: {
-    width: 48,
-    height: 48,
+    width: 60,
+    height: 60,
   },
   characterName: {
     textAlign: "center",

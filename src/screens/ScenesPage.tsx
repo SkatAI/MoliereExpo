@@ -5,7 +5,7 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import { View, ScrollView, AccessibilityInfo } from "react-native";
+import { View, ScrollView, AccessibilityInfo, TouchableOpacity } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import {
   Surface,
@@ -30,6 +30,8 @@ import VerseList, { VerseListRef } from "../components/VerseList";
 import BottomSceneNavigation from "../components/BottomSceneNavigation";
 import SceneSummary from "../components/SceneSummary";
 import SceneHeader from "../components/SceneHeader";
+import { Ionicons } from "@expo/vector-icons";
+import { toRoman } from "../utils/romanNumerals";
 
 type RootStackParamList = {
   Home: undefined;
@@ -85,6 +87,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
   const [allOriginalExpanded, setAllOriginalExpanded] = useState(false);
   const [textDisplayMode, setTextDisplayMode] =
     useState<TextDisplayMode>("both");
+  const [isFullscreen, setIsFullscreen] = useState(false);
   // const navigationKeyRef = useRef<string>("");
   const isMountedRef = useRef(true);
 
@@ -132,6 +135,11 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           return "both";
       }
     });
+  }, []);
+
+  // Handle toggle fullscreen mode
+  const toggleFullscreen = useCallback(() => {
+    setIsFullscreen((prev) => !prev);
   }, []);
 
   // Handle scroll to top when changing scenes
@@ -249,76 +257,129 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
 
   return (
     <Surface style={{ flex: 1 }}>
-      <PlayAppBar
-        title={play.title}
-        variant="navigation"
-        onBack={() => navigation.goBack()}
-        onLayout={onAppBarLayout}
-        onPrevious={navigateToPrevious}
-        onNext={navigateToNext}
-        onSettings={() => {}}
-        isPreviousDisabled={isFirstScene}
-        isNextDisabled={isLastScene}
-      />
+      {!isFullscreen && (
+        <PlayAppBar
+          title={play.title}
+          variant="navigation"
+          onBack={() => navigation.goBack()}
+          onLayout={onAppBarLayout}
+          onPrevious={navigateToPrevious}
+          onNext={navigateToNext}
+          onSettings={() => {}}
+          isPreviousDisabled={isFirstScene}
+          isNextDisabled={isLastScene}
+        />
+      )}
 
       {showContent ? (
-        <GestureDetector gesture={panGesture}>
-          <ScrollView
-            ref={scrollViewRef}
-            style={{
-              flex: 1,
-              marginTop: 48,
-            }}
-            contentContainerStyle={{
-              padding: 16,
-              paddingBottom: 32,
-              alignItems: "center",
-            }}
-            showsVerticalScrollIndicator={true}
-          >
-            <View style={{ maxWidth: 800, width: "100%" }}>
-              <SceneHeader
-                act={currentScene?.act || 1}
-                scene={currentScene?.scene || 1}
-                allOriginalExpanded={allOriginalExpanded}
-                onToggleAllOriginal={toggleAllOriginalExpanded}
-                textDisplayMode={textDisplayMode}
-                onToggleTextMode={toggleTextDisplayMode}
-              />
+        isFullscreen ? (
+          // Fullscreen mode - SceneHeader, VerseList and navigation
+          <GestureDetector gesture={panGesture}>
+            <ScrollView
+              ref={scrollViewRef}
+              style={{ flex: 1 }}
+              contentContainerStyle={{
+                padding: 16,
+                paddingTop: insets.top + 16,
+                paddingBottom: 32,
+                alignItems: "center",
+              }}
+              showsVerticalScrollIndicator={true}
+            >
+              <View style={{ maxWidth: 800, width: "100%" }}>
+                <SceneHeader
+                  act={currentScene?.act || 1}
+                  scene={currentScene?.scene || 1}
+                  allOriginalExpanded={allOriginalExpanded}
+                  onToggleAllOriginal={toggleAllOriginalExpanded}
+                  textDisplayMode={textDisplayMode}
+                  onToggleTextMode={toggleTextDisplayMode}
+                  isFullscreen={isFullscreen}
+                  onToggleFullscreen={toggleFullscreen}
+                />
 
-              <SceneSummary scene={currentScene!} />
-
-              <View style={{ marginBottom: 8 }}>
-                <CharacterAvatars
-                  playKey={play.play_key}
-                  verses={verses}
-                  onCharacterPress={handleCharacterPress}
+                <VerseList
+                  ref={verseListRef}
                   loading={verses.length === 0}
+                  verses={verses}
+                  highlightedVerseId={highlightedVerseId}
+                  parentScrollViewRef={scrollViewRef}
+                  allOriginalExpanded={allOriginalExpanded}
+                  onToggleAllOriginal={toggleAllOriginalExpanded}
+                  textDisplayMode={textDisplayMode}
+                />
+
+                <BottomSceneNavigation
+                  onPrevious={navigateToPrevious}
+                  onNext={navigateToNext}
+                  isFirstScene={isFirstScene}
+                  isLastScene={isLastScene}
                 />
               </View>
+            </ScrollView>
+          </GestureDetector>
+        ) : (
+          // Normal mode
+          <GestureDetector gesture={panGesture}>
+            <ScrollView
+              ref={scrollViewRef}
+              style={{
+                flex: 1,
+                marginTop: 48,
+              }}
+              contentContainerStyle={{
+                padding: 16,
+                paddingBottom: 32,
+                alignItems: "center",
+              }}
+              showsVerticalScrollIndicator={true}
+            >
+              <View style={{ maxWidth: 800, width: "100%" }}>
+                <SceneHeader
+                  act={currentScene?.act || 1}
+                  scene={currentScene?.scene || 1}
+                  allOriginalExpanded={allOriginalExpanded}
+                  onToggleAllOriginal={toggleAllOriginalExpanded}
+                  textDisplayMode={textDisplayMode}
+                  onToggleTextMode={toggleTextDisplayMode}
+                  isFullscreen={isFullscreen}
+                  onToggleFullscreen={toggleFullscreen}
+                />
 
-              {/* <Divider style={{ marginBottom: 2, borderWidth: 2 }} /> */}
+                <SceneSummary scene={currentScene!} />
 
-              <VerseList
-                ref={verseListRef}
-                loading={verses.length === 0}
-                verses={verses}
-                highlightedVerseId={highlightedVerseId}
-                parentScrollViewRef={scrollViewRef}
-                allOriginalExpanded={allOriginalExpanded}
-                onToggleAllOriginal={toggleAllOriginalExpanded}
-                textDisplayMode={textDisplayMode}
-              />
+                <View style={{ marginBottom: 8 }}>
+                  <CharacterAvatars
+                    playKey={play.play_key}
+                    verses={verses}
+                    onCharacterPress={handleCharacterPress}
+                    loading={verses.length === 0}
+                  />
+                </View>
 
-              <BottomSceneNavigation
-                onPrevious={navigateToPrevious}
-                onNext={navigateToNext}
-                isFirstScene={isFirstScene}
-                isLastScene={isLastScene}
-              />
-            </View>
-          </ScrollView>
-        </GestureDetector>
+                {/* <Divider style={{ marginBottom: 2, borderWidth: 2 }} /> */}
+
+                <VerseList
+                  ref={verseListRef}
+                  loading={verses.length === 0}
+                  verses={verses}
+                  highlightedVerseId={highlightedVerseId}
+                  parentScrollViewRef={scrollViewRef}
+                  allOriginalExpanded={allOriginalExpanded}
+                  onToggleAllOriginal={toggleAllOriginalExpanded}
+                  textDisplayMode={textDisplayMode}
+                />
+
+                <BottomSceneNavigation
+                  onPrevious={navigateToPrevious}
+                  onNext={navigateToNext}
+                  isFirstScene={isFirstScene}
+                  isLastScene={isLastScene}
+                />
+              </View>
+            </ScrollView>
+          </GestureDetector>
+        )
       ) : !loading && !currentScene ? (
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -421,28 +482,30 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         </View>
       )}
 
-      <View
-        style={{
-          position: "absolute",
-          top: appBarHeight + insets.top,
-          left: 0,
-          right: 0,
-          zIndex: 100,
-        }}
-      >
-        <ActSceneNavigation
-          scenes={scenes}
-          currentScene={currentScene}
-          onSceneChange={handleSceneNavigation}
-        />
-        <ProgressBar
-          progress={progress}
+      {!isFullscreen && (
+        <View
           style={{
-            backgroundColor: theme.colors.surfaceVariant,
+            position: "absolute",
+            top: appBarHeight + insets.top,
+            left: 0,
+            right: 0,
+            zIndex: 100,
           }}
-          color={theme.colors.primary}
-        />
-      </View>
+        >
+          <ActSceneNavigation
+            scenes={scenes}
+            currentScene={currentScene}
+            onSceneChange={handleSceneNavigation}
+          />
+          <ProgressBar
+            progress={progress}
+            style={{
+              backgroundColor: theme.colors.surfaceVariant,
+            }}
+            color={theme.colors.primary}
+          />
+        </View>
+      )}
 
       <BottomBar
         value="read"
