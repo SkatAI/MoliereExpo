@@ -150,6 +150,7 @@ export default function SceneHeader({
             accessibilityLabel={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
             style={{ padding: 8 }}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            activeOpacity={0.7}
           >
             <Ionicons
               name={isFullscreen ? "contract-outline" : "expand-outline"}
