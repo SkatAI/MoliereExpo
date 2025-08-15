@@ -5,7 +5,7 @@ import React, {
   useImperativeHandle,
 } from "react";
 import { View, TouchableOpacity, ScrollView } from "react-native";
-import { ActivityIndicator, Text, useTheme, Surface } from "react-native-paper";
+import { ActivityIndicator, Text, useTheme } from "react-native-paper";
 import { Verse, TextDisplayMode } from "../types";
 import { useLimitedSet } from "../hooks/useLimitedState";
 import { useThemeMode } from "../contexts/ThemeContext";
@@ -258,8 +258,9 @@ const VerseList = forwardRef<VerseListRef, VerseListProps>(
         expandedVerses,
         multiLineVerses,
         theme.colors.primary,
-        theme.colors.tertiary,
         theme.colors.primaryContainer,
+        theme.colors.outline,
+        theme.colors.onSurfaceVariant,
         highlightedVerseId,
         handleTextLayout,
         toggleExpanded,

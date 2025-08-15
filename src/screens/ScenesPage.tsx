@@ -5,12 +5,7 @@ import React, {
   useState,
   useEffect,
 } from "react";
-import {
-  View,
-  ScrollView,
-  AccessibilityInfo,
-  TouchableOpacity,
-} from "react-native";
+import { View, ScrollView, AccessibilityInfo } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import {
   Surface,
@@ -35,8 +30,6 @@ import VerseList, { VerseListRef } from "../components/VerseList";
 import BottomSceneNavigation from "../components/BottomSceneNavigation";
 import SceneSummary from "../components/SceneSummary";
 import SceneHeader from "../components/SceneHeader";
-import { Ionicons } from "@expo/vector-icons";
-import { toRoman } from "../utils/romanNumerals";
 
 type RootStackParamList = {
   Home: undefined;

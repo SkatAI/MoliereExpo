@@ -1,12 +1,7 @@
 import React from "react";
 import { View, TouchableOpacity, AccessibilityInfo } from "react-native";
 import { Text, useTheme } from "react-native-paper";
-import {
-  Ionicons,
-  MaterialIcons,
-  FontAwesome5,
-  Entypo,
-} from "@expo/vector-icons";
+import { Ionicons, FontAwesome5, Entypo } from "@expo/vector-icons";
 import { TextDisplayMode } from "../types";
 import { useSnackbar } from "../contexts/SnackbarContext";
 import { SNACKBAR_MESSAGES } from "../utils/snackbarMessages";
