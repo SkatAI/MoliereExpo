@@ -3,7 +3,7 @@
     "name": "moliere.love",
     "slug": "moliere-love",
     "orientation": "default",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
@@ -19,7 +19,7 @@
       "fr": "./assets/locales/fr.json"
     },
     "ios": {
-      "buildNumber": "10",
+      "buildNumber": "13",
       "supportsTablet": true,
       "bundleIdentifier": "com.skatai.molierelove",
       "infoPlist": {
