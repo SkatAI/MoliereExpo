@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FlatList, View } from "react-native";
 import { Surface, Text, ActivityIndicator } from "react-native-paper";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StackScreenProps } from "@react-navigation/stack";
 import { Play } from "../types";
 import { usePlayNavigation } from "../hooks/usePlayNavigation";
@@ -25,6 +26,7 @@ export default function HomePage({ navigation, route }: HomePageProps) {
   const [hasLastViewed, setHasLastViewed] = useState(false);
   const { handlePlayPress } = usePlayNavigation();
   const { navigateToLastViewed } = useNavigationHistory();
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     const loadPlays = async () => {
@@ -96,7 +98,9 @@ export default function HomePage({ navigation, route }: HomePageProps) {
         renderItem={renderItem}
         keyExtractor={(item) => item.play_key}
         ListHeaderComponent={renderHeader}
-        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={{
+          paddingTop: insets.top,
+        }}
       />
       <HomeBottomBar
         onRestorePress={navigateToLastViewed}

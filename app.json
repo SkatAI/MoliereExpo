@@ -45,6 +45,9 @@
         "foregroundImage": "./assets/images/icon-splash-1024.png",
         "backgroundColor": "#ffffff"
       },
+      "package": "com.skatai.molierelove",
+      "versionCode": 1,
+      "permissions": [],
       "edgeToEdgeEnabled": true
     },
     "web": {

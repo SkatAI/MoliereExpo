@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, TouchableOpacity } from "react-native";
+import { View, Pressable } from "react-native";
 import {
   Appbar,
   Text,
@@ -86,7 +86,7 @@ export default function SettingsMenu({
       >
         {/* Moon icon - only clickable in light mode */}
         {!isDark ? (
-          <TouchableOpacity
+          <Pressable
             onPress={() => {
               // Show message for the state we're changing TO
               showSnackbar(
@@ -99,19 +99,21 @@ export default function SettingsMenu({
             }}
             onFocus={() => setFocusedIcon("moon")}
             onBlur={() => setFocusedIcon(null)}
-            style={{
+            style={({ pressed }) => ({
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              opacity: pressed ? 0.5 : 1,
               // Focus indicator
               ...(focusedIcon === "moon" && {
                 borderWidth: 2,
                 borderColor: theme.colors.primary,
                 margin: -2, // Compensate for border
               }),
-            }}
-            activeOpacity={1}
+            })}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityLabel="Switch to dark theme"
+            android_ripple={{ borderless: true }}
           >
             <Ionicons
               name="moon"
@@ -119,7 +121,7 @@ export default function SettingsMenu({
               color={(theme.colors as any).moonIcon}
               style={{ opacity: 1 }}
             />
-          </TouchableOpacity>
+          </Pressable>
         ) : (
           <Ionicons
             name="moon"
@@ -131,7 +133,7 @@ export default function SettingsMenu({
 
         {/* Sun icon - only clickable in dark mode */}
         {isDark ? (
-          <TouchableOpacity
+          <Pressable
             onPress={() => {
               // Show message for the state we're changing TO
               showSnackbar(
@@ -144,19 +146,21 @@ export default function SettingsMenu({
             }}
             onFocus={() => setFocusedIcon("sun")}
             onBlur={() => setFocusedIcon(null)}
-            style={{
+            style={({ pressed }) => ({
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              opacity: pressed ? 0.5 : 1,
               // Focus indicator
               ...(focusedIcon === "sun" && {
                 borderWidth: 2,
                 borderColor: theme.colors.primary,
                 margin: -2, // Compensate for border
               }),
-            }}
-            activeOpacity={1}
+            })}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityLabel="Switch to light theme"
+            android_ripple={{ borderless: true }}
           >
             <Ionicons
               name="sunny"
@@ -164,7 +168,7 @@ export default function SettingsMenu({
               color={(theme.colors as any).sunIcon}
               style={{ opacity: 1 }}
             />
-          </TouchableOpacity>
+          </Pressable>
         ) : (
           <Ionicons
             name="sunny"
@@ -187,7 +191,7 @@ export default function SettingsMenu({
       >
         {/* Medium font icon - only clickable in large font mode */}
         {fontSize === "large" ? (
-          <TouchableOpacity
+          <Pressable
             onPress={() => {
               // Show message for the state we're changing TO (medium)
               showSnackbar(SNACKBAR_MESSAGES.FONT_SIZE_MEDIUM);
@@ -196,19 +200,21 @@ export default function SettingsMenu({
             }}
             onFocus={() => setFocusedIcon("font-medium")}
             onBlur={() => setFocusedIcon(null)}
-            style={{
+            style={({ pressed }) => ({
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              opacity: pressed ? 0.5 : 1,
               // Focus indicator
               ...(focusedIcon === "font-medium" && {
                 borderWidth: 2,
                 borderColor: theme.colors.primary,
                 margin: -2, // Compensate for border
               }),
-            }}
-            activeOpacity={0.3}
+            })}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityLabel="Switch to medium font size"
+            android_ripple={{ borderless: true }}
           >
             <MaterialIcons
               name="format-size"
@@ -216,7 +222,7 @@ export default function SettingsMenu({
               color={theme.colors.outline}
               style={{ opacity: 1 }}
             />
-          </TouchableOpacity>
+          </Pressable>
         ) : (
           <MaterialIcons
             name="format-size"
@@ -228,7 +234,7 @@ export default function SettingsMenu({
 
         {/* Large font icon - only clickable in medium font mode */}
         {fontSize === "medium" ? (
-          <TouchableOpacity
+          <Pressable
             onPress={() => {
               // Show message for the state we're changing TO (large)
               showSnackbar(SNACKBAR_MESSAGES.FONT_SIZE_LARGE);
@@ -237,19 +243,21 @@ export default function SettingsMenu({
             }}
             onFocus={() => setFocusedIcon("font-large")}
             onBlur={() => setFocusedIcon(null)}
-            style={{
+            style={({ pressed }) => ({
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              opacity: pressed ? 0.5 : 1,
               // Focus indicator
               ...(focusedIcon === "font-large" && {
                 borderWidth: 2,
                 borderColor: theme.colors.primary,
                 margin: -2, // Compensate for border
               }),
-            }}
-            activeOpacity={0.3}
+            })}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            accessibilityLabel="Switch to large font size"
+            android_ripple={{ borderless: true }}
           >
             <MaterialIcons
               name="format-size"
@@ -257,7 +265,7 @@ export default function SettingsMenu({
               color={theme.colors.outline}
               style={{ opacity: 1 }}
             />
-          </TouchableOpacity>
+          </Pressable>
         ) : (
           <MaterialIcons
             name="format-size"
@@ -280,7 +288,7 @@ export default function SettingsMenu({
       >
         {/* Eye icon - only clickable in high contrast mode */}
         {isHighContrast ? (
-          <TouchableOpacity
+          <Pressable
             onPress={() => {
               // Show message for the state we're changing TO
               showSnackbar(
@@ -293,20 +301,21 @@ export default function SettingsMenu({
             }}
             onFocus={() => setFocusedIcon("eye")}
             onBlur={() => setFocusedIcon(null)}
-            style={{
+            style={({ pressed }) => ({
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              opacity: pressed ? 0.5 : 1,
               // Focus indicator
               ...(focusedIcon === "eye" && {
                 borderWidth: 2,
                 borderColor: theme.colors.primary,
                 margin: -2, // Compensate for border
               }),
-            }}
-            activeOpacity={1}
+            })}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             accessibilityLabel="Activer la vue normale"
+            android_ripple={{ borderless: true }}
           >
             <Ionicons
               name="eye-outline"
@@ -314,7 +323,7 @@ export default function SettingsMenu({
               color={theme.colors.onSurface}
               style={{ opacity: 1 }}
             />
-          </TouchableOpacity>
+          </Pressable>
         ) : (
           <Ionicons
             name="eye-outline"
@@ -326,7 +335,7 @@ export default function SettingsMenu({
 
         {/* Contrast icon - only clickable in normal contrast mode */}
         {!isHighContrast ? (
-          <TouchableOpacity
+          <Pressable
             onPress={() => {
               // Show message for the state we're changing TO
               showSnackbar(
@@ -339,20 +348,21 @@ export default function SettingsMenu({
             }}
             onFocus={() => setFocusedIcon("contrast")}
             onBlur={() => setFocusedIcon(null)}
-            style={{
+            style={({ pressed }) => ({
               padding: 4,
               borderRadius: 8,
               backgroundColor: "transparent",
+              opacity: pressed ? 0.5 : 1,
               // Focus indicator
               ...(focusedIcon === "contrast" && {
                 borderWidth: 2,
                 borderColor: theme.colors.primary,
                 margin: -2, // Compensate for border
               }),
-            }}
-            activeOpacity={1}
+            })}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             accessibilityLabel="Activer le contraste élevé"
+            android_ripple={{ borderless: true }}
           >
             <Ionicons
               name="contrast"
@@ -360,7 +370,7 @@ export default function SettingsMenu({
               color={theme.colors.onSurface}
               style={{ opacity: 1 }}
             />
-          </TouchableOpacity>
+          </Pressable>
         ) : (
           <Ionicons
             name="contrast"
@@ -406,17 +416,21 @@ export default function SettingsMenu({
           paddingHorizontal: 16,
         }}
       >
-        <TouchableOpacity
+        <Pressable
           onPress={() =>
             handleLinkPress(
-              "https://moliere.love/politique-confidentialite-ios.html",
+              "https://moliere.love/politique-confidentialite.html",
             )
           }
-          style={{
+          style={({ pressed }) => ({
             alignItems: "center",
             paddingVertical: 4,
-          }}
+            opacity: pressed ? 0.5 : 1,
+          })}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          accessibilityRole="link"
+          accessibilityHint="Opens privacy policy in a web browser"
+          android_ripple={{}}
         >
           <Text
             variant="bodyMedium"
@@ -428,16 +442,20 @@ export default function SettingsMenu({
           >
             Confidentialité
           </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
+        </Pressable>
+        <Pressable
           onPress={() =>
             handleLinkPress("https://moliere.love/contact_fr.html")
           }
-          style={{
+          style={({ pressed }) => ({
             alignItems: "center",
             paddingVertical: 4,
-          }}
+            opacity: pressed ? 0.5 : 1,
+          })}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          accessibilityRole="link"
+          accessibilityHint="Opens contact page in a web browser"
+          android_ripple={{}}
         >
           <Text
             variant="bodyMedium"

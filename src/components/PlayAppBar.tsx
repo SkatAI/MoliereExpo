@@ -1,11 +1,13 @@
 import React from "react";
 import { View } from "react-native";
+import { EdgeInsets } from "react-native-safe-area-context";
 import { Appbar } from "react-native-paper";
 import AutoScalingText from "./AutoScalingText";
 import SettingsMenu from "./SettingsMenu";
 
 interface PlayAppBarProps {
   title: string;
+  insets?: EdgeInsets;
   variant: "simple" | "navigation" | "loading";
   onBack?: () => void;
   onPrevious?: () => void;
@@ -26,10 +28,13 @@ export default function PlayAppBar({
   isPreviousDisabled = false,
   isNextDisabled = false,
   onLayout,
+  insets,
 }: PlayAppBarProps) {
+  const headerStyle = insets ? { paddingTop: insets.top } : {};
+
   if (variant === "simple") {
     return (
-      <Appbar.Header onLayout={onLayout}>
+      <Appbar.Header onLayout={onLayout} style={headerStyle}>
         {onBack && (
           <Appbar.Action
             icon="chevron-left"
@@ -50,7 +55,10 @@ export default function PlayAppBar({
 
   if (variant === "loading") {
     return (
-      <Appbar.Header onLayout={onLayout} style={{ zIndex: 200, maxHeight: 48 }}>
+      <Appbar.Header
+        onLayout={onLayout}
+        style={[{ zIndex: 200, maxHeight: 48 }, headerStyle]}
+      >
         <View
           style={{
             flex: 1,
@@ -71,7 +79,10 @@ export default function PlayAppBar({
 
   if (variant === "navigation") {
     return (
-      <Appbar.Header onLayout={onLayout} style={{ zIndex: 200, maxHeight: 48 }}>
+      <Appbar.Header
+        onLayout={onLayout}
+        style={[{ zIndex: 200, maxHeight: 48 }, headerStyle]}
+      >
         {onBack && (
           <Appbar.Action
             icon="chevron-left"

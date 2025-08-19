@@ -238,6 +238,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           onBack={() => navigation.goBack()}
           onLayout={onAppBarLayout}
           onSettings={() => {}}
+          insets={insets}
         />
         <View
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
@@ -266,6 +267,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
           onSettings={() => {}}
           isPreviousDisabled={isFirstScene}
           isNextDisabled={isLastScene}
+          insets={insets}
         />
       )}
 
@@ -484,7 +486,7 @@ export default function ScenesPage({ navigation, route }: ScenesPageProps) {
         <View
           style={{
             position: "absolute",
-            top: appBarHeight + insets.top,
+            top: appBarHeight,
             left: 0,
             right: 0,
             zIndex: 100,
